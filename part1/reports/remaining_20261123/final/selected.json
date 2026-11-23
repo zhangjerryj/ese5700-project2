@@ -1,0 +1,16 @@
+{
+  "variant": "combined_all",
+  "period_ns": 6.0,
+  "wns_ps": 232.8,
+  "violations": 0,
+  "area_um2": 22978.638,
+  "sequential_cells": 1220,
+  "icgs": 84,
+  "flip_flops": 1136,
+  "gated_flops": 1101,
+  "power_mW": 1.4764599999999999,
+  "register_mW": 0.33765100000000003,
+  "clock_mW": 0.0564201,
+  "fom_syn": 54525.599777378564,
+  "directory": "/vast/projects/radway/ese-5700-fall/djindal/project2-addendum/out/part1_20261123/clock_all/combined_all_P6.0"
+}

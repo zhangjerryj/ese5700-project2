@@ -1,3 +1,5 @@
+Current verified Part 1 design and Part 2 inputs: see [PART2_START_HERE.md](PART2_START_HERE.md).
+
 # ESE 5700 Project 2 starter kit
 
 One NVDLA (nv_small) convolution MAC partition, taken from RTL to sign-off.

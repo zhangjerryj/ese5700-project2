@@ -1,0 +1,531 @@
+
+ 	 Check Design Report (c)
+	 ------------------- 
+No subdesign's name is greater than 1.5k in length.
+
+ Feedthrough Module(s)
+ -------------------------
+No feed through module in 'cmac_top'
+
+  Unresolved References & Empty Modules
+  ------------------------------------- 
+No unresolved references in design 'cmac_top'
+
+No empty modules in design 'cmac_top'
+
+ Unloaded Pin(s), Port(s)
+ -------------------------
+No unloaded sequential element in 'cmac_top'
+
+No unloaded port in 'cmac_top'
+
+ Unloaded Combinational Pin(s)
+ -------------------------------
+design 'cmac_top' has the following unloaded combinational elements
+pin:cmac_top/u_core/u_mac_0/mul_98_55_g1376/CO
+pin:cmac_top/u_core/u_mac_0/mul_102_55_g1578/CO
+pin:cmac_top/u_core/u_mac_0/mul_104_55_g1376/CO
+pin:cmac_top/u_core/u_mac_0/mul_92_55_g2654/CO
+pin:cmac_top/u_core/u_mac_0/g2415__4343/S
+pin:cmac_top/u_core/u_mac_0/g4656/S
+pin:cmac_top/u_core/u_mac_0/g5374/CO
+pin:cmac_top/u_core/u_mac_0/g5081_dup5417/CO
+pin:cmac_top/u_core/u_mac_0/g6079/S
+pin:cmac_top/u_core/u_mac_0/g6082/S
+pin:cmac_top/u_core/u_mac_0/g6101/S
+pin:cmac_top/u_core/u_mac_0/g6108/S
+pin:cmac_top/u_core/u_mac_0/g6114/S
+pin:cmac_top/u_core/u_mac_0/g6130/S
+pin:cmac_top/u_core/u_mac_0/g8114/S
+pin:cmac_top/u_core/u_mac_0/g8137/S
+pin:cmac_top/u_core/u_mac_0/g8348/CO
+pin:cmac_top/u_core/u_mac_0/g8350/S
+pin:cmac_top/u_core/u_mac_0/g8543/CO
+pin:cmac_top/u_core/u_mac_0/g9305/CO
+pin:cmac_top/u_core/u_mac_0/g10749/S
+pin:cmac_top/u_core/u_mac_0/g10780/S
+pin:cmac_top/u_core/u_mac_0/g10787/S
+pin:cmac_top/u_core/u_mac_0/g10790/S
+pin:cmac_top/u_core/u_mac_0/g10797/S
+pin:cmac_top/u_core/u_mac_0/g10816/S
+pin:cmac_top/u_core/u_mac_0/g10820/S
+pin:cmac_top/u_core/u_mac_0/g10821/S
+pin:cmac_top/u_core/u_mac_0/g10823/S
+pin:cmac_top/u_core/u_mac_0/g10832/S
+pin:cmac_top/u_core/u_mac_0/g10833/S
+pin:cmac_top/u_core/u_mac_0/g10838/S
+pin:cmac_top/u_core/u_mac_0/g10911/CO
+pin:cmac_top/u_core/u_mac_3/csa_tree_ADD_TC_OP_6_groupi_cdnfadd_018_0/CO
+pin:cmac_top/u_core/u_mac_3/csa_tree_ADD_TC_OP_6_groupi_cdnfadd_018_1/CO
+pin:cmac_top/u_core/u_mac_3/mul_98_55_g1376/CO
+pin:cmac_top/u_core/u_mac_3/mul_92_55_g2656/CO
+pin:cmac_top/u_core/u_mac_3/g4397/S
+pin:cmac_top/u_core/u_mac_3/g4903/CO
+pin:cmac_top/u_core/u_mac_3/g5018/CO
+pin:cmac_top/u_core/u_mac_3/g5891/S
+pin:cmac_top/u_core/u_mac_3/g5921/S
+pin:cmac_top/u_core/u_mac_3/g5939/S
+pin:cmac_top/u_core/u_mac_3/g6514/CO
+pin:cmac_top/u_core/u_mac_3/g8305/CO
+pin:cmac_top/u_core/u_mac_3/g8317/S
+pin:cmac_top/u_core/u_mac_3/g8556/S
+pin:cmac_top/u_core/u_mac_3/mul_100_55_g8689/CO
+pin:cmac_top/u_core/u_mac_3/g8691/CO
+pin:cmac_top/u_core/u_mac_3/g11123/S
+pin:cmac_top/u_core/u_mac_3/g11132/S
+pin:cmac_top/u_core/u_mac_3/g11138/S
+pin:cmac_top/u_core/u_mac_3/g11144/S
+pin:cmac_top/u_core/u_mac_3/g11145/S
+pin:cmac_top/u_core/u_mac_3/g11147/S
+pin:cmac_top/u_core/u_mac_3/g11152/S
+pin:cmac_top/u_core/u_mac_3/g11153/S
+pin:cmac_top/u_core/u_mac_3/g11154/S
+pin:cmac_top/u_core/u_mac_3/g11159/S
+pin:cmac_top/u_core/u_mac_3/g11168/S
+pin:cmac_top/u_core/u_mac_3/g11169/S
+pin:cmac_top/u_core/u_mac_3/g11171/S
+pin:cmac_top/u_core/u_mac_3/g11174/S
+pin:cmac_top/u_core/u_mac_3/g11176/S
+pin:cmac_top/u_core/u_mac_3/g11189/S
+pin:cmac_top/u_core/u_mac_3/g11193/S
+pin:cmac_top/u_core/u_mac_3/g11202/S
+pin:cmac_top/u_core/u_mac_3/g11213/S
+pin:cmac_top/u_core/u_mac_3/g11214/S
+pin:cmac_top/u_core/u_mac_3/g11453/CO
+pin:cmac_top/u_core/u_mac_2/mul_98_55_g1376/CO
+pin:cmac_top/u_core/u_mac_2/mul_104_55_g1376/CO
+pin:cmac_top/u_core/u_mac_2/mul_92_55_g2654/CO
+pin:cmac_top/u_core/u_mac_2/csa_tree_ADD_TC_OP_6_groupi_cdnfadd_018_4663/CO
+pin:cmac_top/u_core/u_mac_2/g4954/S
+pin:cmac_top/u_core/u_mac_2/g5826/S
+pin:cmac_top/u_core/u_mac_2/g5828/S
+pin:cmac_top/u_core/u_mac_2/g5836/S
+pin:cmac_top/u_core/u_mac_2/g5845/S
+pin:cmac_top/u_core/u_mac_2/g5846/S
+pin:cmac_top/u_core/u_mac_2/g5944/CO
+pin:cmac_top/u_core/u_mac_2/mul_92_55_g8134/S
+pin:cmac_top/u_core/u_mac_2/g9411/CO
+pin:cmac_top/u_core/u_mac_2/g11028/S
+pin:cmac_top/u_core/u_mac_2/g11044/S
+pin:cmac_top/u_core/u_mac_2/g11049/S
+pin:cmac_top/u_core/u_mac_2/g11065/S
+pin:cmac_top/u_core/u_mac_2/g11073/S
+pin:cmac_top/u_core/u_mac_2/g11083/S
+pin:cmac_top/u_core/u_mac_2/g11088/S
+pin:cmac_top/u_core/u_mac_2/g11097/S
+pin:cmac_top/u_core/u_mac_2/g11099/S
+pin:cmac_top/u_core/u_mac_2/g11104/S
+pin:cmac_top/u_core/u_mac_2/g11107/S
+pin:cmac_top/u_core/u_mac_2/g11109/S
+pin:cmac_top/u_core/u_mac_2/g11113/S
+pin:cmac_top/u_core/u_mac_2/g11127/S
+pin:cmac_top/u_core/u_mac_2/g11128/S
+pin:cmac_top/u_core/u_mac_2/g11131/S
+pin:cmac_top/u_core/u_mac_2/g11134/S
+pin:cmac_top/u_core/u_mac_1/csa_tree_ADD_TC_OP_6_groupi_cdnfadd_018_0/CO
+pin:cmac_top/u_core/u_mac_1/mul_98_55_g1376/CO
+pin:cmac_top/u_core/u_mac_1/mul_102_55_g1578/CO
+pin:cmac_top/u_core/u_mac_1/mul_104_55_g1376/CO
+pin:cmac_top/u_core/u_mac_1/g368/CO
+pin:cmac_top/u_core/u_mac_1/g4865/S
+pin:cmac_top/u_core/u_mac_1/mul_94_55_g5005/S
+pin:cmac_top/u_core/u_mac_1/g5515/CO
+pin:cmac_top/u_core/u_mac_1/g6243/S
+pin:cmac_top/u_core/u_mac_1/g6246/S
+pin:cmac_top/u_core/u_mac_1/g6253/S
+pin:cmac_top/u_core/u_mac_1/g6257/S
+pin:cmac_top/u_core/u_mac_1/g6277/S
+pin:cmac_top/u_core/u_mac_1/g6285/S
+pin:cmac_top/u_core/u_mac_1/g6302/S
+pin:cmac_top/u_core/u_mac_1/g7711/S
+pin:cmac_top/u_core/u_mac_1/g8673/S
+pin:cmac_top/u_core/u_mac_1/g8840/S
+pin:cmac_top/u_core/u_mac_1/g10548/CO
+pin:cmac_top/u_core/u_mac_1/g10914/S
+pin:cmac_top/u_core/u_mac_1/g10915/S
+pin:cmac_top/u_core/u_mac_1/g10930/S
+pin:cmac_top/u_core/u_mac_1/g10953/S
+pin:cmac_top/u_core/u_mac_1/g10956/S
+pin:cmac_top/u_core/u_mac_1/g10959/S
+pin:cmac_top/u_core/u_mac_1/g10962/S
+pin:cmac_top/u_core/u_mac_1/g10963/S
+pin:cmac_top/u_core/u_mac_1/g10971/S
+pin:cmac_top/u_core/u_mac_1/g10974/S
+pin:cmac_top/u_core/u_mac_1/g10985/S
+pin:cmac_top/u_core/u_mac_1/g10988/S
+pin:cmac_top/u_core/u_mac_1/g10991/S
+pin:cmac_top/u_core/u_mac_1/g10993/S
+pin:cmac_top/u_core/u_mac_1/g10999/S
+pin:cmac_top/u_core/u_mac_1/g11055/CO
+Total number of unloaded combinational elements in design 'cmac_top' : 135
+
+ Assigns
+ ------- 
+Total number of assign statements in design 'cmac_top' : 0
+
+ Undriven Port(s)/Pin(s)
+ ------------------------
+No undriven combinational pin in 'cmac_top'
+
+No undriven sequential pin in 'cmac_top'
+
+The following hierarchical pin(s) in design 'cmac_top' are undriven
+hpin:cmac_top/u_core/dla_clk_ovr_on_sync 	 (fanout : 0)
+hpin:cmac_top/u_core/global_clk_ovr_on_sync 	 (fanout : 0)
+hpin:cmac_top/u_core/reg2dp_conv_mode[0] 	 (fanout : 0)
+hpin:cmac_top/u_core/reg2dp_op_en[0] 	 (fanout : 0)
+hpin:cmac_top/u_core/slcg_op_en[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/slcg_op_en[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/slcg_op_en[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/slcg_op_en[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/slcg_op_en[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/slcg_op_en[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/slcg_op_en[0] 	 (fanout : 0)
+hpin:cmac_top/u_core/tmc2slcg_disable_clock_gating 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/nvdla_wg_clk 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/nvdla_core_rstn 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/cfg_is_wg 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/cfg_reg_en 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/dat_actv_pvld[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/dat_actv_pvld[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/dat_actv_pvld[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/dat_actv_pvld[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/dat_actv_pvld[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/dat_actv_pvld[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/dat_actv_pvld[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/wt_actv_pvld[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/wt_actv_pvld[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/wt_actv_pvld[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/wt_actv_pvld[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/wt_actv_pvld[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/wt_actv_pvld[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_0/wt_actv_pvld[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/nvdla_wg_clk 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/nvdla_core_rstn 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/cfg_is_wg 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/cfg_reg_en 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/dat_actv_pvld[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/dat_actv_pvld[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/dat_actv_pvld[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/dat_actv_pvld[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/dat_actv_pvld[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/dat_actv_pvld[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/dat_actv_pvld[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/wt_actv_pvld[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/wt_actv_pvld[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/wt_actv_pvld[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/wt_actv_pvld[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/wt_actv_pvld[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/wt_actv_pvld[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_1/wt_actv_pvld[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/nvdla_wg_clk 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/nvdla_core_rstn 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/cfg_is_wg 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/cfg_reg_en 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/dat_actv_pvld[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/dat_actv_pvld[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/dat_actv_pvld[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/dat_actv_pvld[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/dat_actv_pvld[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/dat_actv_pvld[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/dat_actv_pvld[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/wt_actv_pvld[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/wt_actv_pvld[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/wt_actv_pvld[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/wt_actv_pvld[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/wt_actv_pvld[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/wt_actv_pvld[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_2/wt_actv_pvld[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/nvdla_wg_clk 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/nvdla_core_rstn 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/cfg_is_wg 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/cfg_reg_en 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/dat_actv_pvld[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/dat_actv_pvld[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/dat_actv_pvld[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/dat_actv_pvld[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/dat_actv_pvld[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/dat_actv_pvld[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/dat_actv_pvld[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/wt_actv_pvld[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/wt_actv_pvld[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/wt_actv_pvld[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/wt_actv_pvld[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/wt_actv_pvld[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/wt_actv_pvld[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_mac_3/wt_actv_pvld[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/nvdla_wg_clk 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/cfg_is_wg 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/cfg_reg_en 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[18] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[17] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[16] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[15] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[14] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[13] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[12] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[11] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[10] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[9] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[8] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data0[0] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[18] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[17] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[16] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[15] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[14] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[13] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[12] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[11] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[10] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[9] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[8] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data1[0] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[18] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[17] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[16] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[15] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[14] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[13] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[12] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[11] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[10] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[9] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[8] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data2[0] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[18] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[17] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[16] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[15] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[14] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[13] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[12] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[11] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[10] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[9] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[8] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[6] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_data3[0] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_mask[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_mask[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_mask[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_mask[0] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_pd[7] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_pd[5] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_pd[4] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_pd[3] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_pd[2] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_pd[1] 	 (fanout : 0)
+hpin:cmac_top/u_core/u_rt_out/out_pd[0] 	 (fanout : 0)
+Total number of hierarchical undriven pins in design 'cmac_top' : 174
+
+No undriven port in 'cmac_top'
+
+ Multidriven Port(s)/Pin(s)
+--------------------------
+
+No multidriven combinational pin in 'cmac_top'
+
+No multidriven sequential pin in 'cmac_top'
+
+No multidriven hierarchical pin in 'cmac_top'
+
+No multidriven ports in 'cmac_top'
+
+No multidriven unloaded nets in 'cmac_top'
+
+  Constant Pin(s)
+  ----------------
+No constant combinational pin(s) in design 'cmac_top'
+
+design 'cmac_top' has the following constant input sequential pin(s)
+pin:cmac_top/u_core/u_mac_0/pp_pvld_d0_d1_reg/RN
+pin:cmac_top/u_core/u_mac_0/pp_pvld_d0_d2_reg/RN
+pin:cmac_top/u_core/u_mac_3/pp_pvld_d0_d1_reg/RN
+pin:cmac_top/u_core/u_mac_3/pp_pvld_d0_d2_reg/RN
+pin:cmac_top/u_core/u_mac_2/pp_pvld_d0_d1_reg/RN
+pin:cmac_top/u_core/u_mac_2/pp_pvld_d0_d2_reg/RN
+pin:cmac_top/u_core/u_mac_1/pp_pvld_d0_d1_reg/RN
+pin:cmac_top/u_core/u_mac_1/pp_pvld_d0_d2_reg/RN
+Total number of constant sequential pins in design 'cmac_top' : 8
+
+No constant hierarchical pin(s) in design 'cmac_top'
+
+No constant connected ports in design 'cmac_top'
+
+  Preserved instances(s)
+  ----------------
+No preserved combinational instance(s) in design 'cmac_top'
+No preserved sequential instance(s) in design 'cmac_top'
+No preserved hierarchical instance(s) in design 'cmac_top'
+
+  Physical only instances(s)
+  ----------------
+No physical only instance(s) in design 'cmac_top'
+
+  Logical only instance(s) and linked libcells
+    -----------------------------------------
+No logical only instance(s) in design 'cmac_top'
+
+Libcells with no corresponding LEF
+----------------------------------
+No libcell(s) found.
+
+LEF cells with no corresponding libcell
+---------------------------------------
+lib_cell:default_emulate_libset_max/physical_cells/DFF2RX1
+lib_cell:default_emulate_libset_max/physical_cells/DFF2RX2
+lib_cell:default_emulate_libset_max/physical_cells/DFF2X1
+lib_cell:default_emulate_libset_max/physical_cells/DFF2X2
+lib_cell:default_emulate_libset_max/physical_cells/DFF4RX1
+lib_cell:default_emulate_libset_max/physical_cells/DFF4RX2
+lib_cell:default_emulate_libset_max/physical_cells/DFF4X1
+lib_cell:default_emulate_libset_max/physical_cells/DFF4X2
+lib_cell:default_emulate_libset_max/physical_cells/FILL1
+lib_cell:default_emulate_libset_max/physical_cells/FILL16
+lib_cell:default_emulate_libset_max/physical_cells/FILL2
+lib_cell:default_emulate_libset_max/physical_cells/FILL32
+lib_cell:default_emulate_libset_max/physical_cells/FILL4
+lib_cell:default_emulate_libset_max/physical_cells/FILL64
+lib_cell:default_emulate_libset_max/physical_cells/FILL8
+lib_cell:default_emulate_libset_max/physical_cells/FSWNX1
+lib_cell:default_emulate_libset_max/physical_cells/FSWX1
+lib_cell:default_emulate_libset_max/physical_cells/HSWDNX1
+lib_cell:default_emulate_libset_max/physical_cells/HSWDX1
+lib_cell:default_emulate_libset_max/physical_cells/HSWNX1
+lib_cell:default_emulate_libset_max/physical_cells/HSWX1
+lib_cell:default_emulate_libset_max/physical_cells/ISOHLDX1_OFF
+lib_cell:default_emulate_libset_max/physical_cells/ISOHLDX1_ON
+lib_cell:default_emulate_libset_max/physical_cells/ISOHX1_OFF
+lib_cell:default_emulate_libset_max/physical_cells/ISOHX1_ON
+lib_cell:default_emulate_libset_max/physical_cells/ISOLX1_OFF
+lib_cell:default_emulate_libset_max/physical_cells/ISOLX1_ON
+lib_cell:default_emulate_libset_max/physical_cells/ISONLX1_OFF
+lib_cell:default_emulate_libset_max/physical_cells/ISONLX1_ON
+lib_cell:default_emulate_libset_max/physical_cells/LSHL_ISOH_X1_FROM_OFF
+lib_cell:default_emulate_libset_max/physical_cells/LSHL_ISOH_X1_TO_ON
+lib_cell:default_emulate_libset_max/physical_cells/LSHL_ISOL_X1_FROM_OFF
+lib_cell:default_emulate_libset_max/physical_cells/LSHL_ISOL_X1_TO_ON
+lib_cell:default_emulate_libset_max/physical_cells/LSHL_ISONH_X1_FROM_OFF
+lib_cell:default_emulate_libset_max/physical_cells/LSHL_ISONH_X1_TO_ON
+lib_cell:default_emulate_libset_max/physical_cells/LSHL_ISONL_X1_FROM_OFF
+lib_cell:default_emulate_libset_max/physical_cells/LSHL_ISONL_X1_TO_ON
+lib_cell:default_emulate_libset_max/physical_cells/LSHLX1_FROM
+lib_cell:default_emulate_libset_max/physical_cells/LSHLX1_TO
+lib_cell:default_emulate_libset_max/physical_cells/LSLH_ISOH_X1_FROM_OFF
+lib_cell:default_emulate_libset_max/physical_cells/LSLH_ISOH_X1_TO_ON
+lib_cell:default_emulate_libset_max/physical_cells/LSLH_ISOL_X1_FROM_OFF
+lib_cell:default_emulate_libset_max/physical_cells/LSLH_ISOL_X1_TO_ON
+lib_cell:default_emulate_libset_max/physical_cells/LSLH_ISONH_X1_FROM_OFF
+lib_cell:default_emulate_libset_max/physical_cells/LSLH_ISONH_X1_TO_ON
+lib_cell:default_emulate_libset_max/physical_cells/LSLH_ISONL_X1_FROM_OFF
+lib_cell:default_emulate_libset_max/physical_cells/LSLH_ISONL_X1_TO_ON
+lib_cell:default_emulate_libset_max/physical_cells/LSLHX1_FROM
+lib_cell:default_emulate_libset_max/physical_cells/LSLHX1_TO
+lib_cell:default_emulate_libset_max/physical_cells/PBUFX2
+lib_cell:default_emulate_libset_max/physical_cells/PINVX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFNQX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFNRQX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFNRX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFNSQX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFNSRQX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFNSRX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFNSX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFNX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFQX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFRQX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFRX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFSQX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFSRQX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFSRX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFSX1
+lib_cell:default_emulate_libset_max/physical_cells/RDFFX1
+lib_cell:default_emulate_libset_max/physical_cells/RTLATRX1
+lib_cell:default_emulate_libset_max/physical_cells/RTLATSRX1
+lib_cell:default_emulate_libset_max/physical_cells/RTLATX1
+lib_cell:default_emulate_libset_max/physical_cells/SDFF2RX1
+lib_cell:default_emulate_libset_max/physical_cells/SDFF2RX2
+lib_cell:default_emulate_libset_max/physical_cells/SDFF4RX1
+lib_cell:default_emulate_libset_max/physical_cells/SDFF4RX2
+lib_cell:default_emulate_libset_max/physical_cells/SPDFF2RX1
+lib_cell:default_emulate_libset_max/physical_cells/SPDFF2RX2
+lib_cell:default_emulate_libset_max/physical_cells/SPDFF4RX1
+lib_cell:default_emulate_libset_max/physical_cells/SPDFF4RX2
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFNQX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFNRQX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFNRX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFNSQX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFNSRQX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFNSRX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFNSX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFNX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFQX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFRQX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFRX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFSQX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFSRQX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFSRX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFSX1
+lib_cell:default_emulate_libset_max/physical_cells/SRDFFX1
+lib_cell:default_emulate_libset_max/physical_cells/HSWBX1
+lib_cell:default_emulate_libset_max/physical_cells/HSWCX1
+Total number cell(s) with only physical (LEF) Info : 96
+
+ Summary
+ ------- 
+
+              Name                       Total
+----------------------------------------------
+Unresolved References                        0
+Empty Modules                                0
+Unloaded Port(s)                             0
+Unloaded Sequential Pin(s)                   0
+Unloaded Combinational Pin(s)              135
+Assigns                                      0
+Undriven Port(s)                             0
+Undriven Leaf Pin(s)                         0
+Undriven hierarchical pin(s)               174
+Multidriven Port(s)                          0
+Multidriven Leaf Pin(s)                      0
+Multidriven hierarchical Pin(s)              0
+Multidriven unloaded net(s)                  0
+Constant Port(s)                             0
+Constant Leaf Pin(s)                         8
+Constant hierarchical Pin(s)                 0
+Preserved leaf instance(s)                   0
+Preserved hierarchical instance(s)           0
+Feedthrough Modules(s)                       0
+Libcells with no LEF cell                    0
+Physical (LEF) cells with no libcell        96
+Subdesigns with long module name             0
+Physical only instance(s)                    0
+Logical only instance(s)                     0
+
+  Done Checking the design.

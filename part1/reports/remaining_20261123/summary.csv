@@ -1,0 +1,10 @@
+variant,period_ns,wns_ps,violations,area_um2,sequential_cells,icgs,flip_flops,gated_flops,power_mW,register_mW,clock_mW,fom_syn,directory
+combined_trim,5.2,0.0,0,29698.254,1692,84,1608,1573,2.58745,0.704682,0.0797438,92760.17354127645,/vast/projects/radway/ese-5700-fall/djindal/project2-addendum/out/part1_20261123/remaining/combined_trim_P5.2
+trim,5.2,0.0,0,57705.318,1100,0,1100,0,5.56682,0.721518,0.0,387776.67857814603,/vast/projects/radway/ese-5700-fall/djindal/project2-addendum/out/part1_20261123/remaining/trim_P5.2
+dotprod,5.2,0.0,0,77402.124,1600,0,1600,0,7.51957,1.02962,0.0,702594.1895483495,/vast/projects/radway/ese-5700-fall/djindal/project2-addendum/out/part1_20261123/remaining_v2/dotprod_P5.2
+combined_all,5.2,1.2,0,24533.712,1220,84,1136,1101,1.8010000000000002,0.396729,0.0650987,53337.86705520001,/vast/projects/radway/ese-5700-fall/djindal/project2-addendum/out/part1_20261123/remaining_v2/combined_all_P5.2
+combined_trim,6.0,251.0,0,26334.342,1692,84,1608,1573,1.90561,0.6105229999999999,0.0691126,80651.22662992502,/vast/projects/radway/ese-5700-fall/djindal/project2-addendum/out/part1_20261123/clock_remaining/combined_trim_P6.0
+combined_trim,5.5,10.6,0,29211.93,1692,84,1608,1573,2.40953,0.668009,0.0753947,95053.90206295649,/vast/projects/radway/ese-5700-fall/djindal/project2-addendum/out/part1_20261123/clock_remaining/combined_trim_P5.5
+trim,4.9,0.0,0,72781.362,1100,0,1100,0,7.56879,0.756461,0.0,590460.399368591,/vast/projects/radway/ese-5700-fall/djindal/project2-addendum/out/part1_20261123/clock_remaining/trim_P4.9
+combined_all,5.5,1.6,0,25540.56,1220,84,1136,1101,1.8466,0.371892,0.0615484,63691.37242875001,/vast/projects/radway/ese-5700-fall/djindal/project2-addendum/out/part1_20261123/clock_all/combined_all_P5.5
+combined_all,6.0,232.8,0,22978.638,1220,84,1136,1101,1.4764599999999999,0.33765100000000003,0.0564201,54525.599777378564,/vast/projects/radway/ese-5700-fall/djindal/project2-addendum/out/part1_20261123/clock_all/combined_all_P6.0

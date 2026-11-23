@@ -122,8 +122,11 @@ close $fh
 puts "SUMMARY: flops=$total  vcd=$have_vcd"
 
 # ---- outputs
+report_timing -from [get_ports {dat_* wt_*}] -max_paths 10 > $R/syn_io_inputs.rpt
+report_timing -to [all_outputs] -max_paths 10 > $R/syn_io_outputs.rpt
 write_hdl > $OUT/$DESIGN.syn.v
 write_sdc > $OUT/$DESIGN.syn.sdc
 write_do_lec -golden_design rtl -revised_design $OUT/$DESIGN.syn.v \
              -logfile $OUT/reports/lec.log > $OUT/lec.do
+puts "PART1_SYNTHESIS_COMPLETE"
 exit
