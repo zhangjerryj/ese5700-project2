@@ -88,34 +88,46 @@ wire dat_actv_nz7 = dat_actv_nz[7];
 `ifdef DESIGNWARE_NOEXIST
 wire signed [19 -1:0] sum_out;
 wire [8 -1:0] op_out_pvld;
-assign op_out_pvld[0] = wt_actv_pvld[0] & dat_actv_pvld[0] & wt_actv_nz0 & dat_actv_nz0;
-wire signed [18-1:0] mout_0 = ($signed(wt_actv_data0) * $signed(dat_actv_data0)) & $signed({18{op_out_pvld[0]}});
-assign op_out_pvld[1] = wt_actv_pvld[1] & dat_actv_pvld[1] & wt_actv_nz1 & dat_actv_nz1;
-wire signed [18-1:0] mout_1 = ($signed(wt_actv_data1) * $signed(dat_actv_data1)) & $signed({18{op_out_pvld[1]}});
-assign op_out_pvld[2] = wt_actv_pvld[2] & dat_actv_pvld[2] & wt_actv_nz2 & dat_actv_nz2;
-wire signed [18-1:0] mout_2 = ($signed(wt_actv_data2) * $signed(dat_actv_data2)) & $signed({18{op_out_pvld[2]}});
-assign op_out_pvld[3] = wt_actv_pvld[3] & dat_actv_pvld[3] & wt_actv_nz3 & dat_actv_nz3;
-wire signed [18-1:0] mout_3 = ($signed(wt_actv_data3) * $signed(dat_actv_data3)) & $signed({18{op_out_pvld[3]}});
-assign op_out_pvld[4] = wt_actv_pvld[4] & dat_actv_pvld[4] & wt_actv_nz4 & dat_actv_nz4;
-wire signed [18-1:0] mout_4 = ($signed(wt_actv_data4) * $signed(dat_actv_data4)) & $signed({18{op_out_pvld[4]}});
-assign op_out_pvld[5] = wt_actv_pvld[5] & dat_actv_pvld[5] & wt_actv_nz5 & dat_actv_nz5;
-wire signed [18-1:0] mout_5 = ($signed(wt_actv_data5) * $signed(dat_actv_data5)) & $signed({18{op_out_pvld[5]}});
-assign op_out_pvld[6] = wt_actv_pvld[6] & dat_actv_pvld[6] & wt_actv_nz6 & dat_actv_nz6;
-wire signed [18-1:0] mout_6 = ($signed(wt_actv_data6) * $signed(dat_actv_data6)) & $signed({18{op_out_pvld[6]}});
-assign op_out_pvld[7] = wt_actv_pvld[7] & dat_actv_pvld[7] & wt_actv_nz7 & dat_actv_nz7;
-wire signed [18-1:0] mout_7 = ($signed(wt_actv_data7) * $signed(dat_actv_data7)) & $signed({18{op_out_pvld[7]}});
-assign sum_out = 
-    mout_0
-    + mout_1
-    + mout_2
-    + mout_3
-    + mout_4
-    + mout_5
-    + mout_6
-    + mout_7
-; 
+
+wire signed [17:0] mout_0 =
+    $signed(wt_actv_data0 & {8{op_out_pvld[0]}}) *
+    $signed(dat_actv_data0 & {8{op_out_pvld[0]}});
+
+wire signed [17:0] mout_1 =
+    $signed(wt_actv_data1 & {8{op_out_pvld[1]}}) *
+    $signed(dat_actv_data1 & {8{op_out_pvld[1]}});
+
+wire signed [17:0] mout_2 =
+    $signed(wt_actv_data2 & {8{op_out_pvld[2]}}) *
+    $signed(dat_actv_data2 & {8{op_out_pvld[2]}});
+
+wire signed [17:0] mout_3 =
+    $signed(wt_actv_data3 & {8{op_out_pvld[3]}}) *
+    $signed(dat_actv_data3 & {8{op_out_pvld[3]}});
+
+wire signed [17:0] mout_4 =
+    $signed(wt_actv_data4 & {8{op_out_pvld[4]}}) *
+    $signed(dat_actv_data4 & {8{op_out_pvld[4]}});
+
+wire signed [17:0] mout_5 =
+    $signed(wt_actv_data5 & {8{op_out_pvld[5]}}) *
+    $signed(dat_actv_data5 & {8{op_out_pvld[5]}});
+
+wire signed [17:0] mout_6 =
+    $signed(wt_actv_data6 & {8{op_out_pvld[6]}}) *
+    $signed(dat_actv_data6 & {8{op_out_pvld[6]}});
+
+wire signed [17:0] mout_7 =
+    $signed(wt_actv_data7 & {8{op_out_pvld[7]}}) *
+    $signed(dat_actv_data7 & {8{op_out_pvld[7]}});
+
+assign op_out_pvld =
+    wt_actv_pvld & dat_actv_pvld & wt_actv_nz & dat_actv_nz;
+
+ 
 
 `endif
+
 `ifndef DESIGNWARE_NOEXIST
 wire [19 -1:0] sum_out;
 wire [19*8*2-1:0] full_mul_result;
@@ -228,51 +240,64 @@ assign full_mul_result[285 + 19 - 1 : 285] = {{1{mout_15[18-1]}}, mout_15} & {19
 DW02_sum #(8*2, 19) fsum (.INPUT(full_mul_result), .SUM(sum_out));
 `endif
 //add pipeline for retiming
-wire pp_pvld_d0 = (dat_actv_pvld[0] & wt_actv_pvld[0]);
-//wire [19 -1:0] sum_out_d0 = $unsigned(sum_out);
-wire [19 -1:0] sum_out_d0 = sum_out;
-reg [19-1:0] sum_out_d0_d1;
-always @(posedge nvdla_core_clk) begin
-    if ((pp_pvld_d0)) begin
-        sum_out_d0_d1[19-1:0] <= sum_out_d0[19-1:0];
-    end
-end
+
+// Manual pipeline: products -> two partial sums -> final sum.
+// Preserve the original three-cycle valid pipeline and load enables.
+wire pp_pvld_d0 = dat_actv_pvld[0] & wt_actv_pvld[0];
 
 reg pp_pvld_d0_d1;
-always @(posedge nvdla_core_clk) begin
-    pp_pvld_d0_d1 <= pp_pvld_d0;
-end
-
-reg [19-1:0] sum_out_d0_d2;
-always @(posedge nvdla_core_clk) begin
-    if ((pp_pvld_d0_d1)) begin
-        sum_out_d0_d2[19-1:0] <= sum_out_d0_d1[19-1:0];
-    end
-end
-
 reg pp_pvld_d0_d2;
-always @(posedge nvdla_core_clk) begin
-    pp_pvld_d0_d2 <= pp_pvld_d0_d1;
-end
+reg pp_pvld_d0_d3;
 
-reg [19-1:0] sum_out_d0_d3;
+reg signed [17:0] product_q [0:7];
+reg signed [18:0] partial_lo_q;
+reg signed [18:0] partial_hi_q;
+reg [18:0] sum_out_d0_d3;
+
+assign sum_out = partial_lo_q + partial_hi_q;
+
 always @(posedge nvdla_core_clk) begin
-    if ((pp_pvld_d0_d2)) begin
-        sum_out_d0_d3[19-1:0] <= sum_out_d0_d2[19-1:0];
+    //valid bits advance cycle
+    pp_pvld_d0_d1 <= pp_pvld_d0;
+    pp_pvld_d0_d2 <= pp_pvld_d0_d1;
+    pp_pvld_d0_d3 <= pp_pvld_d0_d2;
+
+    // Stage 1: capture the eight existing masked products.
+    if (pp_pvld_d0) begin
+        product_q[0] <= mout_0;
+        product_q[1] <= mout_1;
+        product_q[2] <= mout_2;
+        product_q[3] <= mout_3;
+        product_q[4] <= mout_4;
+        product_q[5] <= mout_5;
+        product_q[6] <= mout_6;
+        product_q[7] <= mout_7;
+    end
+
+    // Stage 2: sum each group of four products.
+    // Explicitly sign-extend each product to 19 bits.
+    if (pp_pvld_d0_d1) begin
+        partial_lo_q <=
+            $signed({product_q[0][17], product_q[0]})
+          + $signed({product_q[1][17], product_q[1]})
+          + $signed({product_q[2][17], product_q[2]})
+          + $signed({product_q[3][17], product_q[3]});
+
+        partial_hi_q <=
+            $signed({product_q[4][17], product_q[4]})
+          + $signed({product_q[5][17], product_q[5]})
+          + $signed({product_q[6][17], product_q[6]})
+          + $signed({product_q[7][17], product_q[7]});
+    end
+
+    // Stage 3: capture the final sum.
+    if (pp_pvld_d0_d2) begin
+        sum_out_d0_d3 <= sum_out;
     end
 end
 
-reg pp_pvld_d0_d3;
-always @(posedge nvdla_core_clk) begin
-    pp_pvld_d0_d3 <= pp_pvld_d0_d2;
-end
+assign mac_out_data = sum_out_d0_d3;
+assign mac_out_pvld = pp_pvld_d0_d3;
 
-wire [19-1:0] sum_out_dd;
-assign sum_out_dd = sum_out_d0_d3;
-
-wire pp_pvld_dd;
-assign pp_pvld_dd = pp_pvld_d0_d3;
-
-assign mac_out_pvld=pp_pvld_dd;
-assign mac_out_data=sum_out_dd;
 endmodule // NV_NVDLA_CMAC_CORE_mac
+
