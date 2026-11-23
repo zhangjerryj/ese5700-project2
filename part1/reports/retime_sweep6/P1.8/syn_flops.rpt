@@ -1,0 +1,12 @@
+Sequential cells by submodule (cmac_top)
+u_rt_in         318
+u_active        809
+u_mac_0         401
+u_mac_1         401
+u_mac_2         401
+u_mac_3         401
+u_rt_out        183
+u_cfg             3
+core_other       20
+top              30
+TOTAL          2967

@@ -1,0 +1,2 @@
+tag,period_ns,slack_ps,tns_ps,viol_paths,cell_area_um2,flops,power_mW
+opiso_sweep1,4.9,0.1,0.0,0,40028.022,1600,3.5013

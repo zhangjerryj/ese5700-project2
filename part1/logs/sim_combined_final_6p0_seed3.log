@@ -1,0 +1,11 @@
+xrun -q -sv -define SYNTHESIS -timescale 1ns/1ps -access +r tb/tb_cmac.sv rtl/NV_CLK_gate_power.v rtl/nvdla/NV_NVDLA_CMAC_CORE_cfg.v rtl/nvdla/NV_NVDLA_CMAC_CORE_rt_in.v rtl/nvdla/NV_NVDLA_CMAC_CORE_active.v rtl/nvdla/NV_NVDLA_CMAC_CORE_mac.v rtl/nvdla/NV_NVDLA_CMAC_CORE_rt_out.v rtl/nvdla/NV_NVDLA_CMAC_CORE_slcg.v rtl/nvdla/NV_NVDLA_CMAC_core.v rtl/cmac_top.v ref/ref_cmac.v +seed=3 +stripes=400 +tclk=6.0 
+xcelium> source /vast/projects/radway/cad-tools/cadence/installs/XCELIUM2403/tools/xcelium/files/xmsimrc
+xcelium> run
+------------------------------------------------------------
+tb_cmac: 400 stripes, 3286 output beats expected, 3286 from DUT, 52833 nonzero MACs
+tb_cmac: DUT latency 9..9 cycles, input window 4685 cycles (13..4697)
+tb_cmac: PASS
+------------------------------------------------------------
+Simulation complete via $finish(1) at time 28239 NS + 0
+./tb/tb_cmac.sv:365   $finish;
+xcelium> exit

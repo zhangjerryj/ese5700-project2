@@ -1,0 +1,2 @@
+tag,period_ns,slack_ps,tns_ps,viol_paths,cell_area_um2,flops,power_mW
+cg_sweep2,4.8,-19.9,-145.1,11,63461.178,1734,6.2629

@@ -1,0 +1,5 @@
+tag,period_ns,slack_ps,tns_ps,viol_paths,cell_area_um2,flops,power_mW
+pipe_rtl_sweep1,4.4,0.1,0.0,0,43208.622,2104,4.5279
+pipe_rtl_sweep1,3.8,2.3,0.0,0,44059.176,2104,5.3843
+pipe_rtl_sweep1,3.2,0.1,0.0,0,50794.524,2104,7.0782
+pipe_rtl_sweep1,2.8,0.0,0.0,0,64958.112,2104,10.4898

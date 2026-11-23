@@ -1,0 +1,2 @@
+tag,period_ns,slack_ps,tns_ps,viol_paths,cell_area_um2,flops,power_mW
+retime_sweep3,2.4,0.0,0.0,0,54761.724,2463,10.6313
