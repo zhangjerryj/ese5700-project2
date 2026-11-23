@@ -19,3 +19,6 @@ noneq.*
 timingReports/
 # submission tarballs
 submit-*.tar.gz
+.simvision/
+.rs_*.tstamp
+*~
