@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,array,amsmath,xcolor,caption,float,subcaption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{screenshots/}}
+
+\newcommand{\ai}{\noindent\textit{Drafted with Claude (Anthropic) from our own tool reports, logs and calculations; checked and edited by the team.}\par\smallskip}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\um}{\,$\mu$m}
+\newcommand{\umsq}{\,$\mu$m$^2$}
+
+\title{ESE 5700 Project 2, Part 2:\\Physical Design of the NVDLA MAC Array}
+\author{Dhruva Jindal (\texttt{djindal}) \and Jerry Zhang (\texttt{jerryjz})}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Team and contributions}
+\begin{tabular}{@{}lp{0.72\linewidth}@{}}
+\toprule
+Member & Contribution \\
+\midrule
+Dhruva Jindal & Floorplan and pin plan (2.1), power grid and IR-drop hand estimate (2.2), placement and pre-CTS analysis (2.3); the floorplan, pin, power and placement stages of \texttt{scripts/innovus.tcl}. \\
+Jerry Zhang & Clock-tree synthesis and hold fixing (2.4), routing and physical checks (2.5), floorplan exploration (2.6). \todo{Jerry: confirm} \\
+\bottomrule
+\end{tabular}
+
+\medskip\noindent\textbf{AI use.} Sections marked with an italic note were drafted with Claude (Anthropic) from our own reports; every number was checked against the cited report or log.
+
+\medskip\noindent\textbf{Starting point.} The final Part~1 design (\texttt{out/cmac\_top.syn.v}, CLK\_PERIOD = 6.0\,ns): 6,501 cells, 22,979\umsq\ of cell area, 1,136 flip-flops, 84 ICGs, Genus WNS $+233$\,ps, workload power 1.48\,mW. Innovus 23.10, library \texttt{gsclib045} slow corner (0.9\,V, 125\,$^\circ$C), one view for setup and hold. Reports are in \texttt{part2/reports/base\_place/}; the run log is \texttt{part2/logs/base\_place.innovus.txt}.
+
+%=====================================================================
+\section{Floorplan (2.1)}
+\ai
+\paragraph{Core size.} The rows are 1.71\um\ tall and the sites 0.2\um\ wide (\texttt{SITE CoreSite SIZE 0.2 BY 1.71}). We target 70\% utilization, the value the Part~1 FOM estimate assumes, with a square core:
+\[
+A_\text{core} = \frac{22{,}979}{0.70} = 32{,}830\ \mu\text{m}^2 \;\Rightarrow\; 181\ \mu\text{m per side}.
+\]
+\texttt{floorPlan -site CoreSite -r 1.0 0.70 10 10 10 10} snaps this to the placement grid:
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Core & $183.0 \times 179.6$\um\ = 32,860\umsq, 105 rows \\
+Die & $203.0 \times 199.7$\um\ = 40,540\umsq \\
+Core-to-die margin & 10\um\ each side (holds the power ring, 9\um) \\
+Utilization after floorplan / after placement & 69.9\% / 70.9\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+Placement adds about 750 cells (buffers from optimization and 85 tie cells), so the final cell area is 23,297\umsq.
+
+\paragraph{Pin plan.} 159 data inputs plus \texttt{clk} and \texttt{rstn} enter, and 91 outputs leave, every cycle. Data and weights are registered in \texttt{u\_active}, consumed by all four MAC cells, and the 76 output bits leave from the MAC cells. We therefore bring the two operand buses in on two adjacent edges and take the results out on the far edge, so signals flow from the West and North toward the East:
+
+\begin{center}\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Edge & Pins & Count & Layer \\
+\midrule
+West & \texttt{dat\_pvld}, \texttt{dat\_mask[7:0]}, \texttt{dat\_pd[8:0]}, \texttt{dat\_data[63:0]} & 82 & Metal3 \\
+North & \texttt{wt\_pvld}, \texttt{wt\_mask[7:0]}, \texttt{wt\_sel[3:0]}, \texttt{wt\_data[63:0]} & 77 & Metal4 \\
+East & \texttt{out\_pvld}, \texttt{out\_mask}, \texttt{out\_pd}, \texttt{out\_data[75:0]}, \texttt{done} & 91 & Metal3 \\
+South & \texttt{clk}, \texttt{rstn} (20\um\ apart) & 2 & Metal4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Pins are centered on each edge at a 2\um\ pitch (10 routing tracks), so even the busiest edge (91 pins, 182\um) stays clear of the corners. Pins use Metal3/4, the lowest layers that run perpendicular to their edge, leaving Metal1/2 for cell pins and Metal10/11 for power. \texttt{checkPinAssignment} reports all 252 pins legally placed. A first attempt that spread pins over the full edge put the end pins in the die corners (8 illegal pins), which is why we use a fixed pitch. Fig.~\ref{fig:modules} in 2.3 shows the plan works: \texttt{u\_active} spreads along the West and North input edges, and the four MAC cells form compact blocks between it and the East edge.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.50\linewidth}\centering
+\includegraphics[width=\linewidth]{p2_1_floorplan.png}
+\caption{Whole die after the floorplan stage.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.46\linewidth}\centering
+\includegraphics[width=\linewidth,trim=26 34 17 26,clip]{p2_1_pins_zoom.png}
+\caption{North-West corner: West pins at 2\um\ pitch, VSS (outer) and VDD (inner) rings.}
+\end{subfigure}
+\caption{Floorplan and pin plan: \texttt{dat\_*} West, \texttt{wt\_*} North, outputs East, \texttt{clk}/\texttt{rstn} South. The yellow vertical pairs are the Metal10 power stripes; the blue lines are the Metal1 follow-pin rails.}
+\label{fig:floorplan}
+\end{figure}
+
+%=====================================================================
+\section{Power grid (2.2)}
+\ai
+\paragraph{Grid.} A core ring on the two thick top layers (Metal11 horizontal, Metal10 vertical; 2\um\ wide, 2\um\ spacing), vertical Metal10 VDD/VSS stripe pairs every 40\um, and Metal1 follow-pin rails in every row. \texttt{sroute} ties the rails to the ring and stripes. Innovus created 8 ring wires, 9 stripe wires and 106 follow-pin connections, with 0 PG shorts (\texttt{floorplan\_pg\_short.rpt}). Fig.~\ref{fig:grid} shows a via stack at every rail/stripe crossing, VDD on one set of rails and VSS on the alternate set.
+
+\paragraph{Hand IR-drop estimate (sized before building).} Sheet resistances are from the LEF (\texttt{RESISTANCE RPERSQ}): Metal1 0.0736\,$\Omega$/sq, Metal10 0.0214, Metal11 0.021; vias 5\,$\Omega$ per cut for Via1--7. For margin we size for twice the Genus workload power, to cover the clock tree and wires that Part~1 did not see:
+\[
+P = 2 \times 1.48 \approx 3.0\ \text{mW},\qquad I = \frac{P}{V_{DD}} = \frac{3.0}{0.9} = 3.3\ \text{mA},\qquad J = \frac{3.3\ \text{mA}}{32{,}830\ \mu\text{m}^2} = 1.0\times10^{-7}\ \text{A}/\mu\text{m}^2 .
+\]
+A wire of length $L$ with resistance $r$ per \um, fed from both ends and loaded uniformly with $i$ per \um, drops $\Delta V = i\,r\,L^2/8$ at its middle.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Segment & $r$ & load & $\Delta V$ \\
+\midrule
+Metal1 rail between stripes ($L = 40$\um, 0.12\um\ wide) & $0.0736/0.12 = 0.61\,\Omega/\mu$m & $i = J\times1.71\,\mu\text{m} = 1.7\times10^{-7}$\,A/\um & 0.02\,mV \\
+Metal10 stripe, ring to ring ($L = 181$\um, 2\um\ wide) & $0.0214/2 = 0.011\,\Omega/\mu$m & $i = J\times 40\,\mu\text{m} = 4.0\times10^{-6}$\,A/\um & 0.18\,mV \\
+Via stack Metal1$\to$Metal10 per crossing & $\approx 7\times5\,\Omega/8$ cuts $\approx 4.4\,\Omega$ & $1.7\times10^{-7}\times40 = 6.8\,\mu$A & 0.03\,mV \\
+Ring, pessimistically fed from one point & $0.011\,\Omega/\mu$m, $\sim$190\um & $I/2 = 1.65$\,mA & 1.7\,mV \\
+\midrule
+One net (VDD or VSS) & & & 1.9\,mV \\
+VDD + VSS & & & \textbf{3.9\,mV} \\
+\bottomrule
+\end{tabular}
+\caption{Worst static IR drop, hand estimate.}
+\label{tab:ir}
+\end{table}
+
+The worst static drop is about 3.9\,mV, \textbf{0.43\% of $V_{DD}$}, 11$\times$ under the 5\% (45\,mV) limit. Even with no stripes at all (rails fed only from the ring, $L = 181$\um) the rail term would be 0.4\,mV. IR drop is therefore not what sizes this grid: this is a 1.5\,mW block. The 40\um\ stripe pitch keeps every cell within 20\um\ of a stripe and gives the grid redundancy, at a small cost in Metal10 tracks, which signal routing does not need anyway (the early global route uses only Metal2--6). \todo{Recheck with the post-route Innovus power.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth,trim=26 26 15 60,clip]{p2_2_power_grid_zoom.png}
+\caption{One Metal10 VDD/VSS stripe pair crossing Metal1 follow-pin rails. Each rail has a via stack to the stripe of its own net (VDD rails to the left stripe, VSS rails to the right).}
+\label{fig:grid}
+\end{figure}
+
+%=====================================================================
+\section{Placement (2.3)}
+\ai
+\texttt{place\_opt\_design} places the cells and optimizes them before CTS with ideal clocks. Tie cells (84 TIELO, 1 TIEHI) are then added with \texttt{addTieHiLo} and legalized with \texttt{refinePlace}. Without that step \texttt{checkPlace} reported 671 overlapping instances; with it, \texttt{checkPlace} reports no violations.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Utilization (\texttt{checkFPlan -reportUtil}) & 70.9\% \\
+Cells / cell area & 7,251 / 23,297\umsq \\
+Setup WNS / TNS / violating paths (all groups) & $+1.001$\,ns / 0 / 0 \\
+\quad reg2reg / reg2cgate / I/O (default) WNS & $+1.001$ / $+5.162$ / $+4.313$\,ns \\
+Early global route overflow & 0.00\% H, 0.00\% V; hotspot score 0.00 \\
+Estimated wire length & 138\,mm (Metal2 43, Metal3 55, Metal4 25, Metal5 14, Metal6 2\,mm) \\
+Max transition / max capacitance violations & 0 / 0 \\
+Density bins $>0.75$ (11$\times$11 grid) & 60 of 121; maximum 0.970 \\
+\bottomrule
+\end{tabular}
+\caption{Placement results (\texttt{part2/reports/base\_place/}). The only max-fanout violations are on \texttt{clk} and the ICG output clocks, which CTS buffers, and on \texttt{rstn}.}
+\label{tab:place}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,trim=0 0 138 0,clip]{p2_3_placement.png}
+\caption{Placed design.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{p2_3_placement_modules.png}
+\caption{Cells colored by submodule.}
+\label{fig:modules}
+\end{subfigure}
+\caption{Placement. In (b) the four compact blocks (yellow, green, red, blue) are the four MAC cells, about 1,400 cells each, and the magenta cells spread along the West and North input edges and between the MAC cells are \texttt{u\_active} (1,399 cells), which registers the operands and fans them out to all four cells. \texttt{u\_rt\_out} is only 2 cells after the Part~1 trim.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.52\linewidth}\centering
+\includegraphics[width=\linewidth,trim=0 0 126 0,clip]{p2_3_density_map.png}
+\caption{Placement density (10-row bins).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.44\linewidth}\centering
+\includegraphics[width=\linewidth,trim=148 21 0 26,clip]{p2_3_congestion_map.png}
+\caption{Early-global-route congestion.}
+\end{subfigure}
+\caption{(a) Bins run from 0.75 to 0.97; the densest bins (0.955, 0.970) are in the lower-right MAC cell next to the East output edge, and none is above 1.0. (b) No global-routing cell has demand at or above its supply, so the map is empty, matching the 0.00\% overflow and 0.00 hotspot score in \texttt{place\_congestion.rpt}.}
+\label{fig:maps}
+\end{figure}
+
+\paragraph{WNS against Genus.} Timing is still with an ideal clock, so these numbers contain no skew or insertion delay.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Path & Genus & Innovus (place) & Change \\
+\midrule
+reg2reg: \texttt{u\_active/dat\_actv\_pvld\_reg0} $\to$ \texttt{u\_mac\_*/sum\_q1\_reg[10]} & $+0.233$\,ns (mac\_3) & $+1.001$\,ns (mac\_2) & better \\
+\quad data path / setup & 5.564 / 0.153\,ns & 4.812 / 0.137\,ns & \\
+worst output: \texttt{u\_rt\_out/done\_q\_reg} $\to$ \texttt{done} & $+4.418$\,ns & $+4.313$\,ns & \textbf{worse}, $-0.105$\,ns \\
+worst input & $+4.199$\,ns (\texttt{dat\_pvld}) & $+4.346$\,ns (\texttt{wt\_pvld}) & better \\
+\bottomrule
+\end{tabular}
+\caption{Worst paths, Genus (\texttt{part1/reports/remaining\_20261123/final/syn\_timing.rpt}, \texttt{syn\_io\_*.rpt}) against Innovus after placement (\texttt{place\_timedesign/*.tarpt.gz}).}
+\label{tab:wns}
+\end{table}
+
+The internal critical path got \emph{better}, from $+0.23$ to $+1.00$\,ns. It is the same path in both tools: from the shared \texttt{dat\_actv\_pvld} register into a MAC cell's carry-save sum. Genus stops optimizing once a path meets its constraint, so its worst path ends close to zero slack by design. \texttt{place\_opt\_design} re-sizes and re-buffers the netlist knowing where each cell is, and shortened the data path by 0.75\,ns.
+
+The paths that got \emph{worse} are the output paths. The worst, \texttt{done}, lost 105\,ps, and the MAC valid bits to \texttt{out\_mask} are close behind at $+4.38$\,ns. In Genus these paths ended at a port with an estimated wire load. In Innovus each one now drives a real wire from a register inside the core to a pin on the East edge of the die, plus the pin load. All I/O paths still have more than 4.3\,ns of slack, because the output delay is only 20\% of the period.
+
+%=====================================================================
+\section{Timing after each stage}
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Stage & Setup WNS & TNS & Hold WNS & Reason for the change \\
+\midrule
+Synthesis (Genus) & $+0.233$\,ns & 0 & -- & wire-load model, ideal clock \\
+Placement (pre-CTS) & $+1.001$\,ns & 0 & -- & physical re-sizing; I/O paths see real wires \\
+CTS & \todo{} & & \todo{} & \\
+Route & \todo{} & & \todo{} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Clock-tree synthesis (2.4)}
+\todo{Jerry}
+
+\section{Routing (2.5)}
+\todo{Jerry}
+
+\section{Exploration (2.6)}
+\todo{Jerry: \texttt{UTIL}, \texttt{AR} and \texttt{PINPLAN=west} are already environment knobs in \texttt{scripts/innovus.tcl}.}
+
+\end{document}
