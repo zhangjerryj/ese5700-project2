@@ -1,13 +1,13 @@
     Hinst Name                       Module Name                  Inst Count           Total Area
 ----------------------------------------------------------------------------------------------
-cmac_top                                                                7296            23361.336
+cmac_top                                                                7251            23297.040
   RC_CG_HIER_INST73                  RC_CG_MOD_82                          2                7.524
   RC_CG_HIER_INST74                  RC_CG_MOD_83                          2                7.524
   RC_CG_HIER_INST75                  RC_CG_MOD_84                          2                7.524
-  u_core                             NV_NVDLA_CMAC_core                 7225            23105.862
+  u_core                             NV_NVDLA_CMAC_core                 7184            23036.436
     u_core/RC_CG_DECLONE_HIER_INST   RC_CG_MOD_51                          2                7.524
     u_core/RC_CG_HIER_INST72         RC_CG_MOD_81                          2                7.524
-    u_core/u_active                  NV_NVDLA_CMAC_CORE_active          1407             6176.862
+    u_core/u_active                  NV_NVDLA_CMAC_CORE_active          1399             6167.628
       u_core/u_active/RC_CG_HIER_INST0 RC_CG_MOD                             2                7.524
       u_core/u_active/RC_CG_HIER_INST1 RC_CG_MOD_1                           2                7.524
       u_core/u_active/RC_CG_HIER_INST10 RC_CG_MOD_10                          2                7.524
@@ -30,7 +30,7 @@ cmac_top                                                                7296    
       u_core/u_active/RC_CG_HIER_INST26 RC_CG_MOD_26                          2                7.524
       u_core/u_active/RC_CG_HIER_INST27 RC_CG_MOD_27                          2                7.524
       u_core/u_active/RC_CG_HIER_INST28 RC_CG_MOD_28                          2                7.524
-      u_core/u_active/RC_CG_HIER_INST29 RC_CG_MOD_29                          4                9.234
+      u_core/u_active/RC_CG_HIER_INST29 RC_CG_MOD_29                          2                7.524
       u_core/u_active/RC_CG_HIER_INST3 RC_CG_MOD_3                           2                7.524
       u_core/u_active/RC_CG_HIER_INST30 RC_CG_MOD_30                          2                7.524
       u_core/u_active/RC_CG_HIER_INST31 RC_CG_MOD_31                          2                7.524
@@ -75,20 +75,20 @@ cmac_top                                                                7296    
       u_core/u_active/RC_CG_HIER_INST7 RC_CG_MOD_7                           2                7.524
       u_core/u_active/RC_CG_HIER_INST8 RC_CG_MOD_8                           2                7.524
       u_core/u_active/RC_CG_HIER_INST9 RC_CG_MOD_9                           2                7.524
-    u_core/u_mac_0                   NV_NVDLA_CMAC_CORE_mac             1409             4116.654
+    u_core/u_mac_0                   NV_NVDLA_CMAC_CORE_mac             1409             4120.416
       u_core/u_mac_0/RC_CG_HIER_INST68 RC_CG_MOD_70_21177                    2                7.524
       u_core/u_mac_0/RC_CG_HIER_INST69 RC_CG_MOD_74_21180                    2                7.524
       u_core/u_mac_0/RC_CG_HIER_INST70 RC_CG_MOD_78_21183                    2                7.524
-    u_core/u_mac_1                   NV_NVDLA_CMAC_CORE_mac_12384       1392             4089.636
+    u_core/u_mac_1                   NV_NVDLA_CMAC_CORE_mac_12384       1391             4080.060
       u_core/u_mac_1/RC_CG_HIER_INST68 RC_CG_MOD_70                          2                7.524
       u_core/u_mac_1/RC_CG_HIER_INST69 RC_CG_MOD_74                          2                7.524
       u_core/u_mac_1/RC_CG_HIER_INST70 RC_CG_MOD_78                          2                7.524
-    u_core/u_mac_2                   NV_NVDLA_CMAC_CORE_mac_12383       1438             4145.724
+    u_core/u_mac_2                   NV_NVDLA_CMAC_CORE_mac_12383       1411             4100.580
       u_core/u_mac_2/RC_CG_HIER_INST68 RC_CG_MOD_70_21179                    2                7.524
       u_core/u_mac_2/RC_CG_HIER_INST69 RC_CG_MOD_74_21182                    2                7.524
       u_core/u_mac_2/RC_CG_HIER_INST70 RC_CG_MOD_78_21185                    2                7.524
-    u_core/u_mac_3                   NV_NVDLA_CMAC_CORE_mac_12382       1441             4154.958
+    u_core/u_mac_3                   NV_NVDLA_CMAC_CORE_mac_12382       1436             4144.356
       u_core/u_mac_3/RC_CG_HIER_INST68 RC_CG_MOD_70_21178                    2                7.524
       u_core/u_mac_3/RC_CG_HIER_INST69 RC_CG_MOD_74_21181                    2                7.524
       u_core/u_mac_3/RC_CG_HIER_INST70 RC_CG_MOD_78_21184                    2                7.524
-    u_core/u_rt_out                  NV_NVDLA_CMAC_CORE_rt_out             2               10.602
+    u_core/u_rt_out                  NV_NVDLA_CMAC_CORE_rt_out             2                9.918

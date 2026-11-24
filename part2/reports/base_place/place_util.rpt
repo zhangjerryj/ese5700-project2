@@ -22,14 +22,14 @@ No. of regular pre-routes not on tracks : 0
 
 Reporting Utilizations.....
 
-Core utilization  = 71.098621
+Core utilization  = 70.902940
 Effective Utilizations
 Average macro density = 0.000.
-Average module density = 0.711.
-Pure std cell Density 0.710986
- Density for the design = 0.711.
-       = stdcell_area 68308 sites (23361 um^2) / alloc_area 96075 sites (32858 um^2).
-Pin Density = 0.2598.
-            = total # of pins 24959 / total area 96075.
+Average module density = 0.709.
+Pure std cell Density 0.709029
+ Density for the design = 0.709.
+       = stdcell_area 68120 sites (23297 um^2) / alloc_area 96075 sites (32858 um^2).
+Pin Density = 0.2588.
+            = total # of pins 24869 / total area 96075.
 *** Message Summary: 0 warning(s), 0 error(s)
 
