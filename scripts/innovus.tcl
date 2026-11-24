@@ -23,6 +23,20 @@ proc restore_after {stage} {
   restoreDesign $OUT/db/$stage.enc.dat $DESIGN
 }
 
+# ---- floorplan knobs for 2.6 exploration (environment variables):
+#   UTIL=0.70  target core utilization (std-cell area / core area)
+#   AR=1.0     core aspect ratio, height / width
+#   PINPLAN=flow   flow: dat_* West, wt_* North, out_*/done East, clk/rstn South
+#                  west: all inputs West, all outputs East
+proc envor {name def} {
+  if {[info exists ::env($name)] && $::env($name) ne ""} { return $::env($name) }
+  return $def
+}
+set UTIL    [envor UTIL 0.70]
+set AR      [envor AR 1.0]
+set PINPLAN [envor PINPLAN flow]
+puts "PNR KNOBS: UTIL=$UTIL AR=$AR PINPLAN=$PINPLAN"
+
 # ======================================================== 1. floorplan
 if {[lsearch $STAGES floorplan] >= 0} {
   set init_verilog   $OUT/$DESIGN.syn.v
@@ -33,11 +47,69 @@ if {[lsearch $STAGES floorplan] >= 0} {
   set init_gnd_net   $GND_NET
   init_design
 
-  # ---- TODO(2.1): core size and shape.
+  # ---- 2.1: core size and shape.
+  # Genus cell area 22,979 um^2 / UTIL 0.70 -> ~32,800 um^2 core, ~181 x 181 um
+  # for AR 1.0 (rows are 1.71 um, sites 0.2 um). 10 um core-to-die margin on
+  # every side holds the power ring (offset 1 + 2 x (width 2 + spacing 2) = 9 um).
+  floorPlan -site $SITE -r $AR $UTIL 10 10 10 10
 
-  # ---- TODO(2.1): pin placement.
+  # ---- 2.1: pin placement.
+  # 159 inputs + clk/rstn, 91 outputs. The datapath flows from the operand
+  # registers (rt_in / active) through the 4 MAC cells to the output stage, so:
+  #   flow : dat_* (82) on the West edge, wt_* (77) on the North edge,
+  #          out_* + done (91) on the East edge, clk + rstn on the South edge.
+  #   west : every input on the West edge, every output on the East edge.
+  # Horizontal edges use Metal4 (vertical layer), vertical edges Metal3
+  # (horizontal layer); Metal1/2 are left to cell pins, Metal10/11 to power.
+  set p_dat [dbGet top.terms.name dat_*]
+  set p_wt  [dbGet top.terms.name wt_*]
+  set p_out [concat [dbGet top.terms.name out_*] done]
+  set p_ctl [list clk rstn]
+  if {$PINPLAN eq "west"} {
+    set plan [list Left Metal3 [concat $p_dat $p_wt $p_ctl] Right Metal3 $p_out]
+  } else {
+    set plan [list Left Metal3 $p_dat Top Metal4 $p_wt Right Metal3 $p_out Bottom Metal4 $p_ctl]
+  }
+  setPinAssignMode -pinEditInBatch true
+  foreach {side layer pins} $plan {
+    editPin -pin $pins -side $side -layer $layer -spreadType side \
+            -spreadDirection clockwise -unit MICRON -fixOverlap 1
+  }
+  setPinAssignMode -pinEditInBatch false
 
-  # ---- TODO(2.2): power and ground connections and the power grid.
+  # ---- 2.2: power and ground connections and the power grid.
+  # Hand sizing (part2/notes/2_2_power_grid.md): at 2x the Genus power the
+  # worst static drop is a few mV, far under 5% of 0.9 V = 45 mV, so the grid
+  # is sized for robustness, not IR: ring on the two thick top layers,
+  # vertical Metal10 stripes every 40 um, Metal1 follow-pin rails in every row.
+  globalNetConnect $PWR_NET -type pgpin -pin $PWR_PIN -inst * -override
+  globalNetConnect $GND_NET -type pgpin -pin $GND_PIN -inst * -override
+  globalNetConnect $PWR_NET -type tiehi -inst *
+  globalNetConnect $GND_NET -type tielo -inst *
+
+  addRing -nets [list $PWR_NET $GND_NET] -type core_rings -follow core \
+          -layer {top Metal11 bottom Metal11 left Metal10 right Metal10} \
+          -width 2 -spacing 2 -offset 1
+  addStripe -nets [list $PWR_NET $GND_NET] -layer Metal10 -direction vertical \
+            -width 2 -spacing 2 -set_to_set_distance 40 \
+            -start_from left -start_offset 20
+  sroute -connect {corePin} -nets [list $PWR_NET $GND_NET] \
+         -corePinTarget {ring stripe} -allowLayerChange 1 \
+         -layerChangeRange {Metal1(1) Metal11(11)} \
+         -crossoverViaLayerRange {Metal1(1) Metal11(11)} \
+         -targetViaLayerRange {Metal1(1) Metal11(11)}
+
+  # ---- floorplan reports
+  set fh [open $OUT/reports/floorplan.rpt w]
+  puts $fh "knobs: UTIL=$UTIL AR=$AR PINPLAN=$PINPLAN"
+  puts $fh "die box  (um): [dbGet top.fPlan.box]"
+  puts $fh "core box (um): [dbGet top.fPlan.coreBox]"
+  puts $fh "rows: [llength [dbGet top.fPlan.rows]]"
+  puts $fh "std cells: [llength [dbGet top.insts]]  cell area (um^2): [expr [join [dbGet top.insts.area] +]]"
+  close $fh
+  catch {checkFPlan -reportUtil > $OUT/reports/floorplan_check.rpt}
+  catch {checkPinAssignment -outFile $OUT/reports/floorplan_pins.rpt}
+  catch {verify_PG_short -no_routing_blkg > $OUT/reports/floorplan_pg_short.rpt}
 
   save_db floorplan
 }
