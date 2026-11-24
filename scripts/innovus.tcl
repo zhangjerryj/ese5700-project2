@@ -65,15 +65,20 @@ if {[lsearch $STAGES floorplan] >= 0} {
   set p_wt  [dbGet top.terms.name wt_*]
   set p_out [concat [dbGet top.terms.name out_*] done]
   set p_ctl [list clk rstn]
+  # Pins are centred on each edge at a fixed pitch (2 um = 10 routing tracks),
+  # which keeps them out of the die corners (spreadType side put the end pins
+  # in the corner masks). 91 pins x 2 um = 182 um < 200 um edge.
+  # PINPLAN=west puts 161 pins on one edge, so it uses a 1.2 um pitch there.
   if {$PINPLAN eq "west"} {
-    set plan [list Left Metal3 [concat $p_dat $p_wt $p_ctl] Right Metal3 $p_out]
+    set plan [list Left Metal3 1.2 [concat $p_dat $p_wt $p_ctl] Right Metal3 2.0 $p_out]
   } else {
-    set plan [list Left Metal3 $p_dat Top Metal4 $p_wt Right Metal3 $p_out Bottom Metal4 $p_ctl]
+    set plan [list Left Metal3 2.0 $p_dat Top Metal4 2.0 $p_wt \
+                   Right Metal3 2.0 $p_out Bottom Metal4 20.0 $p_ctl]
   }
   setPinAssignMode -pinEditInBatch true
-  foreach {side layer pins} $plan {
-    editPin -pin $pins -side $side -layer $layer -spreadType side \
-            -spreadDirection clockwise -fixOverlap 1
+  foreach {side layer pitch pins} $plan {
+    editPin -pin $pins -side $side -layer $layer -spreadType center \
+            -spacing $pitch -unit MICRON -spreadDirection clockwise -fixOverlap 1
   }
   setPinAssignMode -pinEditInBatch false
 
@@ -118,7 +123,22 @@ if {[lsearch $STAGES floorplan] >= 0} {
 if {[lsearch $STAGES place] >= 0} {
   if {[lsearch $STAGES floorplan] < 0} { restore_after floorplan }
 
-  # ---- TODO(2.3): placement and pre-CTS optimization; reports.
+  # ---- 2.3: placement and pre-CTS optimization (ideal clocks); reports.
+  setDesignMode -process 45
+  setTieHiLoMode -cell {TIEHI TIELO} -maxFanout 8
+  place_opt_design -out_dir $OUT/reports/place_opt
+  catch {addTieHiLo}
+
+  set R $OUT/reports
+  timeDesign -preCTS -outDir $R/place_timedesign -prefix place
+  report_timing -max_paths 1  > $R/place_timing.rpt
+  report_timing -max_paths 20 > $R/place_timing_top20.rpt
+  catch {checkPlace $R/place_check.rpt}
+  catch {checkFPlan -reportUtil > $R/place_util.rpt}
+  catch {report_area > $R/place_area.rpt}
+  catch {reportDensityMap > $R/place_density.rpt}
+  catch {reportCongestion -hotSpot -overflow > $R/place_congestion.rpt}
+  catch {report_congestion -hotspot > $R/place_congestion_hotspot.rpt}
 
   save_db place
 }
