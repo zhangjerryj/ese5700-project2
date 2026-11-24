@@ -69,16 +69,16 @@ Pins are centered on each edge at a 2\um\ pitch (10 routing tracks), so even the
 
 \begin{figure}[H]
 \centering
-\begin{subfigure}[t]{0.50\linewidth}\centering
 \includegraphics[width=\linewidth]{p2_1_floorplan.png}
-\caption{Whole die after the floorplan stage.}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.46\linewidth}\centering
-\includegraphics[width=\linewidth,trim=26 34 17 26,clip]{p2_1_pins_zoom.png}
-\caption{North-West corner: West pins at 2\um\ pitch, VSS (outer) and VDD (inner) rings.}
-\end{subfigure}
-\caption{Floorplan and pin plan: \texttt{dat\_*} West, \texttt{wt\_*} North, outputs East, \texttt{clk}/\texttt{rstn} South. The yellow vertical pairs are the Metal10 power stripes; the blue lines are the Metal1 follow-pin rails.}
+\caption{Whole die after the floorplan stage, showing the pin plan: \texttt{dat\_*} West, \texttt{wt\_*} North, outputs East, \texttt{clk}/\texttt{rstn} South. The yellow vertical pairs are the Metal10 power stripes; the blue lines are the Metal1 follow-pin rails.}
 \label{fig:floorplan}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,trim=26 34 17 26,clip]{p2_1_pins_zoom.png}
+\caption{North-West corner of the die: West-edge pins at a 2\um\ pitch on Metal3, with the VSS (outer) and VDD (inner) rings.}
+\label{fig:pinszoom}
 \end{figure}
 
 %=====================================================================
@@ -115,7 +115,7 @@ The worst static drop is about 3.9\,mV, \textbf{0.43\% of $V_{DD}$}, 11$\times$ 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.62\linewidth,trim=26 26 15 60,clip]{p2_2_power_grid_zoom.png}
+\includegraphics[width=\linewidth,trim=26 26 15 60,clip]{p2_2_power_grid_zoom.png}
 \caption{One Metal10 VDD/VSS stripe pair crossing Metal1 follow-pin rails. Each rail has a via stack to the stripe of its own net (VDD rails to the left stripe, VSS rails to the right).}
 \label{fig:grid}
 \end{figure}
@@ -145,30 +145,30 @@ Density bins $>0.75$ (11$\times$11 grid) & 60 of 121; maximum 0.970 \\
 
 \begin{figure}[H]
 \centering
-\begin{subfigure}[t]{0.49\linewidth}\centering
 \includegraphics[width=\linewidth,trim=0 0 138 0,clip]{p2_3_placement.png}
-\caption{Placed design.}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.47\linewidth}\centering
-\includegraphics[width=\linewidth]{p2_3_placement_modules.png}
-\caption{Cells colored by submodule.}
-\label{fig:modules}
-\end{subfigure}
-\caption{Placement. In (b) the four compact blocks (yellow, green, red, blue) are the four MAC cells, about 1,400 cells each, and the magenta cells spread along the West and North input edges and between the MAC cells are \texttt{u\_active} (1,399 cells), which registers the operands and fans them out to all four cells. \texttt{u\_rt\_out} is only 2 cells after the Part~1 trim.}
+\caption{Placed design after \texttt{place\_opt\_design}, with the pre-CTS trial routes drawn.}
+\label{fig:placement}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\begin{subfigure}[t]{0.52\linewidth}\centering
+\includegraphics[width=\linewidth]{p2_3_placement_modules.png}
+\caption{Placed cells colored by submodule. The four compact blocks (yellow, green, red, blue) are the four MAC cells, about 1,400 cells each. The magenta cells, spread along the West and North input edges and between the MAC cells, are \texttt{u\_active} (1,399 cells), which registers the operands and fans them out to all four cells. \texttt{u\_rt\_out} is only 2 cells after the Part~1 trim.}
+\label{fig:modules}
+\end{figure}
+
+\begin{figure}[H]
+\centering
 \includegraphics[width=\linewidth,trim=0 0 126 0,clip]{p2_3_density_map.png}
-\caption{Placement density (10-row bins).}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.44\linewidth}\centering
+\caption{Placement density map (10-row bins). Bins run from 0.75 to 0.97; the densest bins (0.955, 0.970) are in the lower-right MAC cell next to the East output edge, and none is above 1.0.}
+\label{fig:density}
+\end{figure}
+
+\begin{figure}[H]
+\centering
 \includegraphics[width=\linewidth,trim=148 21 0 26,clip]{p2_3_congestion_map.png}
-\caption{Early-global-route congestion.}
-\end{subfigure}
-\caption{(a) Bins run from 0.75 to 0.97; the densest bins (0.955, 0.970) are in the lower-right MAC cell next to the East output edge, and none is above 1.0. (b) No global-routing cell has demand at or above its supply, so the map is empty, matching the 0.00\% overflow and 0.00 hotspot score in \texttt{place\_congestion.rpt}.}
-\label{fig:maps}
+\caption{Early-global-route congestion map. No global-routing cell has demand at or above its supply, so the map is empty, matching the 0.00\% overflow and 0.00 hotspot score in \texttt{place\_congestion.rpt}.}
+\label{fig:congestion}
 \end{figure}
 
 \paragraph{WNS against Genus.} Timing is still with an ideal clock, so these numbers contain no skew or insertion delay.
