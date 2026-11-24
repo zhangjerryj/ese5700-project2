@@ -1,0 +1,5 @@
+knobs: UTIL=0.70 AR=1.0 PINPLAN=flow
+die box  (um): {0.0 0.0 203.0 199.69}
+core box (um): {10.0 10.07 193.0 189.62}
+rows: 105
+std cells: 6501  cell area (um^2): 22978.638
