@@ -73,7 +73,7 @@ if {[lsearch $STAGES floorplan] >= 0} {
   setPinAssignMode -pinEditInBatch true
   foreach {side layer pins} $plan {
     editPin -pin $pins -side $side -layer $layer -spreadType side \
-            -spreadDirection clockwise -unit MICRON -fixOverlap 1
+            -spreadDirection clockwise -fixOverlap 1
   }
   setPinAssignMode -pinEditInBatch false
 

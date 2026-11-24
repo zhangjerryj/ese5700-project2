@@ -8,7 +8,9 @@
 set -eu
 TAG=${1:?usage: bash scripts/collect_pnr.sh <tag>}
 mkdir -p part2/reports/$TAG part2/logs
-cp -r out/reports/. part2/reports/$TAG/
+for f in out/reports/*; do
+  case $(basename "$f") in syn_*|lec*) ;; *) cp -r "$f" part2/reports/$TAG/ ;; esac
+done
 LOG=$(ls -t out/innovus.log* 2>/dev/null | grep -v logv | head -1 || true)
 if [ -n "$LOG" ]; then
   cp "$LOG" part2/logs/$TAG.innovus.txt
