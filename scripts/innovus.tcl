@@ -127,7 +127,10 @@ if {[lsearch $STAGES place] >= 0} {
   setDesignMode -process 45
   setTieHiLoMode -cell {TIEHI TIELO} -maxFanout 8
   place_opt_design -out_dir $OUT/reports/place_opt
+  # tie cells (84 TIELO + 1 TIEHI here) are added after placement, so
+  # legalize them; without refinePlace checkPlace reports ~670 overlaps
   catch {addTieHiLo}
+  refinePlace
 
   set R $OUT/reports
   timeDesign -preCTS -outDir $R/place_timedesign -prefix place
