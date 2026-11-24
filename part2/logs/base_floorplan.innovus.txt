@@ -1,0 +1,247 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.10-p003_1, built Thu Feb 1 13:54:57 PST 2024
+Options:	-no_gui -batch -files scripts/innovus.tcl -log out/innovus 
+Date:		Mon Nov 23 19:01:55 2026
+Host:		epyc-2-12 (x86_64 w/Linux 6.8.0-117-generic) (64cores*256cpus*AMD EPYC 9555 64-Core Processor 1024KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[19:01:55.214953] Configured Lic search path (23.02-s003): 1711@head.hep.upenn.edu
+
+		invs	Innovus Implementation System	23.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+Change the soft stacksize limit to 0.2%RAM (3094 mbytes). Set global soft_stack_size_limit to change the value.
+Initializing synthesis services. 1908967
+Loading PLUS pre-generated definitions
+source /vast/projects/radway/cad-tools/cadence/installs/DDI231/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl
+Loading attribute definitions from mini dummy db...
+Info: Defined 22799 Synthesis attributes
+Info: Skipped defining 414 Synthesis attributes already defined in Innovus
+source /vast/projects/radway/cad-tools/cadence/installs/DDI231/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_msg_defs.tcl
+
+**INFO:  MMMC transition support version v31-84 
+
+<CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+<CMD> suppressMessage ENCEXT-2799
+<CMD> getVersion
+<CMD> define_proc_arguments ViaFillQor -info {This procedure extracts Viafill details from innovus db} -define_args {
+        {-window "window coordinates" "" list optional}
+        {-window_size "window size in microns" "" string optional}
+    
+    }
+[INFO] Loading Pegasus 23.20 fill procedures
+**WARN: Tk package not loaded. The Pegasus fill DRC monitor is disabled.
+<CMD> define_proc_arguments ProcessFills -info {This procedure processes Fill types} -define_args {
+    {-fillInfo "Design Fill data" "" list required}
+				{-csvName "File path for Fill Data csv file" "Path of CSV file" string required}
+				{-selectFill "type of fill to be selected in session" "list of BRIDGE/EXTENSION/STAMP/FLOATING" list required}
+    {-output_data "Boolean Flag to output Fill Data for further processing" "" string required}
+}
+<CMD> define_proc_arguments FillQor -info {This procedure extracts fill details from innovus db} -define_args {
+    {-layers "Fills Cleanup on which all layers" "list of Metal/Routing layers" list optional}
+				{-selectFill "type of fill to be selected in session" "list of BRIDGE/EXTENSION/STAMP/FLOATING" list optional}
+				{-outData "Boolean Flag to output Fill Data for further processing" "" boolean optional}
+    {-outDataFile "File path for Fill Data csv file" "Path of CSV file" string optional}
+}
+<CMD> define_proc_arguments ProcessFills_fast -info {This procedure processes Fill types} -define_args {
+    {-fillInfo "Design Fill data" "" list required}
+				{-csvName "File path for Fill Data csv file" "Path of CSV file" string required}
+				{-selectFill "type of fill to be selected in session" "list of BRIDGE/EXTENSION/STAMP/FLOATING" list required}
+    {-output_data "Boolean Flag to output Fill Data for further processing" "" string required}
+}
+<CMD> define_proc_arguments FillQor_fast -info {This procedure extracts fill details from innovus db} -define_args {
+    {-layers "Fills Cleanup on which all layers" "list of Metal/Routing layers" list optional}
+				{-selectFill "type of fill to be selected in session" "list of BRIDGE/EXTENSION/STAMP/FLOATING" list optional}
+				{-outData "Boolean Flag to output Fill Data for further processing" "" boolean optional}
+    {-outDataFile "File path for Fill Data csv file" "Path of CSV file" string optional}
+}
+<CMD> define_proc_arguments ProcessFills_fast_stampOnly -info {This procedure processes Fill types} -define_args {
+    {-fillInfo "Design Fill data" "" list required}
+	
+}
+<CMD> define_proc_arguments FillQor_fast_stampOnly -info {This procedure extracts fill details from innovus db} -define_args {
+    {-layers "Fills Cleanup on which all layers" "list of Metal/Routing layers" list optional}
+}
+Sourcing file "scripts/innovus.tcl" ...
+<CMD> set init_verilog out/cmac_top.syn.v
+<CMD> set init_top_cell cmac_top
+<CMD> set init_lef_file {/vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/lef/gsclib045_tech.lef /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/lef/gsclib045_macro.lef}
+<CMD> set init_mmmc_file scripts/mmmc.tcl
+<CMD> set init_pwr_net VDD
+<CMD> set init_gnd_net VSS
+<CMD> init_design
+#% Begin Load MMMC data ... (date=11/23 19:02:33, mem=1712.7M)
+#% End Load MMMC data ... (date=11/23 19:02:33, total cpu=0:00:00.0, real=0:00:00.0, peak res=1713.8M, current mem=1713.8M)
+rc_typ
+
+Loading LEF file /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/lef/gsclib045_tech.lef ...
+Set DBUPerIGU to M2 pitch 400.
+
+Loading LEF file /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/lef/gsclib045_macro.lef ...
+**WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from scripts/mmmc.tcl
+Reading libs_tt timing library '/vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP9'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP8'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP7'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP6'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP5'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP4'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP3'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP2'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP10'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+Read 489 cells in library 'slow_vdd1v0' 
+*** End library_loading (cpu=0.01min, real=0.02min, mem=44.5M, fe_cpu=0.22min, fe_real=0.65min, fe_mem=1693.8M) ***
+#% Begin Load netlist data ... (date=11/23 19:02:34, mem=1738.4M)
+*** Begin netlist parsing (mem=1693.8M) ***
+Created 489 new cells from 1 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist 'out/cmac_top.syn.v'
+
+*** Memory Usage v#2 (Current mem = 1695.836M, initial mem = 828.926M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1695.8M) ***
+#% End Load netlist data ... (date=11/23 19:02:34, total cpu=0:00:00.1, real=0:00:00.0, peak res=1752.6M, current mem=1752.6M)
+Set top cell to cmac_top.
+Hooked 489 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell cmac_top ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+** info: there are 677 modules.
+** info: there are 6501 stdCell insts.
+** info: there are 0 insts with no signal pins.
+
+*** Memory Usage v#2 (Current mem = 1750.250M, initial mem = 828.926M) ***
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Extraction setup Started for TopCell cmac_top 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For postRoute extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Importing multi-corner technology file(s) for preRoute extraction...
+/vast/projects/radway/cad-tools/pdks/gpdk045_v_6_0/qrc/typical/qrcTechFile
+Generating auto layer map file.
+Completed (cpu: 0:00:01.8 real: 0:00:02.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: view_tt
+    RC-Corner Name        : rc_typ
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 125 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/vast/projects/radway/cad-tools/pdks/gpdk045_v_6_0/qrc/typical/qrcTechFile'
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+Default value for postRoute extraction mode's effortLevel (-effortLevel option of setExtractRCMode) changed to 'medium'.
+*Info: initialize multi-corner CTS.
+Reading timing constraints file 'constraints/cmac_top.sdc' ...
+Current (total cpu=0:00:15.4, real=0:00:41.0, peak res=2214.3M, current mem=2214.3M)
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=2227.2M, current mem=2227.2M)
+Current (total cpu=0:00:15.4, real=0:00:41.0, peak res=2227.2M, current mem=2227.2M)
+Total number of combinational cells: 318
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 9
+List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 CLKINVX4 CLKINVX3 CLKINVX6 CLKINVX8 INVX1 INVX2 INVX12 INVX16 INVX20 INVXL INVX3 INVX4 INVX6 INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-200            1  Pin '%s' in macro '%s' has no ANTENNAGAT...
+WARNING   IMPFP-3961           2  The techSite '%s' has no related standar...
+WARNING   TECHLIB-302         10  No function defined for cell '%s'. The c...
+*** Message Summary: 13 warning(s), 0 error(s)
+
+<CMD> floorPlan -site CoreSite -r 1.0 0.70 10 10 10 10
+Adjusting coreMargin bottom  to finFet grid (PlacementGrid) : after adjusting :10.07
+Adjusting coreMargin top     to finFet grid (PlacementGrid) : after adjusting :10.07
+Adjusting core size to PlacementGrid : width :183 height : 179.55
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+<CMD> setPinAssignMode -pinEditInBatch true
+<CMD> editPin -pin {dat_pvld {dat_mask[7]} {dat_mask[6]} {dat_mask[5]} {dat_mask[4]} {dat_mask[3]} {dat_mask[2]} {dat_mask[1]} {dat_mask[0]} {dat_pd[8]} {dat_pd[7]} {dat_pd[6]} {dat_pd[5]} {dat_pd[4]} {dat_pd[3]} {dat_pd[2]} {dat_pd[1]} {dat_pd[0]} {dat_data[63]} {dat_data[62]} {dat_data[61]} {dat_data[60]} {dat_data[59]} {dat_data[58]} {dat_data[57]} {dat_data[56]} {dat_data[55]} {dat_data[54]} {dat_data[53]} {dat_data[52]} {dat_data[51]} {dat_data[50]} {dat_data[49]} {dat_data[48]} {dat_data[47]} {dat_data[46]} {dat_data[45]} {dat_data[44]} {dat_data[43]} {dat_data[42]} {dat_data[41]} {dat_data[40]} {dat_data[39]} {dat_data[38]} {dat_data[37]} {dat_data[36]} {dat_data[35]} {dat_data[34]} {dat_data[33]} {dat_data[32]} {dat_data[31]} {dat_data[30]} {dat_data[29]} {dat_data[28]} {dat_data[27]} {dat_data[26]} {dat_data[25]} {dat_data[24]} {dat_data[23]} {dat_data[22]} {dat_data[21]} {dat_data[20]} {dat_data[19]} {dat_data[18]} {dat_data[17]} {dat_data[16]} {dat_data[15]} {dat_data[14]} {dat_data[13]} {dat_data[12]} {dat_data[11]} {dat_data[10]} {dat_data[9]} {dat_data[8]} {dat_data[7]} {dat_data[6]} {dat_data[5]} {dat_data[4]} {dat_data[3]} {dat_data[2]} {dat_data[1]} {dat_data[0]}} -side Left -layer Metal3 -spreadType side -spreadDirection clockwise -unit MICRON -fixOverlap 1
+**ERROR: (IMPTCM-113):	Option "-spacing" is required when option "[ -unit ]" is specified. Type 'man editPin' for more details.
+**ERROR: (IMPPTN-1599):	Invalid syntax of editPin command, errorCode [-2]
+**ERROR: (IMPSYT-6692):	Invalid return code while executing 'scripts/innovus.tcl' was returned and script processing was stopped. Review the following error in 'scripts/innovus.tcl' then restart.
+Error info: scripts/innovus.tcl: 
+    while executing
+"editPin -pin $pins -side $side -layer $layer -spreadType side  -spreadDirection clockwise -unit MICRON -fixOverlap 1"
+    ("foreach" body line 2)
+    invoked from within
+"foreach {side layer pins} $plan {
+    editPin -pin $pins -side $side -layer $layer -spreadType side  -spreadDirection clockwise -unit MICRON -fixOverl..."
+    invoked from within
+"if {[lsearch $STAGES floorplan] >= 0} {
+  set init_verilog   $OUT/$DESIGN.syn.v
+  set init_top_cell  $DESIGN
+  set init_lef_file  $LEF_FILES
+  set ini..."
+    (file "scripts/innovus.tcl" line 41)
+    invoked from within
+"::se_source_orig scripts/innovus.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel [concat ::se_source_orig $args]"
+    (procedure "source" line 203)
+    invoked from within
+"source scripts/innovus.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel #0 source scripts/innovus.tcl"
+    ("eval" body line 1)
+    invoked from within
+"eval {uplevel #0 source scripts/innovus.tcl}"
+    (in namespace inscope "::" script line 1)
+    invoked from within
+"namespace inscope :: eval "uplevel #0 source $fileName"".
+
+*** Memory Usage v#2 (Current mem = 2239.570M, initial mem = 828.926M) ***
+*** Message Summary: 15 warning(s), 3 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:15.5, real=0:00:42.0, mem=2239.6M) ---
