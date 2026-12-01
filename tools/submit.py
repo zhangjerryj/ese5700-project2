@@ -25,8 +25,9 @@ The tarball holds:
     out/reports/{summary,signoff_power,lvs}.rpt, power.log, drc.sum
     claims.json                         your numbers
 
-Then hand the resulting submit-<team>-<time>.tar.gz to the official sign-off
-with tools/p2-submit gpdk045 <tarball> (gpdk018 for the 18 nm kit).
+Then submit the resulting submit-<team>-<time>.tar.gz on the course dashboard,
+https://ood.betty.parcc.upenn.edu/pun/usr/radway/p2-dashboard/, or with tools/p2-submit gpdk045 <tarball>
+(gpdk018 for the 18 nm kit).
 """
 import argparse
 import datetime as dt
@@ -163,7 +164,8 @@ def main():
     w, h = metrics["setup_wns"], metrics["hold_wns"]
     print(f"{name}: T_clk {period:.3f} ns, setup WNS {w:+.3f} ns, hold WNS {h:+.3f} ns, "
           f"core area {area:.0f} um^2, power {power:.3f} mW ({covered:.0%} of nets from the VCD), LVS {lvs}")
-    print(f"to submit it: tools/p2-submit gpdk045 {name}   (gpdk018 for the 18 nm kit)")
+    print(f"to submit it: give {Path(name).resolve()} on https://ood.betty.parcc.upenn.edu/pun/usr/radway/p2-dashboard/")
+    print(f"           or: tools/p2-submit gpdk045 {name}   (gpdk018 for the 18 nm kit)")
     if w < 0 or h < 0:
         print("note: your own STA shows violations; the entry will not rank until "
               "the official sign-off is clean")

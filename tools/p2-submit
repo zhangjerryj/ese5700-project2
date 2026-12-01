@@ -8,7 +8,8 @@
 # Run it on the cluster (it copies into a course directory there).
 # The tarball is copied to the course staff's inbox, readable only by you and
 # the staff. It is picked up within 5 minutes and re-run (about 10 minutes);
-# results go on the course leaderboard, updated once a day.
+# results go on the course dashboard, https://ood.betty.parcc.upenn.edu/pun/usr/radway/p2-dashboard/
+# (which can also take the submission itself).
 set -euo pipefail
 DASH=/vast/projects/radway/ese-5700-fall/p2-dashboard
 INBOX=$DASH/inbox
@@ -54,4 +55,4 @@ cp -- "$tarball" "$part"
 chmod 640 "$part"
 mv -f "$part" "$dest"
 trap - EXIT
-echo "submitted $(basename -- "$tarball") for $pdk; check it with: tools/p2-submit status"
+echo "submitted $(basename -- "$tarball") for $pdk; check it on https://ood.betty.parcc.upenn.edu/pun/usr/radway/p2-dashboard/ or with: tools/p2-submit status"
