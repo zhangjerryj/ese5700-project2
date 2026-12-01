@@ -12,12 +12,17 @@ on it. The leaderboard takes area, power and LVS from these reports:
     out/reports/signoff_power.rpt power, "Total Power" in mW (make power)
     out/reports/lvs.rpt           LVS, "Run Result" (make lvs)
 
+The power must be from your workload VCD: the Innovus log of the make power
+run that wrote signoff_power.rpt must show activity on at least 95% of the
+nets ("Total Nets" in its activity annotation summary). make submit packs
+that log as out/reports/power.log.
+
 The tarball holds:
 
     rtl/ scripts/ constraints/          your sources and flow
     out/cmac_top.{pnr.v,def,spef}      the routed netlist, layout and your SPEF
     out/reports/sta_*                   your Tempus reports
-    out/reports/{summary,signoff_power,lvs}.rpt, drc.sum
+    out/reports/{summary,signoff_power,lvs}.rpt, power.log, drc.sum
     claims.json                         your numbers
 
 Then hand the resulting submit-<team>-<time>.tar.gz to the official sign-off
@@ -42,6 +47,12 @@ READ_FROM = {
     "signoff_power.rpt": ("make power", r"^Total Power:\s*([0-9.eE+-]+)"),
     "lvs.rpt": ("make lvs", r"Run Result\s*:\s*(\S+)"),
 }
+# the power report must come from the power workload: the Innovus log of the
+# run that wrote it (the one holding the report's time stamp) must show VCD
+# activity on at least MIN_ACTIVITY of the nets
+MIN_ACTIVITY = 0.95
+REPORT_TIME = r"Date & Time:\s*(\S+ \S+)"
+NET_ACTIVITY = r"Total Nets\s*:\s*(\d+)/(\d+)"
 SOURCES = ["rtl", "scripts", "constraints", "Makefile"]
 
 
@@ -67,6 +78,27 @@ def from_report(name):
     if name == "signoff_power.rpt" and not re.search(r"Power Units\s*=\s*1mW", text):
         sys.exit(f"error: {path} is not in mW; write it with report_power's default units")
     return hits[-1]
+
+
+def power_log():
+    """The make power log that wrote signoff_power.rpt, and its net activity coverage."""
+    report = (REPORTS / "signoff_power.rpt").read_text(errors="replace")
+    stamp = re.search(REPORT_TIME, report)
+    if not stamp:
+        sys.exit(f"error: {REPORTS / 'signoff_power.rpt'} has no Date & Time line; re-run make power")
+    logs = sorted((p for p in OUT.glob("power.log*") if not p.name.startswith("power.logv")),
+                  key=lambda p: p.stat().st_mtime, reverse=True)
+    log = next((p for p in logs if stamp.group(1) in p.read_text(errors="replace")), None)
+    if log is None:
+        sys.exit("error: no out/power.log* from the make power run that wrote "
+                 "signoff_power.rpt; re-run make power")
+    hits = re.findall(NET_ACTIVITY, log.read_text(errors="replace"))
+    covered = int(hits[-1][0]) / int(hits[-1][1]) if hits else 0.0
+    if covered < MIN_ACTIVITY:
+        sys.exit(f"error: {log} shows VCD activity on {covered:.0%} of nets (at least "
+                 f"{MIN_ACTIVITY:.0%} needed): read out/cmac_gls.vcd with the right scope "
+                 "in scripts/power.tcl and re-run make power")
+    return log, covered
 
 
 def sdc_period(path="constraints/cmac_top.sdc"):
@@ -97,6 +129,7 @@ def main():
 
     area = float(from_report("summary.rpt"))
     power = float(from_report("signoff_power.rpt"))
+    log, covered = power_log()
     lvs = from_report("lvs.rpt")
 
     now = dt.datetime.now().astimezone()
@@ -107,6 +140,7 @@ def main():
         "area_um2": area,
         "power_mw": power,
         "lvs": lvs,
+        "power_activity": round(covered, 4),
         "team_sta": metrics,
     }
     (OUT / "claims.json").write_text(json.dumps(claims, indent=2) + "\n")
@@ -121,13 +155,14 @@ def main():
             tar.add(p)
         for report in READ_FROM:
             tar.add(REPORTS / report)
+        tar.add(log, arcname=str(REPORTS / "power.log"))
         if (REPORTS / "drc.sum").exists():
             tar.add(REPORTS / "drc.sum")
         tar.add(OUT / "claims.json", arcname="claims.json")
 
     w, h = metrics["setup_wns"], metrics["hold_wns"]
     print(f"{name}: T_clk {period:.3f} ns, setup WNS {w:+.3f} ns, hold WNS {h:+.3f} ns, "
-          f"core area {area:.0f} um^2, power {power:.3f} mW, LVS {lvs}")
+          f"core area {area:.0f} um^2, power {power:.3f} mW ({covered:.0%} of nets from the VCD), LVS {lvs}")
     print(f"to submit it: tools/p2-submit gpdk045 {name}   (gpdk018 for the 18 nm kit)")
     if w < 0 or h < 0:
         print("note: your own STA shows violations; the entry will not rank until "
