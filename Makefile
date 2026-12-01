@@ -14,8 +14,8 @@
 #   make drc        Pegasus sign-off DRC of out/cmac_top.gds -> out/reports/drc.sum
 #   make lvs        Pegasus LVS, GDS vs. routed netlist     -> out/reports/lvs.rpt
 #   make fom AREA=<um2> POWER=<mW>   figure of merit (see the handout)
-#   make submit TEAM=<team> AREA=<um2> POWER=<mW>
-#                   leaderboard submission tarball (after make pnr, make sta)
+#   make submit TEAM=<team>
+#                   leaderboard submission tarball (after make pnr, sta, power, lvs)
 #
 # CELL_VERILOG must match scripts/setup.tcl; CELL_CDL is the same library for LVS.
 CELL_VERILOG ?= /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v
@@ -98,7 +98,7 @@ fom:
 	python3 tools/fom.py --tclk $(TCLK) --area $(AREA) --power $(POWER)
 
 submit:
-	python3 tools/submit.py --team $(TEAM) --area $(AREA) --power $(POWER)
+	python3 tools/submit.py --team $(TEAM)
 
 clean:
 	rm -rf $(OUT) xcelium.d xrun.* *.log *.vcd INCA_libs

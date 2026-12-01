@@ -80,6 +80,7 @@ if {[lsearch $STAGES finish] >= 0} {
   # The QRC deck names its layers differently from the LEF; QRC_LAYERMAP
   # (scripts/setup.tcl) is the map between them.
 
+  summaryReport -noHtml -outfile $OUT/reports/summary.rpt   ;# core area for make submit
   saveNetlist $OUT/$DESIGN.pnr.v
   saveNetlist $OUT/$DESIGN.pnr.lvs.v -includePowerGround -excludeLeafCell
   defOut -floorplan -netlist -routing $OUT/$DESIGN.def

@@ -22,6 +22,7 @@ the kit's contents and commands.
 | `scripts/sta_metrics.tcl` | leaderboard timing numbers, also used by the official sign-off | no |
 | `tools/fom.py` | figure-of-merit calculator | no |
 | `tools/submit.py` | packages a leaderboard submission (`make submit`) | no |
+| `tools/p2-submit` | hands the tarball to the official sign-off | no |
 
 The tool scripts are skeletons: each keeps the inputs, stage structure and
 output files the rest of the kit depends on, and marks what you write with
@@ -40,7 +41,8 @@ make gls                 # SDF gate-level simulation of the routed netlist
 make gls_power power     # sign-off power from the routed netlist's activity
 make drc lvs             # Pegasus sign-off DRC and LVS of the routed GDS
 make fom AREA=... POWER=...
-make submit TEAM=... AREA=... POWER=...   # leaderboard tarball for Canvas
+make submit TEAM=...                      # leaderboard tarball
+tools/p2-submit gpdk045 submit-....tar.gz # official sign-off (tools/p2-submit status)
 ```
 
 ## Running on PARCC
