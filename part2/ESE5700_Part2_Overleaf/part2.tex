@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{graphicx,booktabs,array,amsmath,xcolor,caption,float,subcaption,tabularx}
 \usepackage[hidelinks]{hyperref}
+\usepackage{placeins,needspace}
 \graphicspath{{screenshots/}}
 \renewcommand{\thesection}{2.\arabic{section}}
 
@@ -37,7 +38,7 @@ Jerry Zhang & Clock-tree synthesis and hold verification (2.4), routing and phys
 \bottomrule
 \end{tabular}
 
-\medskip\noindent\textbf{AI use.} Sections marked with an italic note were drafted with Claude (Anthropic) from our own reports; every number was checked against the cited report or log.
+\medskip\noindent\textbf{AI assistance.} Anthropic Claude assisted with drafting Sections~2.1--2.3 from our reports and calculations. OpenAI ChatGPT assisted with Innovus Tcl scripting and troubleshooting, interpretation and review of reported results, drafting Sections~2.4--2.6, and report formatting. The experimental measurements come from our Genus, Innovus and Xcelium runs.
 
 \medskip\noindent\textbf{Starting point.} The final Part~1 design (\path{out/cmac_top.syn.v}, CLK\_PERIOD = 6.0\,ns): 6,501 cells, 22,979\umsq\ of cell area, 1,136 flip-flops, 84 ICGs, Genus WNS $+233$\,ps, workload power 1.48\,mW. Innovus 23.10, library \texttt{gsclib045} slow corner (0.9\,V, 125\,$^\circ$C), one view for setup and hold. Reports are in \path{part2/reports/base_place/}; the run log is \path{part2/logs/base_place.innovus.txt}.
 
@@ -235,18 +236,33 @@ Finished, 80\% & $+1.023$\,ns & 0 & $+0.166$\,ns & Selected experiment after fil
 The baseline setup slack improves by 37\,ps from placement to optimized CTS, then falls by 15\,ps after routing. Hold slack falls by 7\,ps from CTS to routing but remains positive. These differences reflect the combined clock-tree, interconnect and optimization changes, rather than the effect of skew alone.
 
 %=====================================================================
+\FloatBarrier
+\Needspace{10\baselineskip}
+\begingroup
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{5pt}
+\setlength{\emergencystretch}{1em}
 \section{Clock-tree synthesis}
 \label{sec:cts}
+\Needspace{4\baselineskip}
 \paragraph{Flow and targets.}
-The placement database uses PODv2, so CTS was performed with \texttt{clock\_opt\_design -cts}. The clock-tree specification was generated from the active timing constraints using \texttt{create\_ccopt\_clock\_tree\_spec}. We allowed the library clock buffers \path{CLKBUFX2/3/4/6/8/12/16/20} and clock inverters \path{CLKINVX1/2/3/4/6/8/12/16/20}. The skew target was 50\,ps, the maximum-transition target 100\,ps, and \texttt{update\_io\_latency} was set to false.
+The placement database uses PODv2. We generated the clock-tree specification from the active timing constraints and ran CTS with:
+\begin{quote}\small
+\begin{verbatim}
+create_ccopt_clock_tree_spec
+clock_opt_design -cts
+\end{verbatim}
+\end{quote}
+\noindent We allowed the library clock buffers \path{CLKBUFX2/3/4/6/8/12/16/20} and clock inverters \path{CLKINVX1/2/3/4/6/8/12/16/20}. The skew target was 50\,ps, the maximum-transition target 100\,ps, and \path{update_io_latency} was set to false.
 
 The 50\,ps skew target is 0.83\% of the 6.0\,ns period, keeping clock-arrival differences small relative to the cycle and the measured setup margin. The 100\,ps transition target limits slow clock edges at buffers and sequential-cell clock pins, where input slew affects delay and timing checks. Both targets were achievable in this library: the fanout-32 tree reached 32--33\,ps skew and 92/96\,ps maximum trunk/leaf transition. We retained these targets once they were met, rather than tightening them further without evidence of a timing benefit to offset extra clock buffering and power.
 
 An initial tree with the default maximum fanout of 100 had a reported skew of about 71\,ps, above the target. Reducing the maximum fanout to 32 increased the clock-buffer count from 7 to 18 and reduced the reported skew to 32--33\,ps. We kept this setting for the routed baseline and both exploration runs. The 84 ICGs already present in the synthesized netlist were retained.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
-\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xr@{}}
 \toprule
 Baseline CTS metric & Result \\
 \midrule
@@ -267,32 +283,46 @@ Reported clock capacitance & 0.770\,pF \\
 \label{tab:cts}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\reportimage[width=\linewidth,height=0.60\textheight,keepaspectratio,trim=0 26 0 19,clip]{p2_4_clock_tree.png}
+\reportimage[width=\linewidth,height=0.50\textheight,keepaspectratio,trim=0 26 0 19,clip]{p2_4_clock_tree.png}
 \caption{Clock-tree debugger view of the baseline fanout-32 implementation at \texttt{dc\_tt:both.late}. The tree distributes \texttt{clk} through the retained ICGs to the constrained sinks. The vertical axis shows clock arrival time in ns.}
 \label{fig:clocktree}
 \end{figure}
 
+\Needspace{4\baselineskip}
 \paragraph{Post-CTS repair and hold timing.}
 Before setup/electrical optimization, baseline setup and hold WNS were $+1.018$\,ns and $+0.178$\,ns. There were 22 nets (54 terminals) with transition violations, with a worst violation of 0.203\,ns, and a reset fanout of 39 against a limit of 32. After \texttt{optDesign -postCTS} with fanout-load fixing enabled, setup WNS was $+1.038$\,ns, hold WNS remained $+0.178$\,ns, and the reported transition, capacitance, fanout and wirelength violations were zero.
 
 The baseline already met post-CTS hold timing, so no separate post-CTS hold-repair pass was run. Its post-route hold pass explicitly reported that hold timing was met and no fixing was needed. For the 75\% and 80\% experiments, both the dedicated post-CTS and post-route hold passes reported the same condition. Thus the checked hold-repair passes inserted zero buffers, and there are no repaired hold paths to list. Clock-tree buffers and data buffers added for other optimization purposes are not counted as hold-repair buffers.
 
+\Needspace{4\baselineskip}
 \paragraph{Clock power.}
 With the baseline routed netlist and workload activity, Innovus reported approximately 0.1104\,mW of clock-network power, or 11.14\% of the 0.99083\,mW total. This is the post-route clock share; it includes both combinational and sequential clock categories. It is not an estimate of the incremental power of the 18 CTS buffers alone.
 
 %=====================================================================
+\FloatBarrier
+\Needspace{8\baselineskip}
 \section{Routing}
 \label{sec:routing}
+\Needspace{4\baselineskip}
 \paragraph{Routing and optimization.}
-We enabled timing-driven routing and ran \texttt{routeDesign -globalDetail}. Post-route analysis used \texttt{setAnalysisMode -analysisType onChipVariation -cppr both}. Setup and hold were checked before and after \texttt{optDesign -postRoute -setup -hold}, with \texttt{setOptMode -fixFanoutLoad true}.
+We enabled timing-driven routing and used on-chip-variation analysis with common-path pessimism removal for both setup and hold. The routing and optimization commands were:
+\begin{quote}\small
+\begin{verbatim}
+routeDesign -globalDetail
+setAnalysisMode -analysisType onChipVariation -cppr both
+setOptMode -fixFanoutLoad true
+optDesign -postRoute -setup -hold
+\end{verbatim}
+\end{quote}
+\noindent Setup and hold were checked before and after post-route optimization.
 
 For the 70\% baseline, setup WNS changed from $+1.024$\,ns before optimization to $+1.023$\,ns after the final ECO routing. The intermediate pre-route summary reached $+1.178$\,ns, but that value was not retained after ECO routing, so the final $+1.023$\,ns value is used throughout this report. Hold WNS was $+0.171$\,ns. Setup and hold TNS were zero, with zero violating paths across all 1,448 reported paths. All four reported electrical-violation categories were also zero.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
 Layer & Baseline wirelength (\(\mu\)m) & Reported vias \\
 \midrule
@@ -308,44 +338,50 @@ Metal9--11 & 0 & 0 \\
 \midrule
 Reported total & 137,600 & 50,741 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{Baseline routing statistics from \texttt{reportRoute}. Lengths are rounded independently. The power grid is documented separately in Section~\ref{sec:power}.}
 \label{tab:route_layers}
 \end{table}
 
+\Needspace{4\baselineskip}
 \paragraph{Physical checks.}
 After routing, \texttt{verify\_drc} found zero DRC violations, \texttt{verifyConnectivity -type all} found zero problems or warnings, and \texttt{verifyProcessAntenna} found zero antenna violations. The baseline routed skew was 35\,ps against the 50\,ps target. Reports were saved under \path{out/reports/route_after_opt/}. The obsolete-command warning for \texttt{verifyProcessAntenna} did not prevent the check from completing in Innovus 23.10.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\reportimage[width=\linewidth,height=0.60\textheight,keepaspectratio]{p2_5_routed_layout.png}
+\reportimage[width=\linewidth,height=0.50\textheight,keepaspectratio]{p2_5_routed_layout.png}
 \caption{Routed baseline layout, showing the signal interconnect, perimeter pins, and power grid. The routed baseline has setup WNS $+1.023$\,ns and hold WNS $+0.171$\,ns at a 6.0\,ns clock period.}
 \label{fig:routed_baseline}
 \end{figure}
 
+\Needspace{4\baselineskip}
 \paragraph{Functional and power checks.}
 The routed netlists for all three floorplans passed the same zero-delay gate-level workload test: 200 stripes, 3,200 expected and observed output beats, 54,502 nonzero MACs, and a fixed five-cycle latency. A separate VCD was generated for each implementation at 6.0\,ns. Innovus reported activity annotation for 9,533/9,533 baseline nets, 9,618/9,618 nets at 75\%, and 9,553/9,553 nets at 80\%. The annotation checks were saved alongside the power reports. Although the power-report header displayed 0\% annotation coverage, the separate annotation check reported 100\%; the activity-source summary inspected for the 75\% run also attributed all nets to the activity file. We retain both outputs rather than interpreting the header alone.
 
 These power values use zero-delay gate-level activity with routed interconnect and the same workload, corner and period. They are Part~2 comparison estimates; SDF-timed simulation and sign-off extraction remain for Part~3.
 
+\Needspace{4\baselineskip}
 \paragraph{Finishing the selected implementation.}
 After the comparison in Section~\ref{sec:exploration}, we finished the 80\% implementation. Supply connections were established with \texttt{globalNetConnect}, and \texttt{addFiller} inserted 6,073 physical filler instances. The placed-instance count increased from 7,355 to 13,428; no instances were unplaced. Functional-cell utilization remained 81.489\%, while utilization including fillers was 100.000\%.
 
 The finished design retained setup WNS $+1.023$\,ns and hold WNS $+0.166$\,ns, with zero TNS and zero electrical violations. All 252 pins were legally assigned, and DRC, connectivity and antenna checks again reported no violations. The flow wrote \texttt{cmac\_top.pnr.v}, \texttt{cmac\_top.pnr.lvs.v}, \texttt{cmac\_top.def}, \texttt{cmac\_top.gds}, and the \texttt{final.enc.dat} checkpoint within the 80\% experiment. Writing the LVS netlist is an export step; an external LVS run is not claimed here.
 
 %=====================================================================
+\FloatBarrier
+\Needspace{8\baselineskip}
 \section{Exploration}
 \label{sec:exploration}
+\Needspace{4\baselineskip}
 \paragraph{Experiments.}
 Starting from the same final Part~1 netlist, we ran two additional floorplans through placement, CTS and routing at target utilizations of 75\% and 80\%. The clock period stayed at 6.0\,ns, the aspect-ratio setting at 1.0, and the bus-to-edge assignment at \texttt{PINPLAN=flow}. Each experiment used its own directory and checkpoints.
 
 At 80\%, the smaller die put the outermost East-edge pins (\texttt{out\_pvld} and \texttt{done}) inside the corner masks with the original 2.0\um\ pitch. Reducing only the East-edge output pitch to 1.8\um\ made all 252 pins legal. Thus the 80\% experiment includes this pin-spacing adjustment as well as the utilization change; the 70\% and 75\% runs retain the 2.0\um\ output pitch.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
-\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
 \toprule
-Metric & 70\% baseline & 75\% & 80\% selected \\
+Metric & \shortstack[r]{70\%\\baseline} & 75\% & \shortstack[r]{80\%\\selected} \\
 \midrule
 Core area (\(\mu\)m$^2$) & 32,857.65 & 30,663.04 & 28,745.44 \\
 Core width (\(\mu\)m) & 183.00 & 175.80 & 169.80 \\
@@ -369,6 +405,7 @@ Normalized core area $\times$ power & 1.0000 & 0.9439 & 0.8753 \\
 \label{tab:exploration}
 \end{table}
 
+\Needspace{4\baselineskip}
 \paragraph{Tradeoffs and choice.}
 The 75\% floorplan gave the best setup slack, improving on baseline by 62\,ps. However, its reported wirelength increased by 2.25\% and total power by 1.15\%. A smaller core therefore did not produce a monotonic improvement in routed wirelength or timing in these runs.
 
@@ -376,15 +413,21 @@ The 80\% floorplan reduced core area by 12.52\% and routed wirelength by 0.73\% 
 
 We select the \textbf{80\% floorplan for Part~3}. At a common clock period and workload, the area--energy--delay comparison is proportional to core area times power. This measured Part~2 proxy falls by about 12.47\% relative to baseline, whereas the 75\% result falls by about 5.61\%. This selection is among the three tested implementations; the final Part~3 FOM still requires the specified sign-off timing and SDF-timed workload analysis.
 
-\begin{figure}[H]
+
+
+\Needspace{4\baselineskip}
+\paragraph{Reproducibility.}
+The baseline uses the project-root \path{out/} directory. The additional runs are \path{part2/explore/util75.1EqscQ/} and \path{part2/explore/util80.gHbRfI/}. Each experiment stores routed checks and timing under \path{out/reports/route/}, workload power and annotation checks under \path{out/reports/route_power/}, and its routed checkpoint under \path{out/db/route.enc.dat}. The selected 80\% finished checks are in \path{out/reports/finish/}, with \path{out/db/final.enc.dat} as the final checkpoint.
+
+\begin{figure}[!htbp]
 \centering
-\reportimage[width=\linewidth,height=0.60\textheight,keepaspectratio,trim=251 27 330 92,clip]{2_6_util80_final_layout.png}
+\reportimage[width=\linewidth,height=0.50\textheight,keepaspectratio,trim=251 27 330 92,clip]{2_6_util80_final_layout.png}
 \caption{Selected 80\% floorplan after routing and filler insertion. At a 6.0\,ns clock period, the finished design has setup WNS $+1.023$\,ns and hold WNS $+0.166$\,ns. The Innovus DRC, connectivity and antenna checks report zero violations.}
 \label{fig:util80_final}
 \end{figure}
 
-\paragraph{Reproducibility.}
-The baseline uses the project-root \path{out/} directory. The additional runs are \path{part2/explore/util75.1EqscQ/} and \path{part2/explore/util80.gHbRfI/}. Each experiment stores routed checks and timing under \path{out/reports/route/}, workload power and annotation checks under \path{out/reports/route_power/}, and its routed checkpoint under \path{out/db/route.enc.dat}. The selected 80\% finished checks are in \path{out/reports/finish/}, with \path{out/db/final.enc.dat} as the final checkpoint.
+\FloatBarrier
+\endgroup
 
 \end{document}
 
