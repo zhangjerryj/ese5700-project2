@@ -1,0 +1,58 @@
+#!/bin/bash
+# ESE 5700 Project 2: hand a `make submit` tarball to the official sign-off.
+#
+#   tools/p2-submit gpdk045 submit-<team>-<date>-<time>.tar.gz   # 45 nm
+#   tools/p2-submit gpdk018 submit-<team>-<date>-<time>.tar.gz   # 18 nm
+#   tools/p2-submit status                                       # queued, running or failed
+#
+# Run it on the cluster (it copies into a course directory there).
+# The tarball is copied to the course staff's inbox, readable only by you and
+# the staff. It is picked up within 5 minutes and re-run (about 10 minutes);
+# results go on the course dashboard, https://ood.betty.parcc.upenn.edu/pun/usr/radway/p2-dashboard/
+# (which can also take the submission itself).
+set -euo pipefail
+DASH=/vast/projects/radway/ese-5700-fall/p2-dashboard
+INBOX=$DASH/inbox
+MAX_MB=200
+
+die() { echo "p2-submit: $*" >&2; exit 1; }
+
+if [[ ${1:-} == status ]]; then
+  exec python3 - "$DASH/data/results.json" <<'EOF'
+import json, sys
+r = json.load(open(sys.argv[1]))
+print("updated %s" % r["updated"])
+if not r["queue"]:
+    print("nothing queued, running or recently failed")
+for j in r["queue"]:
+    print("%-8s %-20s submitted %s  %-8s %s" % (j["pdk"], j["team"], j["submitted"], j["state"], j["reason"] or ""))
+EOF
+fi
+
+[[ $# -eq 2 ]] || die "usage: tools/p2-submit gpdk045|gpdk018 TARBALL   or   tools/p2-submit status"
+pdk=$1 tarball=$2
+case $pdk in
+  gpdk045|gpdk018) ;;
+  *) die "the PDK must be gpdk045 (45 nm) or gpdk018 (18 nm), not '$pdk'" ;;
+esac
+[[ $(basename -- "$tarball") =~ ^submit-[A-Za-z0-9_-]{1,32}-[0-9]{8}-[0-9]{6}\.tar\.gz$ ]] ||
+  die "$tarball is not a make submit tarball (submit-<team>-<date>-<time>.tar.gz)"
+[[ -f $tarball && -r $tarball ]] || die "cannot read $tarball"
+(( $(stat -c %s -- "$tarball") <= MAX_MB * 1024 * 1024 )) || die "$tarball is larger than $MAX_MB MB"
+
+user=$(id -un)
+for p in gpdk045 gpdk018; do
+  [[ ! -e $INBOX/$user.$p.tar.gz ]] ||
+    die "your previous submission has not been picked up yet (every 5 minutes); try again shortly"
+done
+
+# write under a temporary name, then rename, so a half-copied file is never picked up;
+# mode 640: the inbox's group is the staff's private group
+dest=$INBOX/$user.$pdk.tar.gz part=$INBOX/$user.$pdk.tar.gz.part
+trap 'rm -f "$part"' EXIT
+umask 077
+cp -- "$tarball" "$part"
+chmod 640 "$part"
+mv -f "$part" "$dest"
+trap - EXIT
+echo "submitted $(basename -- "$tarball") for $pdk; check it on https://ood.betty.parcc.upenn.edu/pun/usr/radway/p2-dashboard/ or with: tools/p2-submit status"

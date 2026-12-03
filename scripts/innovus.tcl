@@ -23,19 +23,24 @@ proc restore_after {stage} {
   restoreDesign $OUT/db/$stage.enc.dat $DESIGN
 }
 
-# ---- floorplan knobs for 2.6 exploration (environment variables):
-#   UTIL=0.70  target core utilization (std-cell area / core area)
-#   AR=1.0     core aspect ratio, height / width
+# ---- floorplan knobs (environment variables). Defaults = the design chosen
+# in Part 2.6 and signed off in Part 3 (80% utilization, 1.8 um output pitch).
+#   UTIL=0.80      target core utilization (std-cell area / core area)
+#   AR=1.0         core aspect ratio, height / width
 #   PINPLAN=flow   flow: dat_* West, wt_* North, out_*/done East, clk/rstn South
 #                  west: all inputs West, all outputs East
+#   OUTPITCH=1.8   East-edge output pin pitch (um). At 80% the 2.0 um pitch put
+#                  out_pvld/done in the die corners; the Part 2 70% baseline
+#                  used UTIL=0.70 OUTPITCH=2.0.
 proc envor {name def} {
   if {[info exists ::env($name)] && $::env($name) ne ""} { return $::env($name) }
   return $def
 }
-set UTIL    [envor UTIL 0.70]
-set AR      [envor AR 1.0]
-set PINPLAN [envor PINPLAN flow]
-puts "PNR KNOBS: UTIL=$UTIL AR=$AR PINPLAN=$PINPLAN"
+set UTIL     [envor UTIL 0.80]
+set AR       [envor AR 1.0]
+set PINPLAN  [envor PINPLAN flow]
+set OUTPITCH [envor OUTPITCH 1.8]
+puts "PNR KNOBS: UTIL=$UTIL AR=$AR PINPLAN=$PINPLAN OUTPITCH=$OUTPITCH"
 
 # ======================================================== 1. floorplan
 if {[lsearch $STAGES floorplan] >= 0} {
@@ -70,10 +75,10 @@ if {[lsearch $STAGES floorplan] >= 0} {
   # in the corner masks). 91 pins x 2 um = 182 um < 200 um edge.
   # PINPLAN=west puts 161 pins on one edge, so it uses a 1.2 um pitch there.
   if {$PINPLAN eq "west"} {
-    set plan [list Left Metal3 1.2 [concat $p_dat $p_wt $p_ctl] Right Metal3 2.0 $p_out]
+    set plan [list Left Metal3 1.2 [concat $p_dat $p_wt $p_ctl] Right Metal3 $OUTPITCH $p_out]
   } else {
     set plan [list Left Metal3 2.0 $p_dat Top Metal4 2.0 $p_wt \
-                   Right Metal3 2.0 $p_out Bottom Metal4 20.0 $p_ctl]
+                   Right Metal3 $OUTPITCH $p_out Bottom Metal4 20.0 $p_ctl]
   }
   setPinAssignMode -pinEditInBatch true
   foreach {side layer pitch pins} $plan {
@@ -268,11 +273,24 @@ if {[lsearch $STAGES finish] >= 0} {
   timeDesign -postRoute -outDir $R -prefix setup
   timeDesign -postRoute -hold -outDir $R -prefix hold
 
-  # ---- TODO(3.1): parasitic extraction for sign-off, written as SPEF.
-  #   -> $OUT/$DESIGN.spef
+  # ---- 3.1: parasitic extraction for sign-off, written as SPEF.
+  # First Innovus's own post-route extractor (what optDesign has been timing
+  # with), kept for the 3.1 comparison; then Quantus (effort signoff) through
+  # the QRC tech file, which is the SPEF that make sta and make submit use.
   # The QRC deck names its layers differently from the LEF; QRC_LAYERMAP
   # (scripts/setup.tcl) is the map between them.
+  setExtractRCMode -engine postRoute -effortLevel medium -coupled true
+  extractRC
+  rcOut -spef $OUT/$DESIGN.innovus.spef -rc_corner rc_typ
+  timeDesign -postRoute -outDir $R/extract_innovus -prefix setup
 
+  setExtractRCMode -engine postRoute -effortLevel signoff -coupled true \
+                   -lefTechFileMap $QRC_LAYERMAP
+  extractRC
+  rcOut -spef $OUT/$DESIGN.spef -rc_corner rc_typ
+  timeDesign -postRoute -outDir $R/extract_quantus -prefix setup
+
+  summaryReport -noHtml -outfile $OUT/reports/summary.rpt   ;# core area for make submit
   saveNetlist $OUT/$DESIGN.pnr.v
   saveNetlist $OUT/$DESIGN.pnr.lvs.v -includePowerGround -excludeLeafCell
   defOut -floorplan -netlist -routing $OUT/$DESIGN.def
