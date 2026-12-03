@@ -11,7 +11,8 @@ This replaces the earlier handoff that stopped at Sections 2.1-2.3. It records t
 - Jerry reported uploading the PDF. The final revised **18-page PDF** was subsequently checked for all four requested additions: timing explanations, hold-path evidence, literal physical-check summaries, and qualified power/annotation analysis.
 - Final verified PDF filename: `ESE_5700_Project_2__Part_2_Physical_Design_of_the_NVDLA_MAC_Array(3).pdf`. Other PDFs and TeX copies may be older.
 - Part 3 sign-off has **not been established as complete**: Quantus/Tempus correlation, Pegasus DRC/LVS, SDF simulations/power, and dashboard submissions remain to be verified/performed.
-- Current task: push the necessary project sources and evidence to GitHub, then synchronize the laptop clone. A full backup of every generated file is no longer requested.
+- The selective Part 2 commit was pushed from PARCC to **`part2-parcc`**, integrated on the laptop, and successfully pushed to GitHub **`main` at commit `24b1188`**. The source/evidence synchronization is complete. A later documentation commit may advance `main` beyond this recorded synchronization point.
+- A full backup of every generated file is no longer requested. Jerry explicitly does **not** want GitHub's newer Markdown documents copied onto PARCC; perform the integration on the laptop, not in the PARCC working folder.
 - Jerry asked to leave significant-figure formatting alone.
 
 ### Submission clarification
@@ -34,11 +35,11 @@ The Part 2 report does not freeze the implementation. Further permitted optimiza
 | 80% experiment | `part2/explore/util80.gHbRfI/` |
 | Selected run's finished reports | `part2/explore/util80.gHbRfI/out/reports/finish/` |
 
-The current laptop `scripts/innovus.tcl` was inspected during this update: its CTS, route, and finish bodies still contain TODOs. **Do not copy that old laptop script over the modified PARCC script.** The cluster copy is modified, but its complete contents have not been supplied in this session; inspect and preserve it when synchronizing. Completing the report is not proof that the automation script is complete.
+Before synchronization, the laptop `scripts/innovus.tcl` was stale and lacked the CTS/route/finish implementations. After the successful merge, a focused read of the laptop script confirmed actual CTS, post-route optimization, and finish-check commands. Some old `TODO(2.4)`/`TODO(2.5)` comment labels remain above implemented code; those labels alone do not mean the steps are missing. The selected 80% script also contains the 1.8 um output-pin setting. The Part 3 extraction TODO remains. This focused inspection is not a complete executable-flow audit.
 
 Likewise, the laptop has several report/Overleaf copies. The final verified TeX must be identified by its content, not just its filename. It includes all four additions described in Section 8 below.
 
-### Last supplied PARCC Git state
+### PARCC Git state before the selective commit (historical)
 
 ```text
 main...github/main [ahead 1]
@@ -48,6 +49,39 @@ main...github/main [ahead 1]
 ```
 
 Other untracked items included temporary timing/RC files, geometry reports, an antenna LEF, a pre-CTS script backup, and `voltus_power_missing_netnames.rpt`. Generated `out/`, tool databases, VCDs, and most `*.log` files are ignored.
+
+### Successful branch push and laptop integration
+
+Jerry subsequently committed the selected Part 2 files. A push to `main` authenticated but was rejected with `fetch first`, because GitHub has commits absent from PARCC. To avoid checking GitHub's Markdown files into the PARCC working folder, the chosen workflow was to push to a separate branch and integrate on the laptop.
+
+Observed successful command:
+
+```bash
+git push https://zhangjerryj@github.com/zhangjerryj/ese5700-project2.git HEAD:part2-parcc
+```
+
+Observed result:
+
+```text
+Writing objects: 100% (1639/1639), 6.85 MiB, done.
+* [new branch] HEAD -> part2-parcc
+```
+
+This proves that the committed history reached `part2-parcc`; it does not prove that every intended artifact was committed. Pushing `HEAD:part2-parcc` does not rename the local PARCC branch, which was `main`.
+
+The laptop initially reported a clean `main...origin/main` working tree with `origin` pointing to the GitHub repository. Jerry then supplied the integration output and a successful `git push origin main`:
+
+```text
+778 files changed, 27581 insertions(+)
+To https://github.com/zhangjerryj/ese5700-project2.git
+   02775e7..24b1188  main -> main
+```
+
+The uploaded terminal output contained no conflict/error lines. Subsequent direct reads of the laptop confirmed the updated main and 80% Innovus scripts are present. The code/evidence merge and push are complete; do not repeat them as if they were still pending. No GitHub Markdown files were downloaded into the PARCC working folder by these operations. All integration was performed on the laptop.
+
+The PARCC Git installation does not support `git restore`. If unstaging is actually needed in future, use `git reset HEAD -- .`, which preserves working files. Jerry clarified that nothing had been staged at the earlier reset discussion, so no reset was needed then.
+
+A personal access token appeared in the conversation. Revocation and replacement were advised; whether that was completed was not confirmed. Never copy the credential into documentation, commands, or logs. Only enter a replacement at an authentication prompt.
 
 Remote settings supplied by Jerry:
 
@@ -304,9 +338,27 @@ The existing `scripts/collect_pnr.sh <tag>` copies non-synthesis reports from to
 3. It deliberately skips synthesis reports, so copy `syn_power.rpt` separately for the comparison.
 4. Broad `*.log` ignore rules can still omit nested report logs. Preserve specific useful logs explicitly or with a `.txt` destination.
 
-A prior response suggested `git add -f -A .` when Jerry asked for all files. **That is no longer the desired scope.** If it was run but not committed, unstage before selectively adding evidence. Unstaging changes the index, not the working files. If an all-files commit was already made, inspect history first rather than assuming unstaging removes it.
+A prior response suggested `git add -f -A .` when Jerry asked for all files. **That is no longer the desired scope.** Jerry clarified that he had not run it before the selective staging instructions were supplied.
 
-No successful new push has yet been supplied in this conversation. Do not claim the remote or laptop is synchronized until the push/pull results are checked.
+The subsequent staging commands selected `scripts/innovus.tcl`, `part2/hold_fix_evidence.txt`, each exploration run's Makefile/scripts/constraints, and explicitly force-added the ignored reports and relevant logs. These kept the existing report paths rather than copying them through `collect_pnr.sh`. The selected evidence paths were:
+
+```text
+out/reports/
+out/gui_route.log
+out/power70.log
+part2/explore/util75.1EqscQ/out/reports/
+part2/explore/util75.1EqscQ/out/innovus.log
+part2/explore/util75.1EqscQ/out/route_power_sim.log
+part2/explore/util75.1EqscQ/out/power75.log
+part2/explore/util80.gHbRfI/out/reports/
+part2/explore/util80.gHbRfI/out/innovus.log
+part2/explore/util80.gHbRfI/out/route_power_sim.log
+part2/explore/util80.gHbRfI/out/power80.log
+part2/explore/util80.gHbRfI/out/final80_gui.log
+part2/explore/util80.gHbRfI/innovus.log
+```
+
+The branch push and subsequent laptop-to-main integration are confirmed above. Do not repeat the completed PARCC commit or laptop merge unnecessarily. The collected report directories include many small per-stage tool reports/logs, and the experimental script snapshots include some `.before_*` backups; they are not a full copy of the 705 MB working directory. No cleanup or history rewriting was requested after the successful push.
 
 ## 10. Part 3 plan and constraints
 
@@ -340,12 +392,10 @@ Working estimate previously discussed: 8-16 hours of active Part 3 work spread o
 
 ## 11. Next actions
 
-1. Preserve the modified PARCC script and three experiment results.
-2. Collect only useful reports/logs/configurations and inspect the staged diff.
-3. Commit and push the cluster changes to GitHub; resolve any non-fast-forward issue by inspecting/fetching rather than force-pushing.
-4. Synchronize the laptop clone, preserving its report edits and this context update.
-5. Make sure the final report source/PDF and screenshots are the verified versions.
-6. Establish the 80%/6 ns Part 3 sign-off baseline before further optimizations.
+1. Source/evidence synchronization is complete at the recorded main commit `24b1188`. Keep this updated context in the laptop repository. Do not pull/merge GitHub's Markdown documents into PARCC.
+2. Before any new development, inspect the relevant repository's current Git status rather than assuming it still matches this snapshot. Preserve the local report and context edits.
+3. Make sure the report source/PDF and screenshots stored in the repository are the verified final versions; the code/evidence push alone does not establish which PDF/TeX copy is current.
+4. Establish the 80%/6 ns Part 3 sign-off baseline before further optimizations.
 
 Do not rerun completed Part 2 work just because the old laptop handoff or script still has TODOs.
 
