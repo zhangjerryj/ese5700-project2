@@ -1,0 +1,320 @@
+*----------------------------------------------------------------------------------------
+*	Innovus 23.10-p003_1 (64bit) 02/01/2024 13:54 (Linux 3.10.0-693.el7.x86_64)
+*	
+*
+* 	Date & Time:	2026-Nov-28 19:44:05 (2026-Nov-29 00:44:05 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: cmac_top
+*
+*	Liberty Libraries used: 
+*	        view_tt: /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/cts_fanout32_after_setup.enc.dat/libs/mmmc/slow_vdd1v0_basicCells.lib
+*
+*	Power Domain used: 
+*              Rail:        VDD      Voltage:        0.9 
+*
+*       Power View : view_tt
+*
+*       User-Defined Activity : N.A.
+*
+*	Switching Activity File used: 
+*	        out/cmac_cts.vcd
+*                    Vcd Window used(Start Time, Stop Time):   
+*                     Vcd Scale Factor: 1 
+* *                    Design annotation coverage: 0/9533 = 0% 
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: N.A.
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile out/reports/cts_final/power_clock_gate_vcd.rpt -clock_network all
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.59690907 	   58.2879%
+Total Switching Power:       0.42662018 	   41.6592%
+Total Leakage Power:         0.00054185 	    0.0529%
+Total Power:                 1.02407111 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                        0.2257     0.04371   0.0001526      0.2696       26.33 
+Macro                                  0           0           0           0           0 
+IO                                     0           0           0           0           0 
+Combinational                     0.3118      0.3319   0.0003741      0.6441       62.89 
+Clock (Combinational)            0.01205     0.02215   4.104e-06     0.03421        3.34 
+Clock (Sequential)                0.0473     0.02887   1.098e-05     0.07617       7.438 
+-----------------------------------------------------------------------------------------
+Total                             0.5969      0.4266   0.0005419       1.024         100 
+-----------------------------------------------------------------------------------------
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+clk                              0.05934     0.05102   1.509e-05      0.1104       10.78 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)     0.05934     0.05102   1.509e-05      0.1104       10.78 
+-----------------------------------------------------------------------------------------
+Clock: clk
+Clock Period: 0.006000 usec 
+Clock Toggle Rate:   333.3333 Mhz 
+Clock Static Probability:  0.5000
+
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                       0.9     0.5969      0.4266   0.0005419       1.024         100 
+
+ 
+ 
+Instance Power Report for clk clock network
+
+Instance                      Max Toggles   Total Toggles   Internal   Switching     Leakage       Total  Percentage    Cell
+                              Input Pins    Output Pins     Power      Power         Power         Power  (%)           Name
+----------------------------------------------------------------------------------------------------------------------------
+u_core/CTS_ccl_a_buf_00044      3.333e+08       3.333e+08   0.003044    0.004911   6.189e-07    0.007955      0.7768    CLKBUFX20
+CTS_ccl_a_buf_00046             3.333e+08       3.333e+08   0.003042    0.004573   6.189e-07    0.007616      0.7437    CLKBUFX20
+CTS_ccl_a_buf_00045             3.333e+08       3.333e+08   0.002441    0.004289   4.904e-07     0.00673      0.6572    CLKBUFX16
+CTS_ccl_a_buf_00029             3.333e+08       3.333e+08   0.001218    0.003035    2.37e-07    0.004254      0.4154    CLKBUFX8
+u_core/CTS_ccl_a_buf_00030      3.333e+08       3.333e+08   0.001218    0.002834    2.37e-07    0.004053      0.3957    CLKBUFX8
+u_core/u_mac_0/RC_CG_HIER_INST68/RC_CGIC_INST
+                                3.333e+08       3.331e+08   0.001535    0.002321   2.751e-07    0.003856      0.3765    TLATNTSCAX6
+u_core/u_mac_3/RC_CG_HIER_INST68/RC_CGIC_INST
+                                3.333e+08       3.331e+08   0.001535    0.002156   2.751e-07    0.003691      0.3605    TLATNTSCAX6
+u_core/u_mac_2/RC_CG_HIER_INST68/RC_CGIC_INST
+                                3.333e+08       3.331e+08   0.001534    0.001939   2.751e-07    0.003473      0.3392    TLATNTSCAX6
+u_core/u_mac_1/RC_CG_HIER_INST68/RC_CGIC_INST
+                                3.333e+08       3.331e+08   0.001534    0.001857   2.751e-07    0.003392      0.3312    TLATNTSCAX6
+u_core/u_mac_0/RC_CG_HIER_INST70/RC_CGIC_INST
+                                3.333e+08        3.33e+08  0.0009129     0.00125   1.576e-07    0.002163      0.2112    TLATNTSCAX3
+u_core/u_mac_3/RC_CG_HIER_INST70/RC_CGIC_INST
+                                3.333e+08        3.33e+08  0.0009129    0.001235   1.576e-07    0.002148      0.2098    TLATNTSCAX3
+u_core/u_mac_2/RC_CG_HIER_INST70/RC_CGIC_INST
+                                3.333e+08        3.33e+08  0.0009129    0.001192   1.576e-07    0.002105      0.2056    TLATNTSCAX3
+u_core/u_mac_3/RC_CG_HIER_INST69/RC_CGIC_INST
+                                3.333e+08       3.329e+08  0.0009127    0.001181   1.576e-07    0.002094      0.2045    TLATNTSCAX3
+u_core/u_mac_1/RC_CG_HIER_INST70/RC_CGIC_INST
+                                3.333e+08        3.33e+08  0.0009128    0.001144   1.576e-07    0.002057      0.2009    TLATNTSCAX3
+u_core/u_mac_1/RC_CG_HIER_INST69/RC_CGIC_INST
+                                3.333e+08       3.329e+08  0.0009127    0.001098   1.576e-07    0.002011      0.1964    TLATNTSCAX3
+u_core/u_mac_2/RC_CG_HIER_INST69/RC_CGIC_INST
+                                3.333e+08       3.329e+08  0.0009127    0.001081   1.576e-07    0.001994      0.1947    TLATNTSCAX3
+u_core/RC_CG_DECLONE_HIER_INST/RC_CGIC_INST
+                                3.333e+08       3.333e+08  0.0009135     0.00102   1.576e-07    0.001933      0.1888    TLATNTSCAX3
+u_core/u_mac_0/RC_CG_HIER_INST69/RC_CGIC_INST
+                                3.333e+08       3.329e+08  0.0009127    0.000984   1.576e-07    0.001897      0.1852    TLATNTSCAX3
+CTS_ccl_a_buf_00043             3.333e+08       3.333e+08  0.0004902    0.001225   8.897e-08    0.001716      0.1675    CLKBUFX3
+u_core/RC_CG_HIER_INST72/RC_CGIC_INST
+                                3.333e+08       3.332e+08  0.0006804   0.0006589   1.174e-07    0.001339      0.1308    TLATNTSCAX2
+RC_CG_HIER_INST75/RC_CGIC_INST
+                                3.333e+08        3.33e+08  0.0006799   0.0005823   1.174e-07    0.001262      0.1233    TLATNTSCAX2
+RC_CG_HIER_INST74/RC_CGIC_INST
+                                3.333e+08       3.329e+08  0.0006798    0.000562   1.174e-07    0.001242      0.1213    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST7/RC_CGIC_INST
+                                3.333e+08       3.332e+08  0.0006804   0.0005522   1.174e-07    0.001233      0.1204    TLATNTSCAX2
+RC_CG_HIER_INST73/RC_CGIC_INST
+                                3.333e+08       3.331e+08    0.00068   0.0005428   1.174e-07    0.001223      0.1194    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST49/RC_CGIC_INST
+                                3.333e+08        1.97e+08  0.0006085   0.0003606   1.168e-07   0.0009692     0.09464    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST8/RC_CGIC_INST
+                                3.333e+08       1.969e+08  0.0006083   0.0003607   1.168e-07   0.0009692     0.09464    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST12/RC_CGIC_INST
+                                3.333e+08        1.95e+08  0.0006059   0.0003361   1.168e-07   0.0009421       0.092    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST39/RC_CGIC_INST
+                                3.333e+08       1.932e+08  0.0006063   0.0003332   1.168e-07   0.0009396     0.09175    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST56/RC_CGIC_INST
+                                3.333e+08       1.966e+08  0.0006081   0.0003113   1.168e-07   0.0009195     0.08979    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST44/RC_CGIC_INST
+                                3.333e+08       1.988e+08  0.0006104   0.0003054   1.168e-07   0.0009159     0.08943    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST5/RC_CGIC_INST
+                                3.333e+08       1.986e+08  0.0006087   0.0003061   1.168e-07   0.0009149     0.08934    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST61/RC_CGIC_INST
+                                3.333e+08       1.951e+08  0.0006059   0.0003062   1.168e-07   0.0009122     0.08908    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST9/RC_CGIC_INST
+                                3.333e+08       1.968e+08  0.0006091   0.0003004   1.168e-07   0.0009096     0.08883    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST55/RC_CGIC_INST
+                                3.333e+08       1.968e+08  0.0006091   0.0002998   1.168e-07    0.000909     0.08877    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST6/RC_CGIC_INST
+                                3.333e+08       1.966e+08  0.0006081   0.0002982   1.168e-07   0.0009064     0.08851    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST4/RC_CGIC_INST
+                                3.333e+08       1.972e+08  0.0006091   0.0002961   1.168e-07   0.0009053      0.0884    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST58/RC_CGIC_INST
+                                3.333e+08       1.973e+08  0.0006092   0.0002902   1.168e-07   0.0008995     0.08784    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST11/RC_CGIC_INST
+                                3.333e+08       1.988e+08  0.0006104    0.000287   1.168e-07   0.0008975     0.08764    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST52/RC_CGIC_INST
+                                3.333e+08       1.986e+08  0.0006089   0.0002774   1.168e-07   0.0008864     0.08656    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST10/RC_CGIC_INST
+                                3.333e+08       1.932e+08  0.0006063   0.0002777   1.168e-07   0.0008841     0.08633    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST53/RC_CGIC_INST
+                                3.333e+08       8.341e+07  0.0004393   0.0001423   1.162e-07   0.0005817      0.0568    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST57/RC_CGIC_INST
+                                3.333e+08       7.518e+07  0.0004339   0.0001439   1.162e-07    0.000578     0.05644    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST59/RC_CGIC_INST
+                                3.333e+08        7.57e+07  0.0004337   0.0001377   1.162e-07   0.0005716     0.05581    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST63/RC_CGIC_INST
+                                3.333e+08       7.518e+07  0.0004342   0.0001266   1.162e-07   0.0005609     0.05477    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST60/RC_CGIC_INST
+                                3.333e+08       7.518e+07   0.000434     0.00012   1.162e-07   0.0005541     0.05411    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST37/RC_CGIC_INST
+                                3.333e+08       7.518e+07  0.0004337   0.0001176   1.162e-07   0.0005514     0.05384    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST50/RC_CGIC_INST
+                                3.333e+08       7.466e+07  0.0004334   0.0001164   1.162e-07   0.0005499      0.0537    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST29/RC_CGIC_INST
+                                3.333e+08       7.575e+07  0.0004329   0.0001167   1.162e-07   0.0005497     0.05367    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST54/RC_CGIC_INST
+                                3.333e+08       2.094e+07  0.0004835   6.482e-05   1.505e-07   0.0005484     0.05355    TLATNTSCAX3
+u_core/u_active/RC_CG_HIER_INST64/RC_CGIC_INST
+                                3.333e+08       7.518e+07  0.0004331   0.0001102   1.162e-07   0.0005435     0.05307    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST3/RC_CGIC_INST
+                                3.333e+08       2.084e+07  0.0004861   5.418e-05   1.505e-07   0.0005404     0.05277    TLATNTSCAX3
+u_core/u_active/RC_CG_HIER_INST20/RC_CGIC_INST
+                                3.333e+08       2.089e+07  0.0004834   4.852e-05   1.505e-07    0.000532     0.05195    TLATNTSCAX3
+u_core/u_active/RC_CG_HIER_INST1/RC_CGIC_INST
+                                3.333e+08       2.084e+07  0.0004861   4.494e-05   1.505e-07   0.0005312     0.05187    TLATNTSCAX3
+u_core/u_active/RC_CG_HIER_INST2/RC_CGIC_INST
+                                3.333e+08       2.084e+07  0.0004861   4.129e-05   1.505e-07   0.0005275     0.05151    TLATNTSCAX3
+u_core/u_active/RC_CG_HIER_INST42/RC_CGIC_INST
+                                3.333e+08       1.928e+07  0.0004797   4.703e-05   1.504e-07   0.0005269     0.05145    TLATNTSCAX3
+u_core/u_active/RC_CG_HIER_INST0/RC_CGIC_INST
+                                3.333e+08       2.084e+07  0.0003773   4.177e-05   1.159e-07   0.0004192     0.04094    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST40/RC_CGIC_INST
+                                3.333e+08       2.084e+07  0.0003746   3.781e-05   1.159e-07   0.0004126     0.04029    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST30/RC_CGIC_INST
+                                3.333e+08       2.084e+07  0.0003746   3.478e-05   1.159e-07   0.0004095     0.03999    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST28/RC_CGIC_INST
+                                3.333e+08       1.902e+07  0.0003709   3.688e-05   1.159e-07   0.0004079     0.03983    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST19/RC_CGIC_INST
+                                3.333e+08       1.896e+07  0.0003711   3.587e-05   1.159e-07   0.0004071     0.03976    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST27/RC_CGIC_INST
+                                3.333e+08       1.933e+07  0.0003717   3.514e-05   1.159e-07   0.0004069     0.03974    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST35/RC_CGIC_INST
+                                3.333e+08       1.876e+07  0.0003708   3.604e-05   1.159e-07   0.0004069     0.03974    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST16/RC_CGIC_INST
+                                3.333e+08       1.928e+07  0.0003716   3.468e-05   1.159e-07   0.0004064     0.03968    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST38/RC_CGIC_INST
+                                3.333e+08       2.001e+07  0.0003728   3.345e-05   1.159e-07   0.0004064     0.03968    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST45/RC_CGIC_INST
+                                3.333e+08       1.855e+07  0.0003704   3.583e-05   1.159e-07   0.0004063     0.03968    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST41/RC_CGIC_INST
+                                3.333e+08       1.844e+07  0.0003701   3.477e-05   1.159e-07    0.000405     0.03955    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST26/RC_CGIC_INST
+                                3.333e+08       1.954e+07  0.0003721   3.265e-05   1.159e-07   0.0004049     0.03953    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST32/RC_CGIC_INST
+                                3.333e+08       1.876e+07  0.0003707   3.323e-05   1.159e-07   0.0004041     0.03946    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST62/RC_CGIC_INST
+                                3.333e+08       1.886e+07  0.0003709   3.297e-05   1.159e-07    0.000404     0.03945    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST25/RC_CGIC_INST
+                                3.333e+08       1.902e+07  0.0003711   3.275e-05   1.159e-07    0.000404     0.03945    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST34/RC_CGIC_INST
+                                3.333e+08       1.907e+07  0.0003713   3.239e-05   1.159e-07   0.0004039     0.03944    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST21/RC_CGIC_INST
+                                3.333e+08       1.917e+07  0.0003716   3.216e-05   1.159e-07   0.0004038     0.03943    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST13/RC_CGIC_INST
+                                3.333e+08       1.886e+07  0.0003708   3.288e-05   1.159e-07   0.0004038     0.03943    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST66/RC_CGIC_INST
+                                3.333e+08       1.886e+07  0.0003709   3.247e-05   1.159e-07   0.0004035      0.0394    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST47/RC_CGIC_INST
+                                3.333e+08       1.865e+07  0.0003706   3.277e-05   1.159e-07   0.0004035      0.0394    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST23/RC_CGIC_INST
+                                3.333e+08       1.943e+07  0.0003719   3.116e-05   1.159e-07   0.0004032     0.03937    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST36/RC_CGIC_INST
+                                3.333e+08       1.876e+07  0.0003708   3.221e-05   1.159e-07   0.0004031     0.03936    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST17/RC_CGIC_INST
+                                3.333e+08       1.865e+07  0.0003704   3.204e-05   1.159e-07   0.0004026     0.03931    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST15/RC_CGIC_INST
+                                3.333e+08       1.896e+07   0.000371   3.141e-05   1.159e-07   0.0004025     0.03931    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST46/RC_CGIC_INST
+                                3.333e+08       1.823e+07  0.0003698   3.148e-05   1.159e-07   0.0004014     0.03919    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST43/RC_CGIC_INST
+                                3.333e+08       1.813e+07  0.0003695   3.168e-05   1.159e-07   0.0004013     0.03919    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST31/RC_CGIC_INST
+                                3.333e+08       1.876e+07  0.0003708   3.003e-05   1.159e-07   0.0004009     0.03915    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST48/RC_CGIC_INST
+                                3.333e+08       1.855e+07  0.0003704   3.033e-05   1.159e-07   0.0004008     0.03914    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST33/RC_CGIC_INST
+                                3.333e+08       1.834e+07  0.0003699    3.05e-05   1.159e-07   0.0004005     0.03911    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST14/RC_CGIC_INST
+                                3.333e+08       1.855e+07  0.0003702    2.91e-05   1.159e-07   0.0003994       0.039    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST65/RC_CGIC_INST
+                                3.333e+08       1.865e+07  0.0003702   2.872e-05   1.159e-07    0.000399     0.03897    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST18/RC_CGIC_INST
+                                3.333e+08       1.823e+07  0.0003697   2.914e-05   1.159e-07   0.0003989     0.03895    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST24/RC_CGIC_INST
+                                3.333e+08        1.87e+07  0.0003705   2.761e-05   1.159e-07   0.0003982     0.03889    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST22/RC_CGIC_INST
+                                3.333e+08       1.839e+07    0.00037   2.736e-05   1.159e-07   0.0003975     0.03882    TLATNTSCAX2
+u_core/u_active/RC_CG_HIER_INST67/RC_CGIC_INST
+                                3.333e+08       2.084e+07  0.0003746   1.835e-05   1.159e-07   0.0003931     0.03839    TLATNTSCAX2
+u_core/u_active/CTS_ccl_a_buf_00035
+                                2.084e+07       2.084e+07  6.045e-05   0.0001361   1.891e-07   0.0001967     0.01921    CLKBUFX6
+u_core/u_active/CTS_ccl_a_buf_00033
+                                2.084e+07       2.084e+07   6.03e-05   0.0001243   1.891e-07   0.0001848     0.01805    CLKBUFX6
+u_core/u_active/CTS_ccl_a_buf_00042
+                                2.084e+07       2.084e+07  6.021e-05    0.000124   1.891e-07   0.0001844     0.01801    CLKBUFX6
+u_core/u_active/CTS_ccl_a_buf_00031
+                                2.084e+07       2.084e+07  6.029e-05   0.0001135   1.891e-07   0.0001739     0.01698    CLKBUFX6
+u_core/u_active/CTS_ccl_a_buf_00040
+                                2.084e+07       2.084e+07   6.02e-05   0.0001031   1.891e-07   0.0001635     0.01597    CLKBUFX6
+u_core/u_active/CTS_ccl_a_buf_00041
+                                2.084e+07       2.084e+07   6.02e-05    9.85e-05   1.891e-07   0.0001589     0.01551    CLKBUFX6
+u_core/u_active/CTS_ccl_a_buf_00038
+                                2.084e+07       2.084e+07  3.901e-05    0.000105   1.131e-07   0.0001441     0.01407    CLKBUFX4
+u_core/u_active/CTS_ccl_a_buf_00039
+                                2.084e+07       2.084e+07  3.901e-05   0.0001035   1.131e-07   0.0001426     0.01393    CLKBUFX4
+u_core/u_active/CTS_ccl_a_buf_00037
+                                2.084e+07       2.084e+07  3.901e-05   0.0001031   1.131e-07   0.0001423     0.01389    CLKBUFX4
+u_core/u_active/CTS_ccl_a_buf_00032
+                                2.084e+07       2.084e+07  3.895e-05    9.99e-05   1.131e-07    0.000139     0.01357    CLKBUFX4
+u_core/u_active/CTS_ccl_a_buf_00034
+                                2.084e+07       2.084e+07  3.904e-05   9.224e-05   1.131e-07   0.0001314     0.01283    CLKBUFX4
+u_core/u_active/CTS_ccl_a_buf_00036
+                                2.084e+07       2.084e+07  3.903e-05   8.403e-05   1.131e-07   0.0001232     0.01203    CLKBUFX4
+----------------------------------------------------------------------------------------------------------------------------
+Total                                                        0.05934     0.05102   1.509e-05      0.1104       10.78    
+
+ 
+ 
+Master Clock Power including generated clocks
+--------------------------------------------------------------------------------
+clk has total 102 instances
+generated clocks:
+                        0.05934     0.05102   1.509e-05     0.1104      10.78%
+--------------------------------------------------------------------------------
+Clock network has total 102 instances
+                        0.05934     0.05102   1.509e-05     0.1104      10.78%
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power: u_core/CTS_ccl_a_buf_00044 (CLKBUFX20):         0.007955 
+*                Highest Leakage Power: u_core/FE_OFC1060_dat0_actv_data_3 (CLKBUFX20):        6.192e-07 
+*          Total Cap:      2.24224e-11 F
+*          Total instances in design:  7335
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

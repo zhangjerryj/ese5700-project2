@@ -1,0 +1,707 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.10-p003_1, built Thu Feb 1 13:54:57 PST 2024
+Options:	-log out/power80 
+Date:		Tue Dec  1 00:17:36 2026
+Host:		epyc-2-12 (x86_64 w/Linux 6.8.0-117-generic) (64cores*256cpus*AMD EPYC 9555 64-Core Processor 1024KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[00:17:36.214921] Configured Lic search path (23.02-s003): 1711@head.hep.upenn.edu
+
+		invs	Innovus Implementation System	23.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+Change the soft stacksize limit to 0.2%RAM (3094 mbytes). Set global soft_stack_size_limit to change the value.
+Initializing synthesis services. 712716
+Loading PLUS pre-generated definitions
+source /vast/projects/radway/cad-tools/cadence/installs/DDI231/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl
+Loading attribute definitions from mini dummy db...
+Info: Defined 22799 Synthesis attributes
+Info: Skipped defining 414 Synthesis attributes already defined in Innovus
+source /vast/projects/radway/cad-tools/cadence/installs/DDI231/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_msg_defs.tcl
+
+**INFO:  MMMC transition support version v31-84 
+
+<CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+<CMD> suppressMessage ENCEXT-2799
+<CMD> win
+<CMD> restoreDesign out/db/route.enc.dat cmac_top
+#% Begin load design ... (date=12/01 00:19:04, mem=1795.2M)
+Loading design 'cmac_top' saved by 'Innovus' '23.10-p003_1' on 'Tue Dec 1 00:12:14 2026'.
+% Begin Load MMMC data ... (date=12/01 00:19:05, mem=1797.0M)
+% End Load MMMC data ... (date=12/01 00:19:05, total cpu=0:00:00.0, real=0:00:00.0, peak res=1798.4M, current mem=1798.4M)
+rc_typ
+
+Loading LEF file /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/libs/lef/gsclib045_tech.lef ...
+Set DBUPerIGU to M2 pitch 400.
+
+Loading LEF file /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/libs/lef/gsclib045_macro.lef ...
+**WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/viewDefinition.tcl
+Reading libs_tt timing library '/vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP9'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP8'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP7'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP6'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP5'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP4'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP3'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP2'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP10'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+Read 489 cells in library 'slow_vdd1v0' 
+*** End library_loading (cpu=0.01min, real=0.00min, mem=45.5M, fe_cpu=0.26min, fe_real=1.48min, fe_mem=1872.8M) ***
+% Begin Load netlist data ... (date=12/01 00:19:05, mem=1820.4M)
+*** Begin netlist parsing (mem=1872.8M) ***
+Created 489 new cells from 1 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilogBinary netlist '/vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/cmac_top.v.bin'
+
+*** Memory Usage v#2 (Current mem = 1879.844M, initial mem = 828.922M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1879.8M) ***
+% End Load netlist data ... (date=12/01 00:19:06, total cpu=0:00:00.1, real=0:00:00.0, peak res=1832.8M, current mem=1832.8M)
+Set top cell to cmac_top.
+Hooked 489 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell cmac_top ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+** info: there are 677 modules.
+** info: there are 7355 stdCell insts.
+** info: there are 0 insts with no signal pins.
+
+*** Memory Usage v#2 (Current mem = 1934.758M, initial mem = 828.922M) ***
+*info: set bottom ioPad orient R0
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Loading preference file /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/gui.pref.tcl ...
+##  Process: 45            (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 45nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.1.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(-capFilterMode option of the setExtractRCMode) is 'relAndCoup' for all engines.
+	The accuracy mode for postRoute effortLevel low extraction will be set to 'high'.
+	Default value for EffortLevel(-effortLevel option of the setExtractRCMode) in postRoute extraction mode will be 'medium' if Quantus QRC technology file is specified else 'low'.
+**WARN: (IMPOPT-3602):	The specified path group name tdgp_reg2reg_default is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <high> specified for tdgp_reg2reg_default path_group
+Slack adjustment of -0 applied on tdgp_reg2reg_default path_group
+**WARN: (IMPTCM-77):	Option "-drouteStartIteration" for command setNanoRouteMode is obsolete and will be removed in a future release. The obsolete option still works in this release but to avoid this warning and to ensure compatibility with future releases, remove the obsolete option from your script.
+AAE_INFO: switching setDelayCal -siAware from false to true ...
+AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+Change floorplan default-technical-site to 'CoreSite'.
+*Info: initialize multi-corner CTS.
+Total number of combinational cells: 318
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 9
+List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 CLKINVX4 CLKINVX3 CLKINVX6 CLKINVX8 INVX1 INVX2 INVX12 INVX16 INVX20 INVXL INVX3 INVX4 INVX6 INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+% Begin Load MMMC data post ... (date=12/01 00:19:06, mem=2170.3M)
+% End Load MMMC data post ... (date=12/01 00:19:06, total cpu=0:00:00.0, real=0:00:01.0, peak res=2170.3M, current mem=2170.3M)
+Reading floorplan file - /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/cmac_top.fp.gz (mem = 2223.7M).
+% Begin Load floorplan data ... (date=12/01 00:19:07, mem=2170.9M)
+*info: reset 10352 existing net BottomPreferredLayer and AvoidDetour
+Deleting old partition specification.
+Set FPlanBox to (0 0 379600 378860)
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+ ... processed partition successfully.
+Reading binary special route file /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/cmac_top.fp.spr.gz (Created by Innovus v23.10-p003_1 on Tue Dec  1 00:12:13 2026, version: 1)
+Ending "Read special route file" (total cpu=0:00:00.0, real=0:00:00.0, peak res=2172.6M, current mem=2172.6M)
+There are 103 nets with weight being set
+There are 103 nets with bottomPreferredRoutingLayer being set
+There are 103 nets with avoidDetour being set
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+% End Load floorplan data ... (date=12/01 00:19:07, total cpu=0:00:00.1, real=0:00:00.0, peak res=2173.3M, current mem=2173.3M)
+% Begin Load SymbolTable ... (date=12/01 00:19:07, mem=2173.5M)
+Reading congestion map file /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/cmac_top.route.congmap.gz ...
+Suppress "**WARN ..." messages.
+Un-suppress "**WARN ..." messages.
+% End Load SymbolTable ... (date=12/01 00:19:07, total cpu=0:00:00.0, real=0:00:00.0, peak res=2175.2M, current mem=2175.2M)
+Loading place ...
+% Begin Load placement data ... (date=12/01 00:19:07, mem=2175.2M)
+Reading placement file - /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/cmac_top.place.gz.
+** Reading stdCellPlacement_binary (Created by Innovus v23.10-p003_1 on Tue Dec  1 00:12:13 2026, version# 2) ...
+Read Views for adaptive view pruning ...
+Read 0 views from Binary DB for adaptive view pruning
+*** Completed restorePlace (cpu=0:00:00.0 real=0:00:00.0 mem=2226.7M) ***
+Total net length = 1.250e+05 (6.540e+04 5.964e+04) (ext = 6.127e+03)
+% End Load placement data ... (date=12/01 00:19:08, total cpu=0:00:00.1, real=0:00:00.0, peak res=2176.1M, current mem=2176.1M)
+Reading PG file /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/cmac_top.pg.gz, version#2, (Created by Innovus v23.10-p003_1 on       Tue Dec  1 00:12:13 2026)
+*** Completed restorePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=2223.7M) ***
+% Begin Load routing data ... (date=12/01 00:19:08, mem=2176.5M)
+Reading routing file - /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/cmac_top.route.gz.
+Reading Innovus routing data (Created by Innovus v23.10-p003_1 on Tue Dec  1 00:12:13 2026 Format: 23.1) ...
+*** Total 9555 nets are successfully restored.
+*** Completed restoreRoute (cpu=0:00:00.1 real=0:00:00.0 mem=2229.7M) ***
+% End Load routing data ... (date=12/01 00:19:08, total cpu=0:00:00.1, real=0:00:00.0, peak res=2186.7M, current mem=2186.7M)
+TAT_INFO: ::restoreCongMap REAL = 0 : CPU = 0 : MEM = 0.
+Reading property file /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/cmac_top.prop
+*** Completed restoreProperty (cpu=0:00:00.0 real=0:00:00.0 mem=2233.8M) ***
+Reading dirtyarea snapshot file /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/cmac_top.db.da.gz (Create by Innovus v23.10-p003_1 on Tue Dec  1 00:12:14 2026, version: 7).
+Loading preRoute extraction data from directory '/vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/extraction/' ...
+Extraction setup Started for TopCell cmac_top 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For postRoute extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Loading preRoute extracted patterns from file '/vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/cmac_top.techData.gz' ...
+Completed (cpu: 0:00:00.4 real: 0:00:00.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: view_tt
+    RC-Corner Name        : rc_typ
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 125 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/libs/mmmc/rc_typ/qrcTechFile'
+Initializing multi-corner resistance tables ...
+Default value for postRoute extraction mode's effortLevel (-effortLevel option of setExtractRCMode) changed to 'medium'.
+dc_tt
+Start generating vias ..
+#Skip building auto via since it is not turned on.
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Via generation completed.
+% Begin Load power constraints ... (date=12/01 00:19:10, mem=2238.0M)
+'set_default_switching_activity' finished successfully.
+% End Load power constraints ... (date=12/01 00:19:10, total cpu=0:00:00.1, real=0:00:00.0, peak res=2245.0M, current mem=2245.0M)
+dc_tt
+% Begin load AAE data ... (date=12/01 00:19:10, mem=2260.8M)
+**WARN: (IMPESI-3505):	setDelayCalMode -eng_enablePrePlacedFlow false (default=false) will be obsoleted along with its sgs2set equivalent.  This parameter will continue to be supported in the current release, but will be removed in the next major release of the software.
+AAE DB initialization (MEM=2328.2 CPU=0:00:00.0 REAL=0:00:00.0) 
+% End load AAE data ... (date=12/01 00:19:10, total cpu=0:00:00.4, real=0:00:00.0, peak res=2267.8M, current mem=2267.8M)
+Restoring CCOpt config...
+  Extracting original clock gating for clk...
+    clock_tree clk contains 1136 sinks and 84 clock gates.
+  Extracting original clock gating for clk done.
+  The skew group clk/func was created. It contains 1136 sinks and 1 sources.
+  The skew group clk/func was created. It contains 1136 sinks and 1 sources.
+Restoring CCOpt config done.
+Total number of combinational cells: 318
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 9
+List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 CLKINVX4 CLKINVX3 CLKINVX6 CLKINVX8 INVX1 INVX2 INVX12 INVX16 INVX20 INVXL INVX3 INVX4 INVX6 INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+**WARN: (IMPCTE-107):	The following globals have been obsoleted since version . They will be removed in the next release. 
+timing_aocv_enable_gba_combine_launch_capture
+timing_enable_backward_compatible_latch_thru_mt_mode
+timing_enable_separate_device_slew_effect_sensitivities
+#% End load design ... (date=12/01 00:19:11, total cpu=0:00:04.5, real=0:00:07.0, peak res=2290.2M, current mem=2273.6M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-200            1  Pin '%s' in macro '%s' has no ANTENNAGAT...
+WARNING   IMPFP-3961           4  The techSite '%s' has no related standar...
+WARNING   IMPESI-3505          1  setDelayCalMode -eng_%s (default=%s) wil...
+WARNING   IMPOPT-3602          1  The specified path group name %s is not ...
+WARNING   IMPCTE-107           1  The following globals have been obsolete...
+WARNING   IMPTCM-77            1  Option "%s" for command %s is obsolete a...
+WARNING   TECHLIB-302         10  No function defined for cell '%s'. The c...
+*** Message Summary: 19 warning(s), 0 error(s)
+
+<CMD> set_power_analysis_mode -method static -analysis_view view_tt
+** WARN:  (VOLTUS_POWR-3212): The 'set_power_analysis_mode -leakage_power_view |-dynamic_power_view|-analysis_view' will be obsolete in 18.20 release. Use 'set_analysis_view -leakage <> | -dynamic <>' to set leakage and dynamic power views.
+
+<CMD> read_activity_file -reset
+<CMD> read_activity_file -format VCD -scope tb_cmac/dut out/cmac_route.vcd
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: cmac_top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: cmac_top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+clk(166.667MHz) Parsing VCD file out/cmac_route.vcd
+
+Starting Reading VCD variables
+2026-Dec-01 00:19:40 (2026-Dec-01 05:19:40 GMT)
+2026-Dec-01 00:19:40 (2026-Dec-01 05:19:40 GMT): 10%
+2026-Dec-01 00:19:40 (2026-Dec-01 05:19:40 GMT): 20%
+2026-Dec-01 00:19:40 (2026-Dec-01 05:19:40 GMT): 30%
+2026-Dec-01 00:19:40 (2026-Dec-01 05:19:40 GMT): 40%
+2026-Dec-01 00:19:40 (2026-Dec-01 05:19:40 GMT): 50%
+2026-Dec-01 00:19:40 (2026-Dec-01 05:19:40 GMT): 60%
+2026-Dec-01 00:19:40 (2026-Dec-01 05:19:40 GMT): 70%
+2026-Dec-01 00:19:40 (2026-Dec-01 05:19:40 GMT): 80%
+2026-Dec-01 00:19:40 (2026-Dec-01 05:19:40 GMT): 90%
+
+Finished Reading VCD variables
+2026-Dec-01 00:19:40 (2026-Dec-01 05:19:40 GMT)
+   
+The vcd command required:
+   		1.22 user, 0.16 system, and 1.38 real seconds
+
+   Total number of value changes: 9617145.
+
+   Total simulation time: 1.9305e-05s.
+
+   With this vcd command,  8011395 value changes and 1.9194e-05 second
+simulation time were counted for power consumption calculation.
+
+  Filename (activity)                    : out/cmac_route.vcd
+  Names in file that matched to design   : 36111/50117
+  Annotation coverage for this file
+   (Unique nets matched/Total nets)       : 9553/9553 = 100%
+
+  14006 nets were found in the VCD file(s) but were not in
+  the design.  These nets are not reported because
+  'set_power_analysis_mode' -report_missing_nets' is set to false
+(default).
+
+  Total annotation coverage for all files of type VCD: 9553/9553 = 100%
+  Percent of VCD annotated nets with zero toggles: 99/9553 = 1.03632%
+
+'read_activity_file' finished successfully.
+<CMD> propagate_activity
+AAE_INFO: opIsDesignInPostRouteState() is 1
+AAE_INFO: resetNetProps viewIdx 0 
+Starting SI iteration 1 using Infinite Timing Windows
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: cmac_top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+#WARNING (NRIF-95) Option setNanoRouteMode -routeTopRoutingLayer has invalid value "0". Reset to max routing layer "11".
+#Extract in post route mode
+#Finish check_net_pin_list step Enter extract_rc_in_nr_cmd
+#Fast data preparation for tQuantus.
+#WARNING (NRIF-95) Option setNanoRouteMode -routeTopRoutingLayer has invalid value "0". Reset to max routing layer "11".
+#Start routing data preparation on Tue Dec  1 00:19:45 2026
+#
+#WARNING (NRIF-95) Option setNanoRouteMode -routeTopRoutingLayer has invalid value "0". Reset to max routing layer "11".
+#WARNING (NRIF-95) Option setNanoRouteMode -routeTopRoutingLayer has invalid value "0". Reset to max routing layer "11".
+# Metal1       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.13000
+# Metal2       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal3       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal4       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal5       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal6       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal7       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal8       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal9       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal10      V   Track-Pitch = 0.50000    Line-2-Via Pitch = 0.42000
+# Metal11      H   Track-Pitch = 0.47500    Line-2-Via Pitch = 0.43000
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer Metal3's pitch = 0.19000.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2838.65 (MB), peak = 3766.91 (MB)
+#WARNING (NRIF-95) Option setNanoRouteMode -routeTopRoutingLayer has invalid value "0". Reset to max routing layer "11".
+#Start routing data preparation on Tue Dec  1 00:19:45 2026
+#
+#WARNING (NRIF-95) Option setNanoRouteMode -routeTopRoutingLayer has invalid value "0". Reset to max routing layer "11".
+#WARNING (NRIF-95) Option setNanoRouteMode -routeTopRoutingLayer has invalid value "0". Reset to max routing layer "11".
+#Bottom routing layer index=1(Metal1), bottom routing layer for shielding=1(Metal1), bottom shield layer=1(Metal1)
+#shield_bottom_stripe_layer=1(Metal1), shield_top_stripe_layer=11(Metal11)
+#pin_access_rlayer=2(Metal2)
+#shield_top_dpt_rlayer=-1 top_rlayer=11 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=1
+#enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
+#enable_dpt_layer_shield=F
+#has_line_end_grid=F
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer Metal3's pitch = 0.19000.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 2856.66 (MB), peak = 3766.91 (MB)
+#
+#Start tQuantus RC extraction...
+#Start building rc corner(s)...
+#Number of RC Corner = 1
+#Corner rc_typ /vast/projects/radway/cad-tools/pdks/gpdk045_v_6_0/qrc/typical/qrcTechFile 125.000000 (real) 
+#(i=11, n=11 2000)
+#metal1_conn -> Metal1 (1)
+#metal2_conn -> Metal2 (2)
+#metal3_conn -> Metal3 (3)
+#metal4_conn -> Metal4 (4)
+#metal5_conn -> Metal5 (5)
+#metal6_conn -> Metal6 (6)
+#metal7_conn -> Metal7 (7)
+#metal8_conn -> Metal8 (8)
+#metal9_conn -> Metal9 (9)
+#metal10_conn -> Metal10 (10)
+#metal11_conn -> Metal11 (11)
+#SADV-On
+# Corner(s) : 
+#rc_typ [125.00]
+# Corner id: 0
+# Layout Scale: 1.000000
+# Has Metal Fill model: yes
+# Temperature was set
+# Temperature : 125.000000
+# Ref. Temp   : 25.000000
+#SADV-Off
+#total pattern=286 [11, 792]
+#Reading previously stored rc_model file ( /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI/out/db/route.enc.dat/libs/misc/rc_model.bin ) ...
+#found CAPMODEL /vast/projects/radway/cad-tools/pdks/gpdk045_v_6_0/qrc/typical/qrcTechFile
+#found RESMODEL /vast/projects/radway/cad-tools/pdks/gpdk045_v_6_0/qrc/typical/qrcTechFile 125.000000 
+#CCE Version read = IQuantus/TQuantus 22.1.1-s215
+#number model r/c [1,1] [11,792] read
+#0 rcmodel(s) requires rebuild
+#Build RC corners: cpu time = 00:00:00, elapsed time = 00:00:01, memory = 2879.09 (MB), peak = 3766.91 (MB)
+#Finish check_net_pin_list step Enter extract
+#Start init net ripin tree building
+#Finish init net ripin tree building
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.00 (MB)
+#Total memory = 2879.09 (MB)
+#Peak memory = 3766.91 (MB)
+#begin processing metal fill model file
+#end processing metal fill model file
+#WARNING (NRIF-95) Option setNanoRouteMode -routeTopRoutingLayer has invalid value "0". Reset to max routing layer "11".
+#Length limit = 200 pitches
+#opt mode = 2
+#Finish check_net_pin_list step Fix net pin list
+#Start generate extraction boxes.
+#
+#Extract using 30 x 30 Hboxes
+#4x4 initial hboxes
+#Use area based hbox pruning.
+#0/0 hboxes pruned.
+#Complete generating extraction boxes.
+#Start step Extraction
+#Extract 9 hboxes with single thread on machine with  1.50GHz 1024KB Cache 256CPU...
+#Process 0 special clock nets for rc extraction
+#Total 9520 nets were built. 232 nodes added to break long wires. 0 net(s) have incomplete routes.
+#Run Statistics for Extraction:
+#   Cpu time = 00:00:01, elapsed time = 00:00:01 .
+#   Increased memory =    79.66 (MB), total memory =  2959.09 (MB), peak memory =  3766.91 (MB)
+#Register nets and terms for rcdb /tmp/innovus_temp_712716_epyc-2-12_jerryjz_CKjFL5/nr712716_8U4KNE.rcdb.d
+#Finish registering nets and terms for rcdb.
+#Simplify RC tree: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2928.51 (MB), peak = 3766.91 (MB)
+#WARNING (NRIF-95) Option setNanoRouteMode -routeTopRoutingLayer has invalid value "0". Reset to max routing layer "11".
+#RC Statistics: 35037 Res, 19538 Ground Cap, 12500 XCap (Edge to Edge)
+#RC V/H edge ratio: 0.43, Avg V/H Edge Length: 4733.82 (16723), Avg L-Edge Length: 10069.96 (10282)
+#Nets and terms are pre-registered for rcdb /tmp/innovus_temp_712716_epyc-2-12_jerryjz_CKjFL5/nr712716_8U4KNE.rcdb.d.
+#Start writing RC data.
+#Finish writing RC data
+#Finish writing rcdb with 44582 nodes, 35062 edges, and 25050 xcaps
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2923.60 (MB), peak = 3766.91 (MB)
+Restoring parasitic data from file '/tmp/innovus_temp_712716_epyc-2-12_jerryjz_CKjFL5/nr712716_8U4KNE.rcdb.d' ...
+Reading RCDB with compressed RC data.
+Reading RCDB with compressed RC data.
+Begin read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 3469.840M)
+Following multi-corner parasitics specified:
+	/tmp/innovus_temp_712716_epyc-2-12_jerryjz_CKjFL5/nr712716_8U4KNE.rcdb.d (rcdb)
+Reading RCDB with compressed RC data.
+		Cell cmac_top has rcdb /tmp/innovus_temp_712716_epyc-2-12_jerryjz_CKjFL5/nr712716_8U4KNE.rcdb.d specified
+Cell cmac_top, hinst 
+Reading RCDB with compressed RC data.
+Done read_parasitics... (cpu: 0:00:00.3 real: 0:00:00.0 mem: 3469.840M)
+#
+#Restore RCDB.
+#
+#Complete tQuantus RC extraction.
+#Cpu time = 00:00:02
+#Elapsed time = 00:00:03
+#Increased memory = 68.14 (MB)
+#Total memory = 2924.86 (MB)
+#Peak memory = 3766.91 (MB)
+#
+#232 inserted nodes are removed
+#Restored 0 tie nets, 0 tie snets, 0 partial nets
+#Start Design Signature (0)
+#Finish Inst Signature in MT(61478029)
+#Finish Net Signature in MT(64310432)
+#Finish SNet Signature in MT (113945906)
+#Run time and memory report for RC extraction:
+#RC extraction running on  1.50GHz 1024KB Cache 256CPU.
+#Run Statistics for snet signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  2921.28 (MB), peak memory =  3766.91 (MB)
+#Run Statistics for Net Final Signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  2921.28 (MB), peak memory =  3766.91 (MB)
+#Run Statistics for Net launch:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.06 (MB), total memory =  2921.28 (MB), peak memory =  3766.91 (MB)
+#Run Statistics for Net init_dbsNet_slist:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.07 (MB), total memory =  2921.21 (MB), peak memory =  3766.91 (MB)
+#Run Statistics for net signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.14 (MB), total memory =  2921.28 (MB), peak memory =  3766.91 (MB)
+#Run Statistics for inst signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =    -0.76 (MB), total memory =  2921.14 (MB), peak memory =  3766.91 (MB)
+AAE_INFO: 1 threads acquired from CTE.
+Start delay calculation (fullDC) (1 T). (MEM=2945.61)
+Reading RCDB with compressed RC data.
+Total number of fetched objects 9637
+AAE_INFO-618: Total number of nets in the design is 10352,  95.8 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2978.09 CPU=0:00:01.1 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=2973.46 CPU=0:00:01.2 REAL=0:00:02.0)
+Save waveform /tmp/innovus_temp_712716_epyc-2-12_jerryjz_CKjFL5/.AAE_iAimc3/.AAE_712716/waveform.data...
+Loading CTE timing window with TwFlowType 0...(CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 3940.9M)
+Add other clocks and setupCteToAAEClockMapping during iter 1
+Loading CTE timing window is completed (CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 3940.9M)
+Starting SI iteration 2
+Start delay calculation (fullDC) (1 T). (MEM=3011.58)
+Glitch Analysis: View view_tt -- Total Number of Nets Skipped = 61. 
+Glitch Analysis: View view_tt -- Total Number of Nets Analyzed = 9637. 
+Total number of fetched objects 9637
+AAE_INFO-618: Total number of nets in the design is 10352,  1.8 percent of the nets selected for SI analysis
+End delay calculation. (MEM=3014.9 CPU=0:00:00.1 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=3014.9 CPU=0:00:00.1 REAL=0:00:00.0)
+
+Power Net Detected:
+        Voltage	    Name
+             0V	    VSS
+           0.9V	    VDD
+
+Starting Levelizing
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT)
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT): 10%
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT): 20%
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT): 30%
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT): 40%
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT): 50%
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT): 60%
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT): 70%
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT): 80%
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT): 90%
+
+Finished Levelizing
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT)
+
+Starting Activity Propagation
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT)
+
+Finished Activity Propagation
+2026-Dec-01 00:19:50 (2026-Dec-01 05:19:50 GMT)
+
+Activity annotation summary:
+        Primary Inputs : 161/161 = 100%
+          Flop outputs : 1249/1249 = 100%
+  Memory/Macro outputs : 0/0 = 0%
+      Tristate outputs : 0/0 = 0%
+            Total Nets : 9553/9553 = 100%
+
+<CMD> get_activity -report_cell_group_activity_summary
+<CMD> propagate_activity
+<CMD> get_activity -report_cell_group_activity_summary
+<CMD> dump_unannotated_nets -type vcd -file out/reports/route_power/vcd_annotation_check.rpt
+  Writing net annotation file
+out/reports/route_power/vcd_annotation_check.rpt.
+** WARN:  (VOLTUS_POWR-1609):   Clock 'default' cannot be set to negative frequency '-1'. Ignoring this assignment.
+
+<CMD> report_power -outfile out/reports/route_power/power_total.rpt
+env CDS_WORKAREA is set to /vast/projects/radway/ese-5700-fall/djindal/project2/part2/explore/util80.gHbRfI
+             0V	    VSS
+           0.9V	    VDD
+Using Power View: view_tt.
+** WARN:  (VOLTUS_POWR-1609):   Clock 'default' cannot be set to negative frequency '-1'. Ignoring this assignment.
+
+
+Begin Power Analysis
+
+             0V	    VSS
+           0.9V	    VDD
+
+Begin Processing Timing Library for Power Calculation
+
+Ended Processing Timing Library for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3012.27MB/5606.17MB/3012.27MB)
+
+
+
+Begin Processing Power Net/Grid for Power Calculation
+
+Ended Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3012.27MB/5606.17MB/3012.27MB)
+
+Begin Processing Timing Window Data for Power Calculation
+
+clk(166.667MHz) ** INFO:  (VOLTUS_POWR-2054): Setting default frequency to the dominant frequency 166.667MHz.
+
+	To force set default frequency/period. Use either of the following command options:
+		set_power_analysis_mode        -default_frequency <frequency value>
+		set_default_switching_activity -period            <period value>.
+
+Ended Processing Timing Window Data for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3012.27MB/5606.17MB/3012.27MB)
+
+Begin Processing User Attributes
+
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3012.27MB/5606.17MB/3012.27MB)
+
+Begin Processing Signal Activity
+
+
+Starting Activity Propagation
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT)
+
+Finished Activity Propagation
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT)
+
+Activity annotation summary:
+        Primary Inputs : 161/161 = 100%
+          Flop outputs : 1249/1249 = 100%
+  Memory/Macro outputs : 0/0 = 0%
+      Tristate outputs : 0/0 = 0%
+            Total Nets : 9553/9553 = 100%
+
+Ended Processing Signal Activity: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3012.27MB/5606.17MB/3012.27MB)
+
+Begin Power Computation
+
+      ----------------------------------------------------------
+      # of cell(s) missing both power/leakage table: 0
+      # of cell(s) missing power table: 2
+      # of cell(s) missing leakage table: 0
+      ----------------------------------------------------------
+CellName                                  Missing Table(s)
+TIEHI                                     internal power, 
+TIELO                                     internal power, 
+
+
+
+Starting Calculating power
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT)
+ ... Calculating switching power
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT): 10%
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT): 20%
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT): 30%
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT): 40%
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT): 50%
+ ... Calculating internal and leakage power
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT): 60%
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT): 70%
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT): 80%
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT): 90%
+
+Finished Calculating power
+2026-Dec-01 00:20:54 (2026-Dec-01 05:20:54 GMT)
+      # of MSMV cell(s) missing power_level: 0
+Ended Power Computation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3012.27MB/5614.18MB/3012.27MB)
+
+Begin Processing User Attributes
+
+Begin Processing set_power
+Ended Processing set_power: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=3012.27MB/5614.18MB/3012.27MB)
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3012.27MB/5614.18MB/3012.27MB)
+
+Ended Power Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3012.27MB/5614.18MB/3012.27MB)
+
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=3012.27MB/5614.18MB/3012.27MB)
+Begin Static Power Report Generation
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.59588840 	   60.1124%
+Total Switching Power:       0.39486082 	   39.8330%
+Total Leakage Power:         0.00054075 	    0.0545%
+Total Power:                 0.99128997
+-----------------------------------------------------------------------------------------
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=3016.27MB/5614.18MB/3016.27MB)
+
+
+Output file is out/reports/route_power/power_total.rpt.
+<CMD> restoreDesign out/db/route.enc.dat cmac_top
+#% Begin load design ... (date=12/01 00:24:03, mem=3017.1M)
+
+
+ERROR: **ERROR: (IMPIMEX-7031):	restoreDesign more than once in the same Innovus session is dangerous and not recommended. Some internal state of applications or global settings cannot be reset, so it's not reliable enough in real flow. If you are just experimenting and/or debugging and accept the risks, you can set the global restore_db_stop_at_design_in_memory to 0 and try again.
+
+
+**ERROR: (IMPIMEX-7031):	restoreDesign more than once in the same Innovus session is dangerous and not recommended. Some internal state of applications or global settings cannot be reset, so it's not reliable enough in real flow. If you are just experimenting and/or debugging and accept the risks, you can set the global restore_db_stop_at_design_in_memory to 0 and try again.
+
+    while executing
+"error $catchMsg"
+    (procedure "restoreDesign" line 36)
+
+**ERROR: (IMPIMEX-7031):	#CUI#restoreDesign#read_db# more than once in the same Innovus session is dangerous and not recommended. Some internal state of applications or global settings cannot be reset, so it's not reliable enough in real flow. If you are just experimenting and/or debugging and accept the risks, you can set the global restore_db_stop_at_design_in_memory to 0 and try again.
+
+**INFO (INTERRUPT): One more Ctrl-C to exit Innovus ...
+<CMD> saveNetlist out/cmac_top.route.v
+Writing Netlist "out/cmac_top.route.v" ...
+
+*** Memory Usage v#2 (Current mem = 3894.180M, initial mem = 828.922M) ***
+*** Message Summary: 28 warning(s), 1 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:32.2, real=0:06:52, mem=3894.2M) ---

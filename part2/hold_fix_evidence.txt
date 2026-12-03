@@ -1,0 +1,111 @@
+part2/explore/util75.1EqscQ/out/innovus.log2-4578-*** BuildHoldData #1 [finish] (optDesign #2) : cpu/real = 0:00:02.6/0:00:03.1 (0.8), totSession cpu/real = 0:01:09.5/0:01:55.7 (0.6), mem = 3003.9M
+part2/explore/util75.1EqscQ/out/innovus.log2-4579-*** HoldOpt #1 [begin] (optDesign #2) : totSession cpu/real = 0:01:09.5/0:01:55.7 (0.6), mem = 3003.9M
+part2/explore/util75.1EqscQ/out/innovus.log2-4580-	CornerforLayerOpt timing analysis view view_tt has been selected for calibration 
+part2/explore/util75.1EqscQ/out/innovus.log2-4581-	CornerforLayerOpt timing analysis view view_tt has been selected for calibration 
+part2/explore/util75.1EqscQ/out/innovus.log2:4582:*info: Run optDesign holdfix with 1 thread.
+part2/explore/util75.1EqscQ/out/innovus.log2-4583-Info: 103 nets with fixed/cover wires excluded.
+part2/explore/util75.1EqscQ/out/innovus.log2-4584-Info: 103 clock nets excluded from IPO operation.
+part2/explore/util75.1EqscQ/out/innovus.log2:4585:*** Hold timing is met. Hold fixing is not needed 
+part2/explore/util75.1EqscQ/out/innovus.log2-4586-**INFO: total 0 insts, 0 nets marked don't touch
+part2/explore/util75.1EqscQ/out/innovus.log2-4587-**INFO: total 0 insts, 0 nets marked don't touch DB property
+part2/explore/util75.1EqscQ/out/innovus.log2-4588-**INFO: total 0 insts, 0 nets unmarked don't touch
+part2/explore/util75.1EqscQ/out/innovus.log2-4589-*** HoldOpt #1 [finish] (optDesign #2) : cpu/real = 0:00:00.3/0:00:00.3 (0.9), totSession cpu/real = 0:01:09.9/0:01:56.0 (0.6), mem = 3166.8M
+--
+part2/explore/util75.1EqscQ/out/innovus.log2-4737-| Snapshot        | WNS               | TNS | Density (%) | Hotspot                   | Resource               | DRVs       |
+part2/explore/util75.1EqscQ/out/innovus.log2-4738-|                 | HEPG (ns) | ALL (ns)    |             | Max (bins) | Total (bins) | Real (s) | Memory (MB) | Tran | Cap |
+part2/explore/util75.1EqscQ/out/innovus.log2-4739-|-----------------+-----------+-------+-----+-------------+------------+--------------+----------+-------------+------+-----|
+part2/explore/util75.1EqscQ/out/innovus.log2-4740-| initial_summary |     3.934 | 1.091 |   0 |       76.70 |            |              | 0:00:03  |        3004 |    0 |   0 |
+part2/explore/util75.1EqscQ/out/innovus.log2:4741:| hold_fixing     |           |       |     |             |            |              | 0:00:01  |        3167 |      |     |
+part2/explore/util75.1EqscQ/out/innovus.log2-4742-| final_summary   |     1.091 | 1.091 |   0 |       76.70 |       0.00 |         0.00 | 0:00:04  |        3128 |    0 |   0 |
+part2/explore/util75.1EqscQ/out/innovus.log2-4743- --------------------------------------------------------------------------------------------------------------------------- 
+part2/explore/util75.1EqscQ/out/innovus.log2-4744-End: Collecting metrics
+part2/explore/util75.1EqscQ/out/innovus.log2-4745-**optDesign ... cpu = 0:00:06, real = 0:00:09, mem = 2690.8M, totSessionCpu=0:01:12 **
+--
+part2/explore/util75.1EqscQ/out/innovus.log3-2230-------------------------------------------------------------------
+part2/explore/util75.1EqscQ/out/innovus.log3-2231-**optDesign ... cpu = 0:00:12, real = 0:00:27, mem = 2757.2M, totSessionCpu=0:01:22 **
+part2/explore/util75.1EqscQ/out/innovus.log3-2232-*** BuildHoldData #2 [finish] (optDesign #1) : cpu/real = 0:00:03.4/0:00:03.9 (0.9), totSession cpu/real = 0:01:22.0/0:01:58.9 (0.7), mem = 3195.5M
+part2/explore/util75.1EqscQ/out/innovus.log3-2233-*** HoldOpt #1 [begin] (optDesign #1) : totSession cpu/real = 0:01:22.0/0:01:58.9 (0.7), mem = 3195.5M
+part2/explore/util75.1EqscQ/out/innovus.log3:2234:*info: Run optDesign holdfix with 1 thread.
+part2/explore/util75.1EqscQ/out/innovus.log3-2235-Info: 103 clock nets excluded from IPO operation.
+part2/explore/util75.1EqscQ/out/innovus.log3:2236:*** Hold timing is met. Hold fixing is not needed 
+part2/explore/util75.1EqscQ/out/innovus.log3-2237-**INFO: total 0 insts, 0 nets marked don't touch
+part2/explore/util75.1EqscQ/out/innovus.log3-2238-**INFO: total 0 insts, 0 nets marked don't touch DB property
+part2/explore/util75.1EqscQ/out/innovus.log3-2239-**INFO: total 0 insts, 0 nets unmarked don't touch
+part2/explore/util75.1EqscQ/out/innovus.log3-2240-*** HoldOpt #1 [finish] (optDesign #1) : cpu/real = 0:00:00.2/0:00:00.2 (1.0), totSession cpu/real = 0:01:22.2/0:01:59.1 (0.7), mem = 3253.6M
+--
+part2/explore/util75.1EqscQ/out/innovus.log3-3220-| initial_summary    |     3.899 |    1.081 |           |        0 |       76.70 | 0:00:04  |        3046 |    1 |   0 |
+part2/explore/util75.1EqscQ/out/innovus.log3-3221-| ccopt_pro          |           |          |           |          |             | 0:00:02  |        3107 |      |     |
+part2/explore/util75.1EqscQ/out/innovus.log3-3222-| drv_eco_fixing     |     1.145 |    1.145 |         0 |        0 |       76.71 | 0:00:01  |        3192 |    0 |   0 |
+part2/explore/util75.1EqscQ/out/innovus.log3-3223-| initial_summary_2  |     3.921 |    1.145 |           |        0 |       76.71 | 0:00:04  |        3195 |    0 |   0 |
+part2/explore/util75.1EqscQ/out/innovus.log3:3224:| hold_fixing        |           |          |           |          |             | 0:00:00  |        3254 |      |     |
+part2/explore/util75.1EqscQ/out/innovus.log3-3225-| route_type_fixing  |           |          |           |          |             | 0:00:00  |        3181 |      |     |
+part2/explore/util75.1EqscQ/out/innovus.log3-3226-| pre_route_summary  |     3.921 |    1.145 |           |        0 |       76.71 | 0:00:00  |        3197 |    0 |   0 |
+part2/explore/util75.1EqscQ/out/innovus.log3-3227-| eco_route          |           |          |           |          |             | 0:00:04  |        3135 |      |     |
+part2/explore/util75.1EqscQ/out/innovus.log3-3228-| post_route_summary |     3.905 |    1.085 |           |        0 |       76.71 | 0:00:03  |        3164 |    0 |   0 |
+--
+part2/explore/util80.gHbRfI/out/innovus.log3-4466-------------------------------------------------------------------
+part2/explore/util80.gHbRfI/out/innovus.log3-4467-**optDesign ... cpu = 0:00:04, real = 0:00:04, mem = 2669.4M, totSessionCpu=0:01:09 **
+part2/explore/util80.gHbRfI/out/innovus.log3-4468-*** BuildHoldData #1 [finish] (optDesign #2) : cpu/real = 0:00:02.6/0:00:03.1 (0.9), totSession cpu/real = 0:01:09.4/0:01:54.7 (0.6), mem = 3106.7M
+part2/explore/util80.gHbRfI/out/innovus.log3-4469-*** HoldOpt #1 [begin] (optDesign #2) : totSession cpu/real = 0:01:09.4/0:01:54.7 (0.6), mem = 3106.7M
+part2/explore/util80.gHbRfI/out/innovus.log3:4470:*info: Run optDesign holdfix with 1 thread.
+part2/explore/util80.gHbRfI/out/innovus.log3-4471-Info: 103 nets with fixed/cover wires excluded.
+part2/explore/util80.gHbRfI/out/innovus.log3-4472-Info: 103 clock nets excluded from IPO operation.
+part2/explore/util80.gHbRfI/out/innovus.log3:4473:*** Hold timing is met. Hold fixing is not needed 
+part2/explore/util80.gHbRfI/out/innovus.log3-4474-**INFO: total 0 insts, 0 nets marked don't touch
+part2/explore/util80.gHbRfI/out/innovus.log3-4475-**INFO: total 0 insts, 0 nets marked don't touch DB property
+part2/explore/util80.gHbRfI/out/innovus.log3-4476-**INFO: total 0 insts, 0 nets unmarked don't touch
+part2/explore/util80.gHbRfI/out/innovus.log3-4477-*** HoldOpt #1 [finish] (optDesign #2) : cpu/real = 0:00:00.2/0:00:00.2 (0.9), totSession cpu/real = 0:01:09.6/0:01:55.0 (0.6), mem = 3166.8M
+--
+part2/explore/util80.gHbRfI/out/innovus.log3-4553-| Snapshot        | WNS               | TNS | Density (%) | Resource               | DRVs       |
+part2/explore/util80.gHbRfI/out/innovus.log3-4554-|                 | HEPG (ns) | ALL (ns)    |             | Real (s) | Memory (MB) | Tran | Cap |
+part2/explore/util80.gHbRfI/out/innovus.log3-4555-|-----------------+-----------+-------+-----+-------------+----------+-------------+------+-----|
+part2/explore/util80.gHbRfI/out/innovus.log3-4556-| initial_summary |     3.923 | 1.022 |   0 |       81.48 | 0:00:03  |        3107 |    0 |   0 |
+part2/explore/util80.gHbRfI/out/innovus.log3:4557:| hold_fixing     |           |       |     |             | 0:00:00  |        3167 |      |     |
+part2/explore/util80.gHbRfI/out/innovus.log3-4558-| final_summary   |     1.022 | 1.022 |   0 |       81.48 | 0:00:03  |        3120 |    0 |   0 |
+part2/explore/util80.gHbRfI/out/innovus.log3-4559- ----------------------------------------------------------------------------------------------- 
+part2/explore/util80.gHbRfI/out/innovus.log3-4560-End: Collecting metrics
+part2/explore/util80.gHbRfI/out/innovus.log3-4561-**optDesign ... cpu = 0:00:06, real = 0:00:08, mem = 2693.8M, totSessionCpu=0:01:12 **
+--
+part2/explore/util80.gHbRfI/out/innovus.log4-2229-------------------------------------------------------------------
+part2/explore/util80.gHbRfI/out/innovus.log4-2230-**optDesign ... cpu = 0:00:12, real = 0:00:25, mem = 2757.9M, totSessionCpu=0:01:21 **
+part2/explore/util80.gHbRfI/out/innovus.log4-2231-*** BuildHoldData #2 [finish] (optDesign #1) : cpu/real = 0:00:03.5/0:00:03.9 (0.9), totSession cpu/real = 0:01:21.3/0:01:58.1 (0.7), mem = 3196.9M
+part2/explore/util80.gHbRfI/out/innovus.log4-2232-*** HoldOpt #1 [begin] (optDesign #1) : totSession cpu/real = 0:01:21.3/0:01:58.1 (0.7), mem = 3196.9M
+part2/explore/util80.gHbRfI/out/innovus.log4:2233:*info: Run optDesign holdfix with 1 thread.
+part2/explore/util80.gHbRfI/out/innovus.log4-2234-Info: 103 clock nets excluded from IPO operation.
+part2/explore/util80.gHbRfI/out/innovus.log4:2235:*** Hold timing is met. Hold fixing is not needed 
+part2/explore/util80.gHbRfI/out/innovus.log4-2236-**INFO: total 0 insts, 0 nets marked don't touch
+part2/explore/util80.gHbRfI/out/innovus.log4-2237-**INFO: total 0 insts, 0 nets marked don't touch DB property
+part2/explore/util80.gHbRfI/out/innovus.log4-2238-**INFO: total 0 insts, 0 nets unmarked don't touch
+part2/explore/util80.gHbRfI/out/innovus.log4-2239-*** HoldOpt #1 [finish] (optDesign #1) : cpu/real = 0:00:00.2/0:00:00.3 (0.9), totSession cpu/real = 0:01:21.5/0:01:58.4 (0.7), mem = 3255.1M
+--
+part2/explore/util80.gHbRfI/out/innovus.log4-3193-| initial_summary    |     3.918 |    1.008 |           |        0 |       81.48 | 0:00:04  |        3039 |    0 |   0 |
+part2/explore/util80.gHbRfI/out/innovus.log4-3194-| ccopt_pro          |           |          |           |          |             | 0:00:02  |        3099 |      |     |
+part2/explore/util80.gHbRfI/out/innovus.log4-3195-| drv_eco_fixing     |     1.119 |    1.119 |         0 |        0 |       81.49 | 0:00:01  |        3176 |    0 |   0 |
+part2/explore/util80.gHbRfI/out/innovus.log4-3196-| initial_summary_2  |     3.925 |    1.119 |           |        0 |       81.49 | 0:00:04  |        3197 |    0 |   0 |
+part2/explore/util80.gHbRfI/out/innovus.log4:3197:| hold_fixing        |           |          |           |          |             | 0:00:00  |        3255 |      |     |
+part2/explore/util80.gHbRfI/out/innovus.log4-3198-| route_type_fixing  |           |          |           |          |             | 0:00:01  |        3182 |      |     |
+part2/explore/util80.gHbRfI/out/innovus.log4-3199-| pre_route_summary  |     3.925 |    1.119 |           |        0 |       81.49 | 0:00:00  |        3199 |    0 |   0 |
+part2/explore/util80.gHbRfI/out/innovus.log4-3200-| eco_route          |           |          |           |          |             | 0:00:04  |        3137 |      |     |
+part2/explore/util80.gHbRfI/out/innovus.log4-3201-| post_route_summary |     3.916 |    1.023 |           |        0 |       81.49 | 0:00:03  |        3153 |    0 |   0 |
+--
+out/gui_route.log-2740-  Memory/Macro outputs : 0/0 = 0%
+out/gui_route.log-2741-      Tristate outputs : 0/0 = 0%
+out/gui_route.log-2742-            Total Nets : 9533/9533 = 100%
+out/gui_route.log-2743-
+out/gui_route.log:2744:*info: Run optDesign holdfix with 1 thread.
+out/gui_route.log-2745-Info: 103 clock nets excluded from IPO operation.
+out/gui_route.log:2746:*** Hold timing is met. Hold fixing is not needed 
+out/gui_route.log-2747-**INFO: total 0 insts, 0 nets marked don't touch
+out/gui_route.log-2748-**INFO: total 0 insts, 0 nets marked don't touch DB property
+out/gui_route.log-2749-**INFO: total 0 insts, 0 nets unmarked don't touch
+out/gui_route.log-2750-*** HoldOpt #1 [finish] (optDesign #1) : cpu/real = 0:00:00.4/0:00:00.4 (0.9), totSession cpu/real = 0:01:37.2/0:19:29.9 (0.1), mem = 4442.8M
+--
+out/gui_route.log-3691-| initial_summary    |     3.907 |    1.024 |           |        0 |       71.30 | 0:00:03  |        4250 |    0 |   0 |
+out/gui_route.log-3692-| ccopt_pro          |           |          |           |          |             | 0:00:03  |        4296 |      |     |
+out/gui_route.log-3693-| drv_eco_fixing     |     1.177 |    1.177 |         0 |        0 |       71.30 | 0:00:01  |        4374 |    0 |   0 |
+out/gui_route.log-3694-| initial_summary_2  |     3.918 |    1.178 |           |        0 |       71.30 | 0:00:04  |        4385 |    0 |   0 |
+out/gui_route.log:3695:| hold_fixing        |           |          |           |          |             | 0:00:00  |        4443 |      |     |
+out/gui_route.log-3696-| route_type_fixing  |           |          |           |          |             | 0:00:00  |        4370 |      |     |
+out/gui_route.log-3697-| pre_route_summary  |     3.918 |    1.178 |           |        0 |       71.30 | 0:00:01  |        4386 |    0 |   0 |
+out/gui_route.log-3698-| eco_route          |           |          |           |          |             | 0:00:03  |        4327 |      |     |
+out/gui_route.log-3699-| post_route_summary |     3.907 |    1.023 |           |        0 |       71.30 | 0:00:02  |        4352 |    0 |   0 |

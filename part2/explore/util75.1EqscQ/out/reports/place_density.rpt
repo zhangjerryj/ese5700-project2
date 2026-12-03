@@ -1,0 +1,9 @@
+default core: bins with density > 0.750 = 54.55 % ( 66 / 121 )
+bin size: 86 sites by 10 row(s). total 121 bins ( 11 by 11 )
+  density range     #bins    %
+  (0.750 - 0.800]      27  22.31
+  (0.800 - 0.850]      32  26.45
+  (0.850 - 0.900]       7   5.79
+  total                66  54.55
+
+Density distribution unevenness ratio = 3.821%
