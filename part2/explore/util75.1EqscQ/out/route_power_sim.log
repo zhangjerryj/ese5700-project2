@@ -1,0 +1,432 @@
+   RC_CG_MOD_82 RC_CG_HIER_INST73 (.enable(core_pvld),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,36723|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,14): test
+
+   RC_CG_MOD_83 RC_CG_HIER_INST74 (.enable(pvld_d[1]),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,36726|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,34): test
+
+   RC_CG_MOD_84 RC_CG_HIER_INST75 (.enable(FE_OFN3_pvld_d_0),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,36729|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,54): test
+
+   RC_CG_MOD_81 RC_CG_HIER_INST72 (.enable(in_dat_pvld_d1),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,35511|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,74): test
+
+   RC_CG_MOD RC_CG_HIER_INST0 (.enable(n_331),
+                            |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2497|28): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,94): test
+
+   RC_CG_MOD_1 RC_CG_HIER_INST1 (.enable(FE_OFN1762_n_337),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2500|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,114): test
+
+   RC_CG_MOD_2 RC_CG_HIER_INST2 (.enable(n_332),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2503|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,134): test
+
+   RC_CG_MOD_3 RC_CG_HIER_INST3 (.enable(n_334),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2506|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,154): test
+
+   RC_CG_MOD_4 RC_CG_HIER_INST4 (.enable(n_387),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2509|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,174): test
+
+   RC_CG_MOD_5 RC_CG_HIER_INST5 (.enable(n_381),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2512|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,194): test
+
+   RC_CG_MOD_6 RC_CG_HIER_INST6 (.enable(n_385),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2515|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,214): test
+
+   RC_CG_MOD_7 RC_CG_HIER_INST7 (.enable(FE_OFN291_n_298),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2518|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,234): test
+
+   RC_CG_MOD_8 RC_CG_HIER_INST8 (.enable(n_388),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2521|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,254): test
+
+   RC_CG_MOD_9 RC_CG_HIER_INST9 (.enable(n_384),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2524|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,274): test
+
+   RC_CG_MOD_10 RC_CG_HIER_INST10 (.enable(n_383),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2527|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,294): test
+
+   RC_CG_MOD_11 RC_CG_HIER_INST11 (.enable(n_386),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2530|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,314): test
+
+   RC_CG_MOD_12 RC_CG_HIER_INST12 (.enable(n_382),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2533|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,334): test
+
+   RC_CG_MOD_13 RC_CG_HIER_INST13 (.enable(n_379),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2536|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,354): test
+
+   RC_CG_MOD_14 RC_CG_HIER_INST14 (.enable(n_378),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2539|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,374): test
+
+   RC_CG_MOD_15 RC_CG_HIER_INST15 (.enable(n_377),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2542|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,394): test
+
+   RC_CG_MOD_16 RC_CG_HIER_INST16 (.enable(n_376),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2545|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,414): test
+
+   RC_CG_MOD_17 RC_CG_HIER_INST17 (.enable(n_375),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2548|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,434): test
+
+   RC_CG_MOD_18 RC_CG_HIER_INST18 (.enable(n_374),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2551|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,454): test
+
+   RC_CG_MOD_19 RC_CG_HIER_INST19 (.enable(n_373),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2554|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,474): test
+
+   RC_CG_MOD_20 RC_CG_HIER_INST20 (.enable(FE_OFN287_n_295),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2557|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,494): test
+
+   RC_CG_MOD_21 RC_CG_HIER_INST21 (.enable(n_372),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2560|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,514): test
+
+   RC_CG_MOD_22 RC_CG_HIER_INST22 (.enable(n_371),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2563|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,534): test
+
+   RC_CG_MOD_23 RC_CG_HIER_INST23 (.enable(n_370),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2566|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,554): test
+
+   RC_CG_MOD_24 RC_CG_HIER_INST24 (.enable(n_369),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2569|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,574): test
+
+   RC_CG_MOD_25 RC_CG_HIER_INST25 (.enable(n_368),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2572|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,594): test
+
+   RC_CG_MOD_26 RC_CG_HIER_INST26 (.enable(n_367),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2575|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,614): test
+
+   RC_CG_MOD_27 RC_CG_HIER_INST27 (.enable(n_366),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2578|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,634): test
+
+   RC_CG_MOD_28 RC_CG_HIER_INST28 (.enable(n_365),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2581|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,654): test
+
+   RC_CG_MOD_29 RC_CG_HIER_INST29 (.enable(n_364),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2584|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,674): test
+
+   RC_CG_MOD_30 RC_CG_HIER_INST30 (.enable(FE_OFN289_n_296),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2587|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,700): test
+
+   RC_CG_MOD_31 RC_CG_HIER_INST31 (.enable(n_363),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2590|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,720): test
+
+   RC_CG_MOD_32 RC_CG_HIER_INST32 (.enable(n_362),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2593|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,740): test
+
+   RC_CG_MOD_33 RC_CG_HIER_INST33 (.enable(n_361),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2596|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,760): test
+
+   RC_CG_MOD_34 RC_CG_HIER_INST34 (.enable(n_360),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2599|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,780): test
+
+   RC_CG_MOD_35 RC_CG_HIER_INST35 (.enable(n_359),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2602|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,800): test
+
+   RC_CG_MOD_36 RC_CG_HIER_INST36 (.enable(n_358),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2605|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,820): test
+
+   RC_CG_MOD_37 RC_CG_HIER_INST37 (.enable(n_357),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2608|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,840): test
+
+   RC_CG_MOD_38 RC_CG_HIER_INST38 (.enable(n_356),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2611|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,860): test
+
+   RC_CG_MOD_39 RC_CG_HIER_INST39 (.enable(n_393),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2614|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,880): test
+
+   RC_CG_MOD_40 RC_CG_HIER_INST40 (.enable(FE_OFN290_n_297),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2617|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,900): test
+
+   RC_CG_MOD_41 RC_CG_HIER_INST41 (.enable(n_355),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2620|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,920): test
+
+   RC_CG_MOD_42 RC_CG_HIER_INST42 (.enable(n_354),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2623|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,940): test
+
+   RC_CG_MOD_43 RC_CG_HIER_INST43 (.enable(n_353),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2626|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,960): test
+
+   RC_CG_MOD_44 RC_CG_HIER_INST44 (.enable(n_396),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2629|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,980): test
+
+   RC_CG_MOD_45 RC_CG_HIER_INST45 (.enable(n_352),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2632|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1000): test
+
+   RC_CG_MOD_46 RC_CG_HIER_INST46 (.enable(n_351),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2635|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1020): test
+
+   RC_CG_MOD_47 RC_CG_HIER_INST47 (.enable(n_350),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2638|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1040): test
+
+   RC_CG_MOD_48 RC_CG_HIER_INST48 (.enable(n_349),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2641|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1060): test
+
+   RC_CG_MOD_49 RC_CG_HIER_INST49 (.enable(n_398),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2644|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1080): test
+
+   RC_CG_MOD_50 RC_CG_HIER_INST50 (.enable(n_348),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2647|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1100): test
+
+   RC_CG_MOD_52 RC_CG_HIER_INST52 (.enable(n_391),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2650|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1120): test
+
+   RC_CG_MOD_53 RC_CG_HIER_INST53 (.enable(in_wt_pvld),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2653|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1140): test
+
+   RC_CG_MOD_54 RC_CG_HIER_INST54 (.enable(FE_OFN284_n_294),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2656|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1160): test
+
+   RC_CG_MOD_55 RC_CG_HIER_INST55 (.enable(n_394),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2659|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1180): test
+
+   RC_CG_MOD_56 RC_CG_HIER_INST56 (.enable(n_395),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2662|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1200): test
+
+   RC_CG_MOD_57 RC_CG_HIER_INST57 (.enable(n_347),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2665|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1220): test
+
+   RC_CG_MOD_58 RC_CG_HIER_INST58 (.enable(n_397),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2668|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1240): test
+
+   RC_CG_MOD_59 RC_CG_HIER_INST59 (.enable(n_346),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2671|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1260): test
+
+   RC_CG_MOD_60 RC_CG_HIER_INST60 (.enable(n_345),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2674|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1280): test
+
+   RC_CG_MOD_61 RC_CG_HIER_INST61 (.enable(n_392),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2677|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1300): test
+
+   RC_CG_MOD_62 RC_CG_HIER_INST62 (.enable(n_344),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2680|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1320): test
+
+   RC_CG_MOD_63 RC_CG_HIER_INST63 (.enable(n_343),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2683|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1340): test
+
+   RC_CG_MOD_64 RC_CG_HIER_INST64 (.enable(n_342),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2686|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1360): test
+
+   RC_CG_MOD_65 RC_CG_HIER_INST65 (.enable(n_341),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2689|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1380): test
+
+   RC_CG_MOD_66 RC_CG_HIER_INST66 (.enable(n_340),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2692|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1400): test
+
+   RC_CG_MOD_67 RC_CG_HIER_INST67 (.enable(n_380),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,2695|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,1420): test
+
+   RC_CG_MOD_70_21177 RC_CG_HIER_INST68 (.enable(beat),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,8513|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,6253): test
+
+   RC_CG_MOD_74_21180 RC_CG_HIER_INST69 (.enable(valid_q[1]),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,8516|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,6273): test
+
+   RC_CG_MOD_78_21183 RC_CG_HIER_INST70 (.enable(FE_OFN296_valid_q_0),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,8519|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,6293): test
+
+   RC_CG_MOD_70 RC_CG_HIER_INST68 (.enable(beat),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,15501|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,13202): test
+
+   RC_CG_MOD_74 RC_CG_HIER_INST69 (.enable(valid_q[1]),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,15504|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,13222): test
+
+   RC_CG_MOD_78 RC_CG_HIER_INST70 (.enable(valid_q[0]),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,15507|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,13242): test
+
+   RC_CG_MOD_70_21179 RC_CG_HIER_INST68 (.enable(beat),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,22629|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,20194): test
+
+   RC_CG_MOD_74_21182 RC_CG_HIER_INST69 (.enable(valid_q[1]),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,22632|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,20214): test
+
+   RC_CG_MOD_78_21185 RC_CG_HIER_INST70 (.enable(valid_q[0]),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,22635|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,20234): test
+
+   RC_CG_MOD_70_21178 RC_CG_HIER_INST68 (.enable(beat),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,29733|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,27316): test
+
+   RC_CG_MOD_74_21181 RC_CG_HIER_INST69 (.enable(valid_q[1]),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,29736|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,27336): test
+
+   RC_CG_MOD_78_21184 RC_CG_HIER_INST70 (.enable(valid_q[0]),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,29739|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,27356): test
+
+   RC_CG_MOD_51 RC_CG_DECLONE_HIER_INST (.enable(sc2mac_dat_pvld),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.route.v,36462|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.route.v,34483): test
+
+	Top level design units:
+		tb_cmac
+xcelium> source /vast/projects/radway/cad-tools/cadence/installs/XCELIUM2403/tools/xcelium/files/xmsimrc
+xcelium> run
+------------------------------------------------------------
+tb_cmac: 200 stripes, 3200 output beats expected, 3200 from DUT, 54502 nonzero MACs
+tb_cmac: DUT latency 5..5 cycles, input window 3200 cycles (13..3212)
+tb_cmac: PASS
+------------------------------------------------------------
+Simulation complete via $finish(1) at time 19305 NS + 0
+./tb/tb_cmac.sv:365   $finish;
+xcelium> exit

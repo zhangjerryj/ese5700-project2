@@ -151,6 +151,47 @@ if {[lsearch $STAGES cts] >= 0} {
   if {[lsearch $STAGES place] < 0} { restore_after place }
 
   # ---- TODO(2.4): clock-tree synthesis and post-CTS optimization; reports.
+       
+set R $OUT/reports/cts
+  file mkdir $R
+
+  # Build the clock-tree specification from the timing constraints.
+  create_ccopt_clock_tree_spec
+
+  set_ccopt_property buffer_cells {
+    CLKBUFX2 CLKBUFX3 CLKBUFX4 CLKBUFX6
+    CLKBUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20
+  }
+  set_ccopt_property inverter_cells {
+    CLKINVX1 CLKINVX2 CLKINVX3 CLKINVX4 CLKINVX6
+    CLKINVX8 CLKINVX12 CLKINVX16 CLKINVX20
+  }
+
+  set_ccopt_property target_skew 50ps
+  set_ccopt_property target_max_trans 100ps
+  set_ccopt_property max_fanout 32
+  set_ccopt_property update_io_latency false
+
+  # PODv2 database from place_opt_design.
+  clock_opt_design -cts
+
+  # Record timing before post-CTS optimization.
+  timeDesign -postCTS -outDir $R/before_opt -prefix setup
+  timeDesign -postCTS -hold -outDir $R/before_opt -prefix hold
+
+  # Repair setup/electrical violations, then hold violations.
+  setOptMode -fixFanoutLoad true
+  optDesign -postCTS -outDir $R/setup_opt
+  optDesign -postCTS -hold -outDir $R/hold_opt
+
+  # Final CTS reports.
+  timeDesign -postCTS -outDir $R -prefix setup
+  timeDesign -postCTS -hold -outDir $R -prefix hold
+  report_ccopt_clock_trees -file $R/clock_trees.rpt
+  report_ccopt_skew_groups -file $R/skew_groups.rpt
+  checkPlace $R/place_check.rpt
+
+  saveNetlist $OUT/$DESIGN.cts.v
 
   save_db cts
 }
@@ -161,6 +202,40 @@ if {[lsearch $STAGES route] >= 0} {
 
   # ---- TODO(2.5): routing and post-route optimization; reports.
 
+set R $OUT/reports/route
+  file mkdir $R
+
+  # Global and detailed signal routing.
+  setNanoRouteMode -routeWithTimingDriven true
+  routeDesign -globalDetail
+
+  # Required analysis settings for post-route timing/optimization.
+  setAnalysisMode -analysisType onChipVariation -cppr both
+
+  timeDesign -postRoute -outDir $R/before_opt -prefix setup
+  timeDesign -postRoute -hold -outDir $R/before_opt -prefix hold
+
+  # Combined setup and hold optimization.
+  setOptMode -fixFanoutLoad true
+  optDesign -postRoute -setup -hold -outDir $R/optimization
+
+  # Final timing and physical checks.
+  timeDesign -postRoute -outDir $R -prefix setup
+  timeDesign -postRoute -hold -outDir $R -prefix hold
+
+  checkPlace $R/place_check.rpt
+  verify_drc -report $R/drc.rpt
+  verifyConnectivity -type all -report $R/connectivity.rpt
+  verifyProcessAntenna -reportfile $R/antenna.rpt
+
+  reportRoute > $R/wirelength.rpt
+  report_ccopt_clock_trees -file $R/clock_trees.rpt
+  report_ccopt_skew_groups -file $R/skew_groups.rpt
+
+  # Export for simulation of this routed variant.
+  saveNetlist $OUT/$DESIGN.route.v
+
+
   save_db route
 }
 
@@ -169,6 +244,29 @@ if {[lsearch $STAGES finish] >= 0} {
   if {[lsearch $STAGES route] < 0} { restore_after route }
 
   # ---- TODO(2.5): finish the layout and run the physical checks.
+  set R $OUT/reports/finish
+  file mkdir $R
+
+  # Establish supply connections before inserting physical fillers.
+  globalNetConnect $PWR_NET -type pgpin -pin $PWR_PIN -all
+  globalNetConnect $GND_NET -type pgpin -pin $GND_PIN -all
+
+  # Fill unused standard-cell sites.
+  addFiller -cell $FILLER_CELLS -prefix FILLER
+  applyGlobalNets
+
+  # Check the finished layout.
+  checkFiller
+  checkPlace $R/place_check.rpt
+  checkPinAssignment -outFile $R/pins.rpt
+  verify_drc -report $R/drc.rpt
+  verifyConnectivity -type all -report $R/connectivity.rpt
+  verifyProcessAntenna -reportfile $R/antenna.rpt
+
+  # Record timing after finishing.
+  setAnalysisMode -analysisType onChipVariation -cppr both
+  timeDesign -postRoute -outDir $R -prefix setup
+  timeDesign -postRoute -hold -outDir $R -prefix hold
 
   # ---- TODO(3.1): parasitic extraction for sign-off, written as SPEF.
   #   -> $OUT/$DESIGN.spef
