@@ -1,0 +1,1579 @@
+##############################################################################################################
+#####  
+#####                                       Pegasus LVS COMPARISON
+#####  
+#####  Version                       :   23.20-p013
+#####  NVN Run Start                 :   Thu Dec  3 18:58:54 2026
+#####  ERC Summary File              :   result.sum
+#####  Extraction Report File        :   cmac_top.lvsrpt
+#####  Comparison Report File        :   cmac_top.lvsrpt.cls
+#####  Top Cell                      :   cmac_top  <vs>  cmac_top
+#####  
+#####                                :      @     @
+#####                                :       @   @ 
+#####                                :        @ @  
+#####  Run Result                    :     MISMATCH
+#####                                :        @ @  
+#####                                :       @   @ 
+#####                                :      @     @
+#####  
+#####  Run Summary                   :   [ERROR] Extraction Errors (refer to Extraction Report File)
+#####                                :   [ERROR] Connectivity Mismatches
+#####                                :   [INFO]  ERC Results: Empty
+#####                                :   [INFO]  Some Sections Have Been Truncated
+#####  
+#####  Layout Design                 :   /vast/projects/radway/ese-5700-fall/djindal/project2/out/cmac_top.gds (GDSII)
+#####  Layout File                   :   cmac_top.lvs.sp (cdl)
+#####  Schematic File                :   /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/cdl/gsclib045.cdl (cdl)
+#####  Schematic File                :   ../cmac_top.pnr.lvs.v (verilog)
+#####  Rules File                    :   /vast/projects/radway/cad-tools/pdks/gpdk045_v_6_0/pvs/pvlLVS.rul
+#####  Pin Swap File                 :   cmac_top.lvsrpt.cps
+#####  
+#####  Extraction CPU Time           :   0h 0m 10s - (10s)
+#####  Extraction Exec Time          :   0h 0m 22s - (22s)
+#####  Extraction Peak Memory Usage  :   313.00MB
+#####  NVN CPU Time                  :   0h 0m 1s - (1s)                 
+#####  NVN Exec Time                 :   0h 0m 2s - (2s)                 
+#####  NVN Peak Memory Usage         :   400.20MB
+#####  LVS Total CPU Time            :   0h 0m 11s - (11s)               
+#####  LVS Total Exec Time           :   0h 0m 24s - (24s)               
+#####  LVS Total Peak Memory Usage   :   400.20MB
+#####  
+##############################################################################################################
+
+
+##############################################################################################################
+#
+#                                            CELL MATCH STATISTICS                                            
+#
+##############################################################################################################
+
+Cell Statistic Descriptions                  | Count
+---------------------------------------------+----------
+Cells matched                                |         0
+Cells expanded                               |         0
+Cells not run                                |         0
+Cells which mismatch                         |         1
+---------------------------------------------+----------
+Total                                        |         1
+
+
+Cell Statistic Detail                        | Count
+---------------------------------------------+----------
+Cells with parameter mismatches              |         0
+Cells with mismatched instance subtypes      |         0
+Cells that have been blackboxed              |         0
+
+
+##############################################################################################################
+#
+#                                             CELL MATCH SUMMARY                                              
+#
+##############################################################################################################
+
+             |     Initial Pins     |     Compare Pins     |              | 
+Cell         |   lay    :    sch    |   lay    :    sch    | Status       | Detail
+-------------+----------+-----------+----------+-----------+--------------+--------------
+cmac_top     |      252 :       252 |      252 :       252 | mismatch     | truncated
+
+
+##############################################################################################################
+#
+#                                                  LVS RULES                                                  
+#
+##############################################################################################################
+
+Command Line LVS Rule Values
+----------------------------
+
+    layout_primary                          cmac_top {-layout_top_cell cmac_top}
+    layout_path                             /vast/projects/radway/ese-5700-fall/djindal/project2/out/cmac_top.gds
+                                            {-gds
+                                            /vast/projects/radway/ese-5700-fall/djindal/project2/out/cmac_top.gds}
+    layout_format                           GDSII {-gds
+                                            /vast/projects/radway/ese-5700-fall/djindal/project2/out/cmac_top.gds}
+    schematic_primary                       cmac_top {-source_top_cell cmac_top}
+    schematic_path                          ../cmac_top.pnr.lvs.v {-source_verilog ../cmac_top.pnr.lvs.v}
+    schematic_format                        VERILOG {-source_verilog ../cmac_top.pnr.lvs.v}
+    schematic_path                          /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/cdl/gsclib045.cdl
+                                            {-source_verilog ../cmac_top.pnr.lvs.v}
+    schematic_format                        CDL {-source_verilog ../cmac_top.pnr.lvs.v}
+
+LVS Rules Given in the Rules File
+---------------------------------
+
+    lvs_netlist                             yes -allow_inconsistent_model
+                                             
+    lvs_filter_option                       AG RC RE RG -source_layout
+    lvs_reduce_device                       C ( g45cmim ) -parallel yes ...
+    lvs_check_property                      MN ( g45n1svt ) l l -tolerance 0
+    lvs_check_property                      MN ( g45n1svt ) w w -tolerance 0
+    lvs_check_property                      MN ( g45n1hvt ) l l -tolerance 0
+    lvs_check_property                      MN ( g45n1hvt ) w w -tolerance 0
+    lvs_check_property                      MN ( g45n1lvt ) l l -tolerance 0
+    lvs_check_property                      MN ( g45n1lvt ) w w -tolerance 0
+    lvs_check_property                      MN ( g45n1nvt ) l l -tolerance 0
+    lvs_check_property                      MN ( g45n1nvt ) w w -tolerance 0
+    lvs_check_property                      MN ( g45n2svt ) l l -tolerance 0
+    lvs_check_property                      MN ( g45n2svt ) w w -tolerance 0
+    lvs_check_property                      MN ( g45n2nvt ) l l -tolerance 0
+    lvs_check_property                      MN ( g45n2nvt ) w w -tolerance 0
+    lvs_check_property                      MN ( g45ncap1 ) l l -tolerance 0
+    lvs_check_property                      MN ( g45ncap1 ) w w -tolerance 0
+    lvs_check_property                      MN ( g45ncap2 ) l l -tolerance 0
+    lvs_check_property                      MN ( g45ncap2 ) w w -tolerance 0
+    lvs_check_property                      MP ( g45p1svt ) l l -tolerance 0
+    lvs_check_property                      MP ( g45p1svt ) w w -tolerance 0
+    lvs_check_property                      MP ( g45p1hvt ) l l -tolerance 0
+    lvs_check_property                      MP ( g45p1hvt ) w w -tolerance 0
+    lvs_check_property                      MP ( g45p1lvt ) l l -tolerance 0
+    lvs_check_property                      MP ( g45p1lvt ) w w -tolerance 0
+    lvs_check_property                      MP ( g45p2svt ) l l -tolerance 0
+    lvs_check_property                      MP ( g45p2svt ) w w -tolerance 0
+    lvs_check_property                      MP ( g45pcap1 ) l l -tolerance 0
+    lvs_check_property                      MP ( g45pcap1 ) w w -tolerance 0
+    lvs_check_property                      MP ( g45pcap2 ) l l -tolerance 0
+    lvs_check_property                      MP ( g45pcap2 ) w w -tolerance 0
+    lvs_check_property                      R ( g45rm1 ) w w -tolerance 0
+    lvs_check_property                      R ( g45rm1 ) l l -tolerance 0
+    lvs_check_property                      R ( g45rm2 ) w w -tolerance 0
+    lvs_check_property                      R ( g45rm2 ) l l -tolerance 0
+    lvs_check_property                      R ( g45rm3 ) w w -tolerance 0
+    lvs_check_property                      R ( g45rm3 ) l l -tolerance 0
+    lvs_check_property                      R ( g45rm4 ) w w -tolerance 0
+    lvs_check_property                      R ( g45rm4 ) l l -tolerance 0
+    lvs_check_property                      R ( g45rm5 ) w w -tolerance 0
+    lvs_check_property                      R ( g45rm5 ) l l -tolerance 0
+    lvs_check_property                      R ( g45rm6 ) w w -tolerance 0
+    lvs_check_property                      R ( g45rm6 ) l l -tolerance 0
+    lvs_check_property                      R ( g45rm7 ) w w -tolerance 0
+    lvs_check_property                      R ( g45rm7 ) l l -tolerance 0
+    lvs_check_property                      R ( g45rm8 ) w w -tolerance 0
+    lvs_check_property                      R ( g45rm8 ) l l -tolerance 0
+    lvs_check_property                      R ( g45rm9 ) w w -tolerance 0
+    lvs_check_property                      R ( g45rm9 ) l l -tolerance 0
+    lvs_check_property                      R ( g45rm10 ) w w -tolerance 0
+    lvs_check_property                      R ( g45rm10 ) l l -tolerance 0
+    lvs_check_property                      R ( g45rm11 ) w w -tolerance 0
+    lvs_check_property                      R ( g45rm11 ) l l -tolerance 0
+    lvs_check_property                      R ( g45rsnd ) w w -tolerance 0
+    lvs_check_property                      R ( g45rsnd ) l l -tolerance 0
+    lvs_check_property                      R ( g45rnsnd ) w w -tolerance 0
+    lvs_check_property                      R ( g45rnsnd ) l l -tolerance 0
+    lvs_check_property                      R ( g45rsnp ) w w -tolerance 0
+    lvs_check_property                      R ( g45rsnp ) l l -tolerance 0
+    lvs_check_property                      R ( g45rnsnp ) w w -tolerance 0
+    lvs_check_property                      R ( g45rnsnp ) l l -tolerance 0
+    lvs_check_property                      R ( g45rspd ) w w -tolerance 0
+    lvs_check_property                      R ( g45rspd ) l l -tolerance 0
+    lvs_check_property                      R ( g45rnspd ) w w -tolerance 0
+    lvs_check_property                      R ( g45rnspd ) l l -tolerance 0
+    lvs_check_property                      R ( g45rspp ) w w -tolerance 0
+    lvs_check_property                      R ( g45rspp ) l l -tolerance 0
+    lvs_check_property                      R ( g45rnspp ) w w -tolerance 0
+    lvs_check_property                      R ( g45rnspp ) l l -tolerance 0
+    lvs_check_property                      R ( g45rnws ) w w -tolerance 0
+    lvs_check_property                      R ( g45rnws ) l l -tolerance 0
+    lvs_check_property                      R ( g45rnwo ) w w -tolerance 0
+    lvs_check_property                      R ( g45rnwo ) l l -tolerance 0
+    lvs_check_property                      D ( g45nd1svt ) A A -tolerance 0
+    lvs_check_property                      D ( g45nd1svt ) P P -tolerance 0
+    lvs_check_property                      D ( g45nd1lvt ) A A -tolerance 0
+    lvs_check_property                      D ( g45nd1lvt ) P P -tolerance 0
+    lvs_check_property                      D ( g45nd1hvt ) A A -tolerance 0
+    lvs_check_property                      D ( g45nd1hvt ) P P -tolerance 0
+    lvs_check_property                      D ( g45nd1nvt ) A A -tolerance 0
+    lvs_check_property                      D ( g45nd1nvt ) P P -tolerance 0
+    lvs_check_property                      D ( g45nd2svt ) A A -tolerance 0
+    lvs_check_property                      D ( g45nd2svt ) P P -tolerance 0
+    lvs_check_property                      D ( g45nd2nvt ) A A -tolerance 0
+    lvs_check_property                      D ( g45nd2nvt ) P P -tolerance 0
+    lvs_check_property                      D ( g45pd1svt ) A A -tolerance 0
+    lvs_check_property                      D ( g45pd1svt ) P P -tolerance 0
+    lvs_check_property                      D ( g45pd1lvt ) A A -tolerance 0
+    lvs_check_property                      D ( g45pd1lvt ) P P -tolerance 0
+    lvs_check_property                      D ( g45pd1hvt ) A A -tolerance 0
+    lvs_check_property                      D ( g45pd1hvt ) P P -tolerance 0
+    lvs_check_property                      D ( g45pd2svt ) A A -tolerance 0
+    lvs_check_property                      D ( g45pd2svt ) P P -tolerance 0
+    lvs_check_property                      Q ( g45vpnp2 ) A A -tolerance 0
+    lvs_check_property                      Q ( g45vpnp5 ) A A -tolerance 0
+    lvs_check_property                      Q ( g45vpnp10 ) A A -tolerance 0
+    lvs_check_property                      Q ( g45vnpn2 ) A A -tolerance 0
+    lvs_check_property                      Q ( g45vnpn5 ) A A -tolerance 0
+    lvs_check_property                      Q ( g45vnpn10 ) A A -tolerance 0
+    lvs_check_property                      C ( g45cmim ) l l -tolerance 0
+    lvs_check_property                      C ( g45cmim ) w w -tolerance 0
+    lvs_check_property                      L ( g45inda ) width width -tolerance 0
+    lvs_check_property                      L ( g45inda ) space space -tolerance 0
+    lvs_check_property                      L ( g45inda ) nr nr -tolerance 0
+    lvs_check_property                      L ( g45inda ) rad rad -tolerance 0
+    lvs_check_property                      L ( g45inds ) width width -tolerance 0
+    lvs_check_property                      L ( g45inds ) space space -tolerance 0
+    lvs_check_property                      L ( g45inds ) nr nr -tolerance 0
+    lvs_check_property                      L ( g45inds ) rad rad -tolerance 0
+    lvs_report_file                         cmac_top.lvsrpt
+    lvs_map_device                          M ( g45n1svt ) MN ( g45n1svt ) -source_layout
+    lvs_map_device                          M ( g45n1hvt ) MN ( g45n1hvt ) -source_layout
+    lvs_map_device                          M ( g45n1lvt ) MN ( g45n1lvt ) -source_layout
+    lvs_map_device                          M ( g45n1nvt ) MN ( g45n1nvt ) -source_layout
+    lvs_map_device                          M ( g45n2svt ) MN ( g45n2svt ) -source_layout
+    lvs_map_device                          M ( g45n2nvt ) MN ( g45n2nvt ) -source_layout
+    lvs_map_device                          M ( g45p1svt ) MP ( g45p1svt ) -source_layout
+    lvs_map_device                          M ( g45p1hvt ) MP ( g45p1hvt ) -source_layout
+    lvs_map_device                          M ( g45p1lvt ) MP ( g45p1lvt ) -source_layout
+    lvs_map_device                          M ( g45p2svt ) MP ( g45p2svt ) -source_layout
+    unit                                    -length u
+    input_scale                             2000
+    text_depth                              -primary
+
+Default LVS Rule Values
+-----------------------
+
+    lvs_abort                               -softchk no
+    lvs_abort                               -supply_error no
+    lvs_abort                               -check_device_for_property_rule no
+    lvs_abort                               -missing_hcell no
+    lvs_abort                               -erc_error yes
+    lvs_abort                               -inconsistent_reduction yes
+    layout_case_sensitive                   no
+    // layout_cpf_file                       
+    // schematic_cpf_file                    
+    schematic_case_sensitive                no
+    // hcell_file                            
+    // hcell                                 
+    // lvs_exclude_hcell                     
+    // lvs_delete_cell                       
+    lvs_push_devices                        yes
+    lvs_push_devices_properties             no
+    lvs_netlist                             yes -substrate_comment
+    lvs_netlist                             yes -box_contents
+    lvs_netlist                             yes -unnamed_box_pins
+    lvs_netlist                             yes -properties_comment
+    // lvs_write_netlist                     
+    // lvs_write_netlist_reduced             
+    // lvs_delete_cell_pin                   
+    // lvs_black_box                         
+    // lvs_interposer                        
+    lvs_spice                               yes -allow_floating_pins
+    lvs_spice                               yes -allow_duplicate_subcircuit_names
+    lvs_spice                               no  -conditional_ldd
+    lvs_spice                               no  -prefer_pins
+    lvs_spice                               no  -override_globals
+    lvs_spice                               no  -redefine_param
+    lvs_spice                               no  -replicate_devices
+    lvs_spice                               no  -replicate_devices_enhanced
+    lvs_spice                               yes -slash_is_space
+    lvs_spice                               yes -keep_back_slash
+    lvs_spice                               no  -allow_unquoted_strings
+    lvs_spice                               no  -allow_inline_parameters
+    lvs_spice                               no  -calculate_mos_area
+    lvs_spice                               no  -strict_wl
+    lvs_spice                               no  -cull_primitive_subcircuits
+    lvs_spice                               no  -ignore_option_scale
+    lvs_spice                               no  -show_neg_param_warning
+    lvs_spice                               no  -scale_x_parameters
+    lvs_spice                               yes -strict_subckts_order
+    // lvs_spice_option                      
+    lvs_reverse_wl                          no
+    // lvs_spice_multiplier_name             
+                                             
+    lvs_compare_case                        no
+    lvs_cname                               no  -cell
+    lvs_cname                               yes -pin
+    lvs_cname                               yes -net
+    lvs_cname                               no  -instance
+    lvs_non_user_name                       -port "^[0-9]+$"
+    lvs_non_user_name                       -net  "^[0-9]+$"
+    // lvs_non_user_name                    -instance 
+    lvs_out_of_range_exclude_zero           no
+    // lvs_group_models                      
+    lvs_strict_subtypes                     no
+    lvs_exact_subtypes                      no
+    lvs_preserve_box_ports                  no
+    // lvs_cpoint                            
+    // lvs_power_name                        
+    // lvs_ground_name                       
+    // lvs_cell_list                         
+    // lvs_device_type                       
+    lvs_auto_pin_swap                       yes -swap_threshold 4000000
+    lvs_swap_non_cpoint_pins                yes
+    // lvs_swap_pins                         
+    lvs_all_cap_pins_swappable              no
+    lvs_builtin_device_pin_swap             yes
+    // lvs_join_nets                         
+    lvs_ignore_ports                        no
+    lvs_compare_port_names                  no
+    lvs_find_shorts                         no
+    lvs_global_sigs_are_ports               yes
+    lvs_discard_pins                        no
+    lvs_break_ambig_max                     32
+    lvs_filter                              no  -bipolar
+    lvs_filter                              no  -capacitors
+    lvs_filter                              no  -diodes
+    lvs_filter                              no  -mos
+    lvs_filter                              no  -resistors
+    // lvs_filter_device                     
+    // lvs_filter_device_keep_net            
+    lvs_reduction_priority                  -parallel
+    lvs_reduce_split_gates                  yes
+    lvs_derive_logic                        yes -sram
+    lvs_derive_logic                        no  -dram
+    lvs_derive_logic                        no  -rom
+    lvs_recognize_gates                     -all  
+    // lvs_recognize_gates_tolerance         
+    lvs_reduce                              yes -parallel_bipolar
+    lvs_reduce                              yes -parallel_caps
+    lvs_reduce                              yes -series_caps
+    lvs_reduce                              yes -parallel_diodes
+    lvs_reduce                              no  -series_diodes
+    lvs_reduce                              yes -parallel_mos
+    lvs_reduce                              no  -series_mos
+    lvs_reduce                              yes -parallel_resistors
+    lvs_reduce                              yes -series_resistors
+    // lvs_reduce_do_not_merge               
+    lvs_expand_on_device_climbing           no
+    lvs_expand_unbalanced_cells             yes
+    lvs_expand_cell_on_error                no
+    // lvs_check_all_properties_by_name      
+    // lvs_property_map                      
+    // lvs_transfer_property                 
+    lvs_report_max                          50 -mismatched_net_limit 100
+    lvs_warn_max                            50
+    lvs_inconsistent_reduction_threshold    1000000
+    // lvs_report_opt                        
+    lvs_report_units                        yes
+    lvs_keep_data                           no
+    lvs_keep_source_cells                   no
+    lvs_create_match_db                     no
+    unit                                    -resistance ohm
+    unit                                    -capacitance pf
+    lvs_verilog_bus_map_by_position         no
+    lvs_verilog_keep_backslash              no
+    lvs_verilog_detect_buses                no
+    lvs_do_not_normalize                    no
+    // lvs_generic_device                    
+    virtual_connect                         no  -colon
+    virtual_connect                         yes -semicolon_as_colon
+    virtual_connect                         -depth primary
+    // virtual_connect                      -name 
+    virtual_connect                         no -report
+    virtual_connect                         no -incremental
+    lvs_preserve_parameterized_cells        no
+    lvs_check_color                         no
+    // lvs_schematic_color_path              
+    // lvs_assign_conflict_layer             
+    // lvs_conflict_layer_check             
+    lvs_check_color_label                   no
+    // lvs_preserve_cells                    
+    port                                    -depth -primary
+    lvs_high_shorts_max                     10000000
+
+Effective LVS Rule Values
+-------------------------
+
+    lvs_swap_non_cpoint_pins                yes -unbound_pin_threshold 10000
+    lvs_filter_option                       AG RC RE RG -source
+    lvs_filter_option                       AG RC RE RG -layout
+
+
+##############################################################################################################
+#
+#                                               CELL COMPARISON                                               
+#
+##############################################################################################################
+
+                              ##################################################
+                              #                                                #
+                              #       ------->>> $ MISMATCH $ <<<-------       #
+                              #                                                #
+                              #            cmac_top  <vs>  cmac_top            #
+                              #                                                #
+                              #            CONNECTIVITY MISMATCHES             #
+                              #                                                #
+                              ##################################################
+                              # * Some sections truncated                      #
+                              ##################################################
+
++===[cmac_top]================================================================================================
+|                                                 STATISTICS                                                  
++=============================================================================================================
+
+
+                |        Original        |        Filtered         |        Reduced         |    Unmatched    
+Cell            |    lay    :    sch     |    lay     :    sch     |    lay     :    sch    |  lay   :  sch
+----------------+-----------+------------+------------+------------+------------+-----------+--------+--------
+MP [4 pins]     |           :            |            :            |            :           |        :        
+ MP(G45P1SVT)   |   *55,745 :     52,823 |    *55,745 :     52,823 |     20,863 :    20,863 |      0 :       0
+ MP:ParMos2#1   |         - :          - |          - :          - |      2,082 :     2,082 |      0 :       0
+ MP:ParMos3#1  .|.  .  .  - :.  .  .   - |.  .  .   - :.  .  .   - |.  .  1,964 :.  . 1,964 |.  .  0 :.  .   0
+ MP:SerMos2#1   |         - :          - |          - :          - |      5,983 :     5,983 |      0 :       0
+ MP:SerMos3#1  .|.  .  .  - :.  .  .   - |.  .  .   - :.  .  .   - |.  .  6,010 :.  . 6,010 |.  .  0 :.  .   0
+MN [4 pins]     |           :            |            :            |            :           |        :        
+ MN(G45N1SVT)  .|.  *55,745 :.  . 52,823 |.   *55,745 :.  . 52,823 |.  . 17,130 :.   17,130 |.  .  0 :.  .   0
+ MN:ParMos2#1   |         - :          - |          - :          - |      1,964 :     1,964 |      0 :       0
+ MN:ParMos3#1  .|.  .  .  - :.  .  .   - |.  .  .   - :.  .  .   - |.  .  1,964 :.  . 1,964 |.  .  0 :.  .   0
+ MN:SerMos2#1   |         - :          - |          - :          - |      7,806 :     7,806 |      0 :       0
+ MN:SerMos3#1   |         - :          - |          - :          - |      6,039 :     6,039 |      0 :       0
+----------------+-----------+------------+------------+------------+------------+-----------+--------+--------
+Total           |   111,490 :    105,646 |    111,490 :    105,646 |     71,805 :    71,805 |      0 :       0
+================+===========+============+============+============+============+===========+========+========
+Pins            |           :            |            :            |        252 :       252 |      0 :       0
+Nets            |           :            |            :            |    *24,124 :    24,026 |    *99 :       1
+================+===========+============+============+============+============+===========+========+========
+
++===[cmac_top]================================================================================================
+|                                      DEVICES REMOVED DURING REDUCTION                                       
++=============================================================================================================
+
+
+                  |      Parallel       |      Series       |     Split Gate     |     Deleted Nets     
+Cell              |    lay    :   sch   |   lay   :   sch   |   lay   :   sch    |    lay    :   sch
+------------------+-----------+---------+---------+---------+---------+----------+-----------+----------
+MP [4 pins]       |           :         |         :         |         :          |           :          
+ MP(G45P1SVT)     |     2,882 :       - |       - :       - |      40 :        - |        20 :         0
+MN [4 pins]       |           :         |         :         |         :          |           :          
+ MN(G45N1SVT)     |     2,818 :       - |       - :       - |     104 :        - |        52 :         0
+------------------+-----------+---------+---------+---------+---------+----------+-----------+----------
+
++===[cmac_top]================================================================================================
+|                                           INITIAL CORRESPONDENCES                                           
++====================================================================================================truncated
+
+Type | Name
+-----+--------------------------------------------------------------------------------------------------------
+Pin  | clk dat_data[0] dat_data[10] dat_data[11] dat_data[12] dat_data[13] dat_data[14] dat_data[15]
+     | dat_data[16] dat_data[17] dat_data[18] dat_data[19] dat_data[1] dat_data[20] dat_data[21] dat_data[22]
+     | dat_data[23] dat_data[24] dat_data[25] dat_data[26] dat_data[27] dat_data[28] dat_data[29] dat_data[2]
+     | dat_data[30] dat_data[31] dat_data[32] dat_data[33] dat_data[34] dat_data[35] dat_data[36] dat_data[37]
+     | dat_data[38] dat_data[39] dat_data[3] dat_data[40] dat_data[41] dat_data[42] dat_data[43] dat_data[44]
+     | dat_data[45] dat_data[46] dat_data[47] dat_data[48] dat_data[49] dat_data[4] dat_data[50] dat_data[51]
+     | dat_data[52] dat_data[53]
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++ Section truncated to 50 issues, adjust this using the lvs_report_max rule +++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
++===[cmac_top]================================================================================================
+|                                               MISMATCHED NETS                                               
++=============================================================================================================
+                                                                                            
+                                                                                            
+Layout Net: X0/492                | Schematic Net: VDD
+==================================+===================================================(mn 1)
+Terminal: Layout Instance         | Terminal: Schematic Instance
+----------------------------------+---------------------------------------------------------
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44197/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44198/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44198/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44199/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44199/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44200/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44200/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44201/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44201/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44202/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44202/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44203/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44203/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44204/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44204/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44205/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44205/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44206/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44206/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44207/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44207/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44208/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44208/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44209/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44209/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44210/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44210/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44211/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44211/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44212/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44212/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44213/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44213/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44214/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44214/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44215/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44215/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44216/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44216/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44217/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44217/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g44988/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g44988/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g45011/Mmp4  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_mac_3/g45011/Mmp8  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: u_core/u_mac_3/g43724/Mmp2  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: u_core/u_rt_out/done_q_reg/Mmp37  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: pvld_d_reg[1]/Mmp37  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **   .  .  .|    B: pvld_d_reg[0]/Mmp37  MP(G45P1SVT)
+                                  | 
+                                  | SerMos3#1
+** missing connection **          |    B: pvld_d_reg[2]/Mmp37  MP(G45P1SVT)
+----------------------------------+----------------------------------(truncated next 66,987)
+                                                                                            
+                                                                                            
+Layout Net: ** missing net **     | Schematic Net: VSS
+==================================+===================================================(mn 2)
+                                                                                            
+                                                                                            
+Layout Net: 441                   | Schematic Net: ** missing net **
+==================================+===================================================(mn 3)
+                                                                                            
+                                                                                            
+Layout Net: X1/932                | Schematic Net: ** missing net **
+==================================+===================================================(mn 4)
+                                                                                            
+                                                                                            
+Layout Net: X1/954                | Schematic Net: ** missing net **
+==================================+===================================================(mn 5)
+                                                                                            
+                                                                                            
+Layout Net: X1/959                | Schematic Net: ** missing net **
+==================================+===================================================(mn 6)
+                                                                                            
+                                                                                            
+Layout Net: X1/929                | Schematic Net: ** missing net **
+==================================+===================================================(mn 7)
+                                                                                            
+                                                                                            
+Layout Net: X0/458                | Schematic Net: ** missing net **
+==================================+===================================================(mn 8)
+                                                                                            
+                                                                                            
+Layout Net: X1/965                | Schematic Net: ** missing net **
+==================================+===================================================(mn 9)
+                                                                                            
+                                                                                            
+Layout Net: X0/453                | Schematic Net: ** missing net **
+==================================+==================================================(mn 10)
+                                                                                            
+                                                                                            
+Layout Net: X1/969                | Schematic Net: ** missing net **
+==================================+==================================================(mn 11)
+                                                                                            
+                                                                                            
+Layout Net: X2/670                | Schematic Net: ** missing net **
+==================================+==================================================(mn 12)
+                                                                                            
+                                                                                            
+Layout Net: X1/927                | Schematic Net: ** missing net **
+==================================+==================================================(mn 13)
+                                                                                            
+                                                                                            
+Layout Net: X1/974                | Schematic Net: ** missing net **
+==================================+==================================================(mn 14)
+                                                                                            
+                                                                                            
+Layout Net: X1/992                | Schematic Net: ** missing net **
+==================================+==================================================(mn 15)
+                                                                                            
+                                                                                            
+Layout Net: X2/770                | Schematic Net: ** missing net **
+==================================+==================================================(mn 16)
+                                                                                            
+                                                                                            
+Layout Net: X2/624                | Schematic Net: ** missing net **
+==================================+==================================================(mn 17)
+                                                                                            
+                                                                                            
+Layout Net: X2/657                | Schematic Net: ** missing net **
+==================================+==================================================(mn 18)
+                                                                                            
+                                                                                            
+Layout Net: X1/1004               | Schematic Net: ** missing net **
+==================================+==================================================(mn 19)
+                                                                                            
+                                                                                            
+Layout Net: X1/1121               | Schematic Net: ** missing net **
+==================================+==================================================(mn 20)
+                                                                                            
+                                                                                            
+Layout Net: X2/627                | Schematic Net: ** missing net **
+==================================+==================================================(mn 21)
+                                                                                            
+                                                                                            
+Layout Net: X0/476                | Schematic Net: ** missing net **
+==================================+==================================================(mn 22)
+                                                                                            
+                                                                                            
+Layout Net: X0/538                | Schematic Net: ** missing net **
+==================================+==================================================(mn 23)
+                                                                                            
+                                                                                            
+Layout Net: X2/654                | Schematic Net: ** missing net **
+==================================+==================================================(mn 24)
+                                                                                            
+                                                                                            
+Layout Net: X1/998                | Schematic Net: ** missing net **
+==================================+==================================================(mn 25)
+                                                                                            
+                                                                                            
+Layout Net: X2/643                | Schematic Net: ** missing net **
+==================================+==================================================(mn 26)
+                                                                                            
+                                                                                            
+Layout Net: X1/951                | Schematic Net: ** missing net **
+==================================+==================================================(mn 27)
+                                                                                            
+                                                                                            
+Layout Net: X0/507                | Schematic Net: ** missing net **
+==================================+==================================================(mn 28)
+                                                                                            
+                                                                                            
+Layout Net: X1/936                | Schematic Net: ** missing net **
+==================================+==================================================(mn 29)
+                                                                                            
+                                                                                            
+Layout Net: X2/636                | Schematic Net: ** missing net **
+==================================+==================================================(mn 30)
+                                                                                            
+                                                                                            
+Layout Net: X2/660                | Schematic Net: ** missing net **
+==================================+==================================================(mn 31)
+                                                                                            
+                                                                                            
+Layout Net: X1/925                | Schematic Net: ** missing net **
+==================================+==================================================(mn 32)
+                                                                                            
+                                                                                            
+Layout Net: X2/650                | Schematic Net: ** missing net **
+==================================+==================================================(mn 33)
+                                                                                            
+                                                                                            
+Layout Net: X2/618                | Schematic Net: ** missing net **
+==================================+==================================================(mn 34)
+                                                                                            
+                                                                                            
+Layout Net: X0/545                | Schematic Net: ** missing net **
+==================================+==================================================(mn 35)
+                                                                                            
+                                                                                            
+Layout Net: X2/721                | Schematic Net: ** missing net **
+==================================+==================================================(mn 36)
+                                                                                            
+                                                                                            
+Layout Net: X0/464                | Schematic Net: ** missing net **
+==================================+==================================================(mn 37)
+                                                                                            
+                                                                                            
+Layout Net: X0/563                | Schematic Net: ** missing net **
+==================================+==================================================(mn 38)
+                                                                                            
+                                                                                            
+Layout Net: X0/456                | Schematic Net: ** missing net **
+==================================+==================================================(mn 39)
+                                                                                            
+                                                                                            
+Layout Net: X1/962                | Schematic Net: ** missing net **
+==================================+==================================================(mn 40)
+                                                                                            
+                                                                                            
+Layout Net: X0/594                | Schematic Net: ** missing net **
+==================================+==================================================(mn 41)
+                                                                                            
+                                                                                            
+Layout Net: X2/666                | Schematic Net: ** missing net **
+==================================+==================================================(mn 42)
+                                                                                            
+                                                                                            
+Layout Net: X2/646                | Schematic Net: ** missing net **
+==================================+==================================================(mn 43)
+                                                                                            
+                                                                                            
+Layout Net: X2/621                | Schematic Net: ** missing net **
+==================================+==================================================(mn 44)
+                                                                                            
+                                                                                            
+Layout Net: X1/1008               | Schematic Net: ** missing net **
+==================================+==================================================(mn 45)
+                                                                                            
+                                                                                            
+Layout Net: X0/485                | Schematic Net: ** missing net **
+==================================+==================================================(mn 46)
+                                                                                            
+                                                                                            
+Layout Net: X0/513                | Schematic Net: ** missing net **
+==================================+==================================================(mn 47)
+                                                                                            
+                                                                                            
+Layout Net: X2/682                | Schematic Net: ** missing net **
+==================================+==================================================(mn 48)
+                                                                                            
+                                                                                            
+Layout Net: X2/712                | Schematic Net: ** missing net **
+==================================+==================================================(mn 49)
+                                                                                            
+                                                                                            
+Layout Net: X0/471                | Schematic Net: ** missing net **
+==================================+==================================================(mn 50)
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++ The lvs_report_max option plus removing redundant information reduced this section to 50 ++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++ Truncated to 100 entries, to adjust this use the -mismatched_net_limit option in the lvs_report_max rule 
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
++===[cmac_top]================================================================================================
+|                                            MISMATCHED INSTANCES                                             
++====================================================================================================truncated
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X478/M0 @(158.780,79.780)       | Schematic Inst : RC_CG_HIER_INST73/LTIELO/Mmn0
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+====================================================(mi 1)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+D: X1/920   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+S: X1/1564                                       | D: RC_CG_HIER_INST73/LTIELO_NET
+G: X1/8519  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/LTIELO/net25
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/M10590 @(158.780,78.890)        | Schematic Inst : RC_CG_HIER_INST73/LTIELO/Mmp0
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+====================================================(mi 2)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/1008                                       | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X1/1008  .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+S: X1/8519                                       | D: RC_CG_HIER_INST73/LTIELO/net25
+G: X1/8519  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/LTIELO/net25
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M0 @(160.005,79.950)       | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmn1
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+====================================================(mi 3)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X1/920   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+D: X1/13843                                      | D: RC_CG_HIER_INST73/RC_CGIC_INST/Eb
+G: X1/1420  .  .  .  .  .  .  .  .  .  .  .  .  .| G: core_pvld
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M1 @(160.225,79.950)       | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmn0
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+====================================================(mi 4)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+D: X1/920   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+S: X1/13843                                      | D: RC_CG_HIER_INST73/RC_CGIC_INST/Eb
+G: X1/1564  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/LTIELO_NET
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M11 @(163.210,79.780)      | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmn22
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+====================================================(mi 5)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+D: X1/920   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+S: X1/1635                                       | D: rc_gclk
+G: X1/X520/8   .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/RC_CGIC_INST/ECKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M2 @(160.440,79.950)       | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmn2
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+====================================================(mi 6)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X1/920   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+D: X1/8586                                       | D: RC_CG_HIER_INST73/RC_CGIC_INST/CKb
+G: 241   .  .  .  .  .  .  .  .  .  .  .  .  .  .| G: CTS_5
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M7 @(162.285,79.665)       | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmn10
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+====================================================(mi 7)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+D: X1/920   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+S: X1/X520/10                                    | D: RC_CG_HIER_INST73/RC_CGIC_INST/Eint
+G: X1/X520/11  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/RC_CGIC_INST/n5
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M3 @(160.910,79.680)       | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmn5
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+====================================================(mi 8)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X1/13843 .  .  .  .  .  .  .  .  .  .  .  .  .| D: RC_CG_HIER_INST73/RC_CGIC_INST/Eb
+D: X1/X520/11                                    | S: RC_CG_HIER_INST73/RC_CGIC_INST/n5
+G: X1/8586  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/RC_CGIC_INST/CKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M6 @(161.755,79.680)       | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmn3
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+====================================================(mi 9)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X1/920   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+D: X1/X520/9                                     | D: RC_CG_HIER_INST73/RC_CGIC_INST/CKbb
+G: X1/8586  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/RC_CGIC_INST/CKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M19 @(162.965,79.280)      | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmp22
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 10)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/1008                                       | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+S: X1/1008  .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+D: X1/1635                                       | D: rc_gclk
+G: X1/X520/8   .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/RC_CGIC_INST/ECKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/M10753 @(160.440,78.850)        | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmp2
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 11)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/1008                                       | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+S: X1/1008  .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+D: X1/8586                                       | D: RC_CG_HIER_INST73/RC_CGIC_INST/CKb
+G: 241   .  .  .  .  .  .  .  .  .  .  .  .  .  .| G: CTS_5
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M16 @(162.285,79.265)      | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmp10
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 12)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/1008                                       | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X1/1008  .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+S: X1/X520/10                                    | D: RC_CG_HIER_INST73/RC_CGIC_INST/Eint
+G: X1/X520/11  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/RC_CGIC_INST/n5
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M15 @(161.755,78.940)      | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmp3
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 13)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/1008                                       | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+S: X1/1008  .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+D: X1/X520/9                                     | D: RC_CG_HIER_INST73/RC_CGIC_INST/CKbb
+G: X1/8586  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/RC_CGIC_INST/CKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M12 @(161.035,78.940)      | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmp5
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 14)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/1008                                       | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X1/X520/11  .  .  .  .  .  .  .  .  .  .  .  .| D: RC_CG_HIER_INST73/RC_CGIC_INST/n5
+S: X1/13843                                      | S: RC_CG_HIER_INST73/RC_CGIC_INST/Eb
+G: X1/X520/9   .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/RC_CGIC_INST/CKbb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M18 @(162.725,79.265)      | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmp21
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 15)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/1008                                       | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X1/1008  .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+S: X1/X520/8                                     | D: RC_CG_HIER_INST73/RC_CGIC_INST/ECKb
+G: X1/X520/9   .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/RC_CGIC_INST/CKbb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X520/M17 @(162.520,79.265)      | Schematic Inst : RC_CG_HIER_INST73/RC_CGIC_INST/Mmp20
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 16)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/1008                                       | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+S: X1/1008  .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+D: X1/X520/8                                     | D: RC_CG_HIER_INST73/RC_CGIC_INST/ECKb
+G: X1/X520/10  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST73/RC_CGIC_INST/Eint
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X443/M0 @(171.380,158.440)      | Schematic Inst : RC_CG_HIER_INST74/LTIELO/Mmn0
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 17)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+D: X2/603   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+S: X2/1300                                       | D: RC_CG_HIER_INST74/LTIELO_NET
+G: X2/8672  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/LTIELO/net25
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/M15180 @(171.380,157.550)       | Schematic Inst : RC_CG_HIER_INST74/LTIELO/Mmp0
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 18)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X2/618                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X2/618   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+S: X2/8672                                       | D: RC_CG_HIER_INST74/LTIELO/net25
+G: X2/8672  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/LTIELO/net25
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M0 @(172.205,158.610)      | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmn1
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 19)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X2/603   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+D: X2/14790                                      | D: RC_CG_HIER_INST74/RC_CGIC_INST/Eb
+G: X2/1168  .  .  .  .  .  .  .  .  .  .  .  .  .| G: FE_OFN9_pvld_d_1
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M1 @(172.425,158.610)      | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmn0
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 20)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+D: X2/603   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+S: X2/14790                                      | D: RC_CG_HIER_INST74/RC_CGIC_INST/Eb
+G: X2/1300  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/LTIELO_NET
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M10 @(175.205,158.440)     | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmn22
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 21)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X2/603   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+D: X2/1344                                       | D: rc_gclk_321
+G: X2/X470/8   .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/RC_CGIC_INST/ECKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M2 @(172.640,158.610)      | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmn2
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 22)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X2/603   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+D: X2/8716                                       | D: RC_CG_HIER_INST74/RC_CGIC_INST/CKb
+G: X2/859   .  .  .  .  .  .  .  .  .  .  .  .  .| G: CTS_1
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M7 @(174.485,158.325)      | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmn10
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 23)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+D: X2/603   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+S: X2/X470/10                                    | D: RC_CG_HIER_INST74/RC_CGIC_INST/Eint
+G: X2/X470/11  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/RC_CGIC_INST/n5
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M3 @(173.110,158.340)      | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmn5
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 24)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X2/14790 .  .  .  .  .  .  .  .  .  .  .  .  .| D: RC_CG_HIER_INST74/RC_CGIC_INST/Eb
+D: X2/X470/11                                    | S: RC_CG_HIER_INST74/RC_CGIC_INST/n5
+G: X2/8716  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/RC_CGIC_INST/CKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M6 @(173.955,158.340)      | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmn3
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 25)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X2/603   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+D: X2/X470/9                                     | D: RC_CG_HIER_INST74/RC_CGIC_INST/CKbb
+G: X2/8716  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/RC_CGIC_INST/CKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M20 @(175.370,157.940)     | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmp22
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 26)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X2/618                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X2/618   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+S: X2/1344                                       | D: rc_gclk_321
+G: X2/X470/8   .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/RC_CGIC_INST/ECKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/M15252 @(172.640,157.510)       | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmp2
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 27)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X2/618                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+S: X2/618   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+D: X2/8716                                       | D: RC_CG_HIER_INST74/RC_CGIC_INST/CKb
+G: X2/859   .  .  .  .  .  .  .  .  .  .  .  .  .| G: CTS_1
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M16 @(174.485,157.925)     | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmp10
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 28)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X2/618                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X2/618   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+S: X2/X470/10                                    | D: RC_CG_HIER_INST74/RC_CGIC_INST/Eint
+G: X2/X470/11  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/RC_CGIC_INST/n5
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M15 @(173.955,157.600)     | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmp3
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 29)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X2/618                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+S: X2/618   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+D: X2/X470/9                                     | D: RC_CG_HIER_INST74/RC_CGIC_INST/CKbb
+G: X2/8716  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/RC_CGIC_INST/CKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M12 @(173.235,157.600)     | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmp5
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 30)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X2/618                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X2/X470/11  .  .  .  .  .  .  .  .  .  .  .  .| D: RC_CG_HIER_INST74/RC_CGIC_INST/n5
+S: X2/14790                                      | S: RC_CG_HIER_INST74/RC_CGIC_INST/Eb
+G: X2/X470/9   .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/RC_CGIC_INST/CKbb
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M18 @(174.925,157.925)     | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmp21
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 31)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X2/618                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X2/618   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+S: X2/X470/8                                     | D: RC_CG_HIER_INST74/RC_CGIC_INST/ECKb
+G: X2/X470/9   .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/RC_CGIC_INST/CKbb
+                                                                                                            
+                                                                                                            
+Layout Inst : X2/X470/M17 @(174.720,157.925)     | Schematic Inst : RC_CG_HIER_INST74/RC_CGIC_INST/Mmp20
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 32)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X2/618                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+S: X2/618   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+D: X2/X470/8                                     | D: RC_CG_HIER_INST74/RC_CGIC_INST/ECKb
+G: X2/X470/10  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST74/RC_CGIC_INST/Eint
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X480/M0 @(166.380,83.200)       | Schematic Inst : RC_CG_HIER_INST75/LTIELO/Mmn0
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 33)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+D: X1/909   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+S: X1/1566                                       | D: RC_CG_HIER_INST75/LTIELO_NET
+G: X1/8849  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/LTIELO/net25
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/M11313 @(166.380,82.310)        | Schematic Inst : RC_CG_HIER_INST75/LTIELO/Mmp0
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 34)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/1121                                       | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X1/1121  .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+S: X1/8849                                       | D: RC_CG_HIER_INST75/LTIELO/net25
+G: X1/8849  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/LTIELO/net25
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M0 @(163.405,86.790)       | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmn1
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 35)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X1/921   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+D: X1/13921                                      | D: RC_CG_HIER_INST75/RC_CGIC_INST/Eb
+G: X1/1636  .  .  .  .  .  .  .  .  .  .  .  .  .| G: pvld_d[0]
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M1 @(163.625,86.790)       | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmn0
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 36)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+D: X1/921   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+S: X1/13921                                      | D: RC_CG_HIER_INST75/RC_CGIC_INST/Eb
+G: X1/1566  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/LTIELO_NET
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M10 @(166.405,86.620)      | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmn22
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 37)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X1/921   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+D: X1/1637                                       | D: rc_gclk_323
+G: X1/X521/8   .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/RC_CGIC_INST/ECKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M2 @(163.840,86.790)       | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmn2
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 38)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X1/921   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+D: X1/8696                                       | D: RC_CG_HIER_INST75/RC_CGIC_INST/CKb
+G: 241   .  .  .  .  .  .  .  .  .  .  .  .  .  .| G: CTS_5
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M7 @(165.685,86.505)       | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmn10
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 39)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+D: X1/921   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+S: X1/X521/10                                    | D: RC_CG_HIER_INST75/RC_CGIC_INST/Eint
+G: X1/X521/11  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/RC_CGIC_INST/n5
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M3 @(164.310,86.520)       | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmn5
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 40)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X1/13921 .  .  .  .  .  .  .  .  .  .  .  .  .| D: RC_CG_HIER_INST75/RC_CGIC_INST/Eb
+D: X1/X521/11                                    | S: RC_CG_HIER_INST75/RC_CGIC_INST/n5
+G: X1/8696  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/RC_CGIC_INST/CKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M6 @(165.155,86.520)       | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmn3
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 41)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+S: X1/921   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+D: X1/X521/9                                     | D: RC_CG_HIER_INST75/RC_CGIC_INST/CKbb
+G: X1/8696  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/RC_CGIC_INST/CKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M19 @(166.365,86.120)      | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmp22
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 42)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/932                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+S: X1/932   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+D: X1/1637                                       | D: rc_gclk_323
+G: X1/X521/8   .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/RC_CGIC_INST/ECKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/M11061 @(163.840,85.690)        | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmp2
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 43)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/932                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+S: X1/932   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+D: X1/8696                                       | D: RC_CG_HIER_INST75/RC_CGIC_INST/CKb
+G: 241   .  .  .  .  .  .  .  .  .  .  .  .  .  .| G: CTS_5
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M16 @(165.685,86.105)      | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmp10
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 44)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/932                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X1/932   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+S: X1/X521/10                                    | D: RC_CG_HIER_INST75/RC_CGIC_INST/Eint
+G: X1/X521/11  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/RC_CGIC_INST/n5
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M15 @(165.155,85.780)      | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmp3
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 45)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/932                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+S: X1/932   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+D: X1/X521/9                                     | D: RC_CG_HIER_INST75/RC_CGIC_INST/CKbb
+G: X1/8696  .  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/RC_CGIC_INST/CKb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M12 @(164.435,85.780)      | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmp5
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 46)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/932                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X1/X521/11  .  .  .  .  .  .  .  .  .  .  .  .| D: RC_CG_HIER_INST75/RC_CGIC_INST/n5
+S: X1/13921                                      | S: RC_CG_HIER_INST75/RC_CGIC_INST/Eb
+G: X1/X521/9   .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/RC_CGIC_INST/CKbb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M18 @(166.125,86.105)      | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmp21
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 47)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/932                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X1/932   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+S: X1/X521/8                                     | D: RC_CG_HIER_INST75/RC_CGIC_INST/ECKb
+G: X1/X521/9   .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/RC_CGIC_INST/CKbb
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X521/M17 @(165.920,86.105)      | Schematic Inst : RC_CG_HIER_INST75/RC_CGIC_INST/Mmp20
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 48)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/932                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+S: X1/932   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+D: X1/X521/8                                     | D: RC_CG_HIER_INST75/RC_CGIC_INST/ECKb
+G: X1/X521/10  .  .  .  .  .  .  .  .  .  .  .  .| G: RC_CG_HIER_INST75/RC_CGIC_INST/Eint
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/X449/M0 @(37.180,76.360)        | Schematic Inst : u_core/RC_CG_HIER_INST72/LTIELO/Mmn0
+Layout Model: MN(g45n1svt)                       | Schematic Model: MN(G45N1SVT)
+=================================================+===================================================(mi 49)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: 441                                           | ** missing net **
+** missing net **                                | B: VSS
+                                                 | 
+D: X1/922   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** missing net **                                | S: VSS
+                                                 | 
+S: X1/1535                                       | D: u_core/RC_CG_HIER_INST72/LTIELO_NET
+G: X1/4265  .  .  .  .  .  .  .  .  .  .  .  .  .| G: u_core/RC_CG_HIER_INST72/LTIELO/net25
+                                                                                                            
+                                                                                                            
+Layout Inst : X1/M1659 @(37.180,75.470)          | Schematic Inst : u_core/RC_CG_HIER_INST72/LTIELO/Mmp0
+Layout Model: MP(g45p1svt)                       | Schematic Model: MP(G45P1SVT)
+=================================================+===================================================(mi 50)
+Terminal: Layout Net                             | Terminal: Schematic Net
+-------------------------------------------------+----------------------------------------------------------
+B: X1/962                                        | ** missing net **
+** X0/492 **                                     | B: VDD
+                                                 | 
+D: X1/962   .  .  .  .  .  .  .  .  .  .  .  .  .| ** missing net **
+** X0/492 **                                     | S: VDD
+                                                 | 
+S: X1/4265                                       | D: u_core/RC_CG_HIER_INST72/LTIELO/net25
+G: X1/4265                                       | G: u_core/RC_CG_HIER_INST72/LTIELO/net25
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++ The lvs_report_max option plus removing redundant information reduced this section to 50 ++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+##############################################################################################################
+#
+#                                                END OF REPORT                                                
+#
+##############################################################################################################
+

@@ -1,0 +1,1216 @@
+Pegasus 23.20-p013 kUffN8tUXSuO5H3Ahy4hXg 2026-12-03 18:58:25 4182894 epyc-2-12
+Copyright 2024 Cadence Design Systems, Inc.
+All rights reserved worldwide.
+
+INFO:    Command Line Options: -lvs -dp 8 -gds ../cmac_top.gds -layout_top_cell cmac_top -source_verilog ../cmac_top.pnr.lvs.v -source_cdl /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/cdl/gsclib045.cdl -source_top_cell cmac_top -spice cmac_top.lvs.sp -log lvs.log /vast/projects/radway/cad-tools/pdks/gpdk045_v_6_0/pvs/pvlLVS.rul
+INFO:    Launch host CPU: Model: AMD EPYC 9555 64-Core Processor, OS: CentOS Linux release 7 (Core), Logical cores: 256, Physical cores: 128, Cache: 1024 KB, CPU Speed: 1500 MHz
+         Launch host Memory: MemTotal: 1547373 MB,  MemFree: 1085471 MB,  SwapTotal: 0 MB,  SwapFree: 0 MB,  VmallocTotal: 13421772799 MB,  VmallocUsed: 967 MB
+INFO:    Current path: /vast/projects/radway/ese-5700-fall/djindal/project2/out/lvs
+INFO:    Run directory same as current path
+INFO:    Log directory: /vast/projects/radway/ese-5700-fall/djindal/project2/out/lvs/pegasus-1796342305-epyc-2-12-4182894
+INFO:    PVL parsing results:
+
+INFO:    See "/vast/projects/radway/ese-5700-fall/djindal/project2/out/lvs/pegasus-1796342305-epyc-2-12-4182894/pvl.log" for additional details.
+
+INFO:    Checking out 1 license(s) of feature: 'Pegasus_LVS' version 23.2
+INFO:    License checkout successful ... 2026-12-03 18:58:33
+
+INFO:    Checking out 1 license(s) of feature: 'Pegasus_16nm' version 23.2
+INFO:    License checkout successful ... 2026-12-03 18:58:33
+WARNING: Neither hcell nor -automatch option is specified.
+INFO:    LVS report file: /vast/projects/radway/ese-5700-fall/djindal/project2/out/lvs/cmac_top.lvsrpt 
+INFO:    Extracted layout netlist: cmac_top.lvs.sp 
+INFO:    Setting LAYOUT_PATH to: /vast/projects/radway/ese-5700-fall/djindal/project2/out/cmac_top.gds 
+INFO:    Setting LAYOUT_PRIMARY to: cmac_top 
+INFO:    Setting SCHEMATIC_PATH to: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/cdl/gsclib045.cdl 
+INFO:    Setting SCHEMATIC_PRIMARY to: cmac_top 
+
+INFO:    Gdsii input summary
+         File name: /vast/projects/radway/ese-5700-fall/djindal/project2/out/cmac_top.gds
+         File size: 7507412
+         Version: 5.0
+         Library name: DesignLib
+         Last modified: 2026-12-3 18:56:6
+         Last accessed: 2026-12-3 18:56:6
+         Database unit in user units: 0.0005
+         Database unit in meters: 5e-10
+         Magnification: 1 
+
+INFO:    Cell Summary:
+         ----------------------------------------------------------------------------
+             CELL              INSTANCE    GEOMETRY      LABELS        HREF        FREF
+         ----------------------------------------------------------------------------
+         BUFX2                        0          50           9         384         384
+         CLKINVX4                     0          58           9          17          17
+         BUFX12                       0         138           9           9           9
+         CLKBUFX8                     0         104           9           9           9
+         CLKBUFX3                     0          54           9           3           3
+         CLKBUFX16                    0         162           9           2           2
+         INVX1                        0          32           9         527         527
+         INVX2                        0          41           9         127         127
+         INVX3                        0          48           9          85          85
+         CLKINVX6                     0          65           9          18          18
+         TIELO                        0          33           7          84          84
+         TLATNTSCAX2                  0         129          13          64          64
+         BUFX4                        0          71           9          13          13
+         BUFX3                        0          63           9          51          51
+         INVXL                        0          29           9          36          36
+         CLKBUFX6                     0          81           9          41          41
+         CLKBUFX12                    0         128           9           1           1
+         CLKINVX8                     0          72           9           2           2
+         CLKBUFX20                    0         197           9           3           3
+         CLKBUFX4                     0          71           9           3           3
+         TIEHI                        0          34           7           1           1
+         TLATNTSCAX3                  0         134          13          16          16
+         DFFRHQX4                     0         164          13           9           9
+         DFFRHQX1                     0         146          13          59          59
+         DFFRX1                       0         164          15          11          11
+         DFFHQX1                      0         120          11         698         698
+         DFFQX2                       0         129          11         177         177
+         DFFQX4                       0         143          11         129         129
+         DFFTRX2                      0         174          15          12          12
+         DFFTRXL                      0         157          15           4           4
+         DFFRHQX2                     0         154          13          29          29
+         OR2X2                        0          55          11           9           9
+         AND2X1                       0          48          11        1863        1863
+         NAND2X1                      0          42          11          41          41
+         AND2X2                       0          56          11         113         113
+         SDFFRHQX1                    0         182          17           4           4
+         NOR2X1                       0          43          11          30          30
+         OAI2BB1X2                    0          71          13           3           3
+         OAI2BB1X1                    0          56          13           1           1
+         DFFHQX8                      0         183          11           2           2
+         DFFRX2                       0         172          15           2           2
+         CLKINVX16                    0         123           9           1           1
+         TLATNTSCAX6                  0         174          13           4           4
+         OR2X4                        0          82          11           5           5
+         XNOR2X1                      0          69          11          15          15
+         ADDFX1                       0         133          15        1963        1963
+         ADDHX1                       0          98          13          44          44
+         ADDFX2                       0         162          15           1           1
+         OR2X1                        0          49          11         431         431
+         AO21X1                       0          63          13           4           4
+         CLKXOR2X1                    0          71          11           4           4
+         NAND2X2                      0          59          11          11          11
+         NOR2X2                       0          57          11          10          10
+         AND2X4                       0          83          11          76          76
+         NAND2XL                      0          37          11           8           8
+         AND2X6                       0          98          11           2           2
+         NOR2BX2                      0          62          11           7           7
+         NOR2BX1                      0          47          11          12          12
+         NAND2BX2                     0          67          11          11          11
+         NAND2BX1                     0          48          11          13          13
+         AND3X4                       0          79          13           8           8
+         AND3X2                       0          65          13          18          18
+         NAND2X4                      0          87          11           4           4
+         AND3XL                       0          53          13           3           3
+         XNOR2X2                      0          82          11           1           1
+         NOR2BX4                      0          82          11           1           1
+         AND3X1                       0          57          13           4           4
+         FILL64                       0         139           6          10          10
+         FILL32                       0          75           6          37          37
+         FILL16                       0          43           6         126         126
+         FILL8                        0          27           6         221         221
+         FILL4                        0          19           6         630         630
+         FILL2                        0          15           6        2304        2304
+         FILL1                        0          15           6        2729        2729
+         M3_M2_VH                     0           3           0       18839       18839
+         M2_M1_VV                     0           3           0        7170        7170
+         M2_M1_HV                     0           3           0       16505       16505
+         M4_M3_HV                     0           3           0        5610        5610
+         M5_M4_VH                     0           3           0        1652        1652
+         M6_M5_HV                     0           3           0         185         185
+         M3_M2_HH                     0           3           0         260         260
+         M2_M1_HH                     0           3           0         559         559
+         M3_M2_M_NH                   0           3           0           7           7
+         M2_M1_VH                     0           3           0         347         347
+         M4_M3_VV                     0           3           0          26          26
+         M5_M4_HH                     0           3           0          13          13
+         M4_M3_HH                     0           3           0          15          15
+         M3_M2_VV                     0           3           0          50          50
+         M6_M5_VV                     0           3           0           3           3
+         M5_M4_HV                     0           3           0           1           1
+         M5_M4_VV                     0           3           0           3           3
+         M6_M5_HH                     0           3           0           1           1
+         M3_M2_M_SH                   0           3           0           5           5
+         M3_M2_HV                     0           3           0           3           3
+         cmac_top_VIA0                0           0           0           8           8
+         cmac_top_VIA1                0           0           0          16          16
+         cmac_top_VIA2                0           1           0         400         400
+         cmac_top_VIA3                0          16           0         400         400
+         cmac_top_VIA4                0          16           0         400         400
+         cmac_top_VIA5                0          16           0         400         400
+         cmac_top_VIA6                0          16           0         400         400
+         cmac_top_VIA7                0          16           0         400         400
+         cmac_top_VIA8                0          16           0         400         400
+         cmac_top_VIA9                0          16           0         400         400
+         cmac_top_VIA10               0          16           0         400         400
+         cmac_top_VIA11               0           1           0         200         200
+         cmac_top_VIA12               0          16           0         200         200
+         cmac_top_VIA13               0          16           0         200         200
+         cmac_top_VIA14               0          16           0         200         200
+         cmac_top_VIA15               0          16           0         200         200
+         cmac_top_VIA16               0          16           0         200         200
+         cmac_top_VIA17               0          16           0         200         200
+         cmac_top_VIA18               0          16           0         200         200
+         cmac_top_VIA19               0          16           0         200         200
+         cmac_top                 70088       80565         252           1           1
+         ----------------------------------------------------------------------------
+         TOTAL CELL = 115;  INSTANCE = 70088;  GEOMETRY = 87356;  LABEL = 1043
+
+INFO:    Layer Summary:
+         ----------------------------------------------------------------------------
+             LAYER                       ID       HPN      HTC        FPN       FTC
+         ----------------------------------------------------------------------------
+         BJTdum                        1000         0         0         0         0
+         Bondpad                       1001         0         0         0         0
+         Cap3dum                       1002         0         0         0         0
+         CapMetal                      1003         0         0         0         0
+         Capdum                        1004         0         0         0         0
+         Cont                          1005      3930         0    374839         0
+         DIOdummy                      1006         0         0         0         0
+         IND2dummy                     1007         0         0         0         0
+         INDdummy                      1008         0         0         0         0
+         M1Resdum                      1009         0         0         0         0
+         M2Resdum                      1010         0         0         0         0
+         M3Resdum                      1011         0         0         0         0
+         M4Resdum                      1012         0         0         0         0
+         M5Resdum                      1013         0         0         0         0
+         M6Resdum                      1014         0         0         0         0
+         M7Resdum                      1015         0         0         0         0
+         M8Resdum                      1016         0         0         0         0
+         M9Resdum                      1017         0         0         0         0
+         M10Resdum                     1018         0         0         0         0
+         M11Resdum                     1019         0         0         0         0
+         Metal1                        1020      4382         0    200868         0
+         Metal2                        1021     38525         0     83456         0
+         Metal3                        1022     25645         0     51647         0
+         Metal4                        1023     10308         0     18817         0
+         Metal5                        1024      2940         0      5987         0
+         Metal6                        1025       202         0      1584         0
+         Metal7                        1026         4         0      1200         0
+         Metal8                        1027         4         0      1200         0
+         Metal9                        1028         4         0      1200         0
+         Metal10                       1029         0         0         0         0
+         Metal11                       1030         0         0         0         0
+         NPN2dum                       1031         0         0         0         0
+         NPN5dum                       1032         0         0         0         0
+         NPN10dum                      1033         0         0         0         0
+         NPNdummy                      1034         0         0         0         0
+         Nburied                       1035         0         0         0         0
+         Nhvt                          1036         0         0         0         0
+         Nimp                          1037       148         0     26820         0
+         Nlvt                          1038         0         0         0         0
+         Nwell                         1039        74         0     13410         0
+         Nzvt                          1040         0         0         0         0
+         Oxide                         1041       348         0     53636         0
+         Oxide_thk                     1042         0         0         0         0
+         PNPdummy                      1043         0         0         0         0
+         Phvt                          1044         0         0         0         0
+         Pimp                          1045       148         0     26820         0
+         Plvt                          1046         0         0         0         0
+         Poly                          1047       450         0     55391         0
+         Psub                          1048         0         0         0         0
+         ResWdum                       1049         0         0         0         0
+         Resdum                        1050         0         0         0         0
+         SiProt                        1051         0         0         0         0
+         Via1                          1052        32         0     32981         0
+         Via2                          1053        34         0     27564         0
+         Via3                          1054        31         0     14051         0
+         Via4                          1055        32         0     10069         0
+         Via5                          1056        31         0      8589         0
+         Via6                          1057        28         0      8400         0
+         Via7                          1058        28         0      8400         0
+         Via8                          1059        28         0      8400         0
+         Via9                          1060         0         0         0         0
+         Via10                         1061         0         0         0         0
+         ind10_text                    1062         0         0         0         0
+         ind11_text                    1063         0         0         0         0
+         metal1_conn_text              1064         0         0         0         0
+         metal2_conn_text              1065         0         0         0         0
+         metal3_conn_text              1066         0         0         0         0
+         metal4_conn_text              1067         0         0         0         0
+         metal5_conn_text              1068         0         0         0         0
+         metal6_conn_text              1069         0         0         0         0
+         metal7_conn_text              1070         0         0         0         0
+         metal8_conn_text              1071         0         0         0         0
+         metal9_conn_text              1072         0         0         0         0
+         metal10_conn_text             1073         0         0         0         0
+         metal11_conn_text             1074         0         0         0         0
+         m1_label                      1076         0         0         0         0
+         m2_label                      1077         0         0         0         0
+         m3_label                      1078         0       173         0       173
+         m4_label                      1079         0        79         0        79
+         m5_label                      1080         0         0         0         0
+         m6_label                      1081         0         0         0         0
+         m7_label                      1082         0         0         0         0
+         m8_label                      1083         0         0         0         0
+         m9_label                      1084         0         0         0         0
+         m10_label                     1085         0         0         0         0
+         m11_label                     1086         0         0         0         0
+         m1_pin                        1087         0       710         0    103282
+         m2_pin                        1088         0         0         0         0
+         m3_pin                        1089         0         0         0         0
+         m4_pin                        1090         0         0         0         0
+         m5_pin                        1091         0         0         0         0
+         m6_pin                        1092         0         0         0         0
+         m7_pin                        1093         0         0         0         0
+         m8_pin                        1094         0         0         0         0
+         m9_pin                        1095         0         0         0         0
+         m10_pin                       1096         0         0         0         0
+         m11_pin                       1097         0         0         0         0
+         text                          1098         0        81         0     19467
+         nwell_conn_text              10645         0         0         0         0
+         nwell_label                  10765         0         0         0         0
+         nwell_pin                    10875         0         0         0         0
+         ----------------------------------------------------------------------------
+
+INFO:    CHIP EXTENT: 0 0 379600 378860
+
+INFO:    Worker 1 started on host epyc-2-12 with 1 cpu(s)
+         CPU: Model: AMD EPYC 9555 64-Core Processor, OS: CentOS Linux release 7.9.2009 (Core), Logical cores: 256, Physical cores: 128, Cache: 1024 KB, CPU Speed: 1500 MHz
+         Memory: MemTotal: 1547373 MB,  MemFree: 1084414 MB,  SwapTotal: 0 MB,  SwapFree: 0 MB,  VmallocTotal: 13421772799 MB,  VmallocUsed: 968 MB
+INFO:    Worker 2 started on host epyc-2-12 with 1 cpu(s)
+         CPU: Model: AMD EPYC 9555 64-Core Processor, OS: CentOS Linux release 7.9.2009 (Core), Logical cores: 256, Physical cores: 128, Cache: 1024 KB, CPU Speed: 1500 MHz
+         Memory: MemTotal: 1547373 MB,  MemFree: 1084479 MB,  SwapTotal: 0 MB,  SwapFree: 0 MB,  VmallocTotal: 13421772799 MB,  VmallocUsed: 968 MB
+INFO:    Worker 3 started on host epyc-2-12 with 1 cpu(s)
+         CPU: Model: AMD EPYC 9555 64-Core Processor, OS: CentOS Linux release 7.9.2009 (Core), Logical cores: 256, Physical cores: 128, Cache: 1024 KB, CPU Speed: 1500 MHz
+         Memory: MemTotal: 1547373 MB,  MemFree: 1084478 MB,  SwapTotal: 0 MB,  SwapFree: 0 MB,  VmallocTotal: 13421772799 MB,  VmallocUsed: 968 MB
+INFO:    Worker 4 started on host epyc-2-12 with 1 cpu(s)
+         CPU: Model: AMD EPYC 9555 64-Core Processor, OS: CentOS Linux release 7.9.2009 (Core), Logical cores: 256, Physical cores: 128, Cache: 1024 KB, CPU Speed: 1500 MHz
+         Memory: MemTotal: 1547373 MB,  MemFree: 1084480 MB,  SwapTotal: 0 MB,  SwapFree: 0 MB,  VmallocTotal: 13421772799 MB,  VmallocUsed: 968 MB
+INFO:    Worker 5 started on host epyc-2-12 with 1 cpu(s)
+         CPU: Model: AMD EPYC 9555 64-Core Processor, OS: CentOS Linux release 7.9.2009 (Core), Logical cores: 256, Physical cores: 128, Cache: 1024 KB, CPU Speed: 1500 MHz
+         Memory: MemTotal: 1547373 MB,  MemFree: 1084476 MB,  SwapTotal: 0 MB,  SwapFree: 0 MB,  VmallocTotal: 13421772799 MB,  VmallocUsed: 968 MB
+INFO:    Worker 6 started on host epyc-2-12 with 1 cpu(s)
+         CPU: Model: AMD EPYC 9555 64-Core Processor, OS: CentOS Linux release 7.9.2009 (Core), Logical cores: 256, Physical cores: 128, Cache: 1024 KB, CPU Speed: 1500 MHz
+         Memory: MemTotal: 1547373 MB,  MemFree: 1084476 MB,  SwapTotal: 0 MB,  SwapFree: 0 MB,  VmallocTotal: 13421772799 MB,  VmallocUsed: 968 MB
+INFO:    Worker 7 started on host epyc-2-12 with 1 cpu(s)
+         CPU: Model: AMD EPYC 9555 64-Core Processor, OS: CentOS Linux release 7.9.2009 (Core), Logical cores: 256, Physical cores: 128, Cache: 1024 KB, CPU Speed: 1500 MHz
+         Memory: MemTotal: 1547373 MB,  MemFree: 1084479 MB,  SwapTotal: 0 MB,  SwapFree: 0 MB,  VmallocTotal: 13421772799 MB,  VmallocUsed: 968 MB
+INFO:    Worker 8 started on host epyc-2-12 with 1 cpu(s)
+         CPU: Model: AMD EPYC 9555 64-Core Processor, OS: CentOS Linux release 7.9.2009 (Core), Logical cores: 256, Physical cores: 128, Cache: 1024 KB, CPU Speed: 1500 MHz
+         Memory: MemTotal: 1547373 MB,  MemFree: 1084488 MB,  SwapTotal: 0 MB,  SwapFree: 0 MB,  VmallocTotal: 13421772799 MB,  VmallocUsed: 968 MB
+
+INFO:    Ports ...
+         ========================================================================
+
+INFO:    Texts For Connectivity ...
+         ========================================================================
+         out_pvld (189.675, 180.405) 1078 cmac_top
+         out_pd[8] (189.675, 170.905) 1078 cmac_top
+         out_pd[7] (189.675, 169.005) 1078 cmac_top
+         out_pd[6] (189.675, 167.105) 1078 cmac_top
+         out_pd[5] (189.675, 165.205) 1078 cmac_top
+         out_pd[4] (189.675, 163.305) 1078 cmac_top
+         out_pd[3] (189.675, 161.405) 1078 cmac_top
+         out_pd[2] (189.675, 159.505) 1078 cmac_top
+         out_pd[1] (189.675, 157.605) 1078 cmac_top
+         out_pd[0] (189.675, 155.705) 1078 cmac_top
+         out_mask[3] (189.675, 178.505) 1078 cmac_top
+         out_mask[2] (189.675, 176.605) 1078 cmac_top
+         out_mask[1] (189.675, 174.705) 1078 cmac_top
+         out_mask[0] (189.675, 172.805) 1078 cmac_top
+         out_data[9] (189.675, 28.405) 1078 cmac_top
+         out_data[8] (189.675, 26.505) 1078 cmac_top
+         out_data[7] (189.675, 24.605) 1078 cmac_top
+         out_data[75] (189.675, 153.805) 1078 cmac_top
+         out_data[74] (189.675, 151.905) 1078 cmac_top
+         out_data[73] (189.675, 150.005) 1078 cmac_top
+         out_data[72] (189.675, 148.105) 1078 cmac_top
+         out_data[71] (189.675, 146.205) 1078 cmac_top
+         out_data[70] (189.675, 144.305) 1078 cmac_top
+         out_data[6] (189.675, 22.705) 1078 cmac_top
+         out_data[69] (189.675, 142.405) 1078 cmac_top
+         out_data[68] (189.675, 140.505) 1078 cmac_top
+         out_data[67] (189.675, 138.605) 1078 cmac_top
+         out_data[66] (189.675, 136.705) 1078 cmac_top
+         out_data[65] (189.675, 134.805) 1078 cmac_top
+         out_data[64] (189.675, 132.905) 1078 cmac_top
+         out_data[63] (189.675, 131.005) 1078 cmac_top
+         out_data[62] (189.675, 129.105) 1078 cmac_top
+         out_data[61] (189.675, 127.205) 1078 cmac_top
+         out_data[60] (189.675, 125.305) 1078 cmac_top
+         out_data[5] (189.675, 20.805) 1078 cmac_top
+         out_data[59] (189.675, 123.405) 1078 cmac_top
+         out_data[58] (189.675, 121.505) 1078 cmac_top
+         out_data[57] (189.675, 119.605) 1078 cmac_top
+         out_data[56] (189.675, 117.705) 1078 cmac_top
+         out_data[55] (189.675, 115.805) 1078 cmac_top
+         out_data[54] (189.675, 113.905) 1078 cmac_top
+         out_data[53] (189.675, 112.005) 1078 cmac_top
+         out_data[52] (189.675, 110.105) 1078 cmac_top
+         out_data[51] (189.675, 108.205) 1078 cmac_top
+         out_data[50] (189.675, 106.305) 1078 cmac_top
+         out_data[4] (189.675, 18.905) 1078 cmac_top
+         out_data[49] (189.675, 104.405) 1078 cmac_top
+         out_data[48] (189.675, 102.505) 1078 cmac_top
+         out_data[47] (189.675, 100.605) 1078 cmac_top
+         out_data[46] (189.675, 98.705) 1078 cmac_top
+         out_data[45] (189.675, 96.805) 1078 cmac_top
+         out_data[44] (189.675, 94.905) 1078 cmac_top
+         out_data[43] (189.675, 93.005) 1078 cmac_top
+         out_data[42] (189.675, 91.105) 1078 cmac_top
+         out_data[41] (189.675, 89.205) 1078 cmac_top
+         out_data[40] (189.675, 87.305) 1078 cmac_top
+         out_data[3] (189.675, 17.005) 1078 cmac_top
+         out_data[39] (189.675, 85.405) 1078 cmac_top
+         out_data[38] (189.675, 83.505) 1078 cmac_top
+         out_data[37] (189.675, 81.605) 1078 cmac_top
+         out_data[36] (189.675, 79.705) 1078 cmac_top
+         out_data[35] (189.675, 77.805) 1078 cmac_top
+         out_data[34] (189.675, 75.905) 1078 cmac_top
+         out_data[33] (189.675, 74.005) 1078 cmac_top
+         out_data[32] (189.675, 72.105) 1078 cmac_top
+         out_data[31] (189.675, 70.205) 1078 cmac_top
+         out_data[30] (189.675, 68.305) 1078 cmac_top
+         out_data[2] (189.675, 15.105) 1078 cmac_top
+         out_data[29] (189.675, 66.405) 1078 cmac_top
+         out_data[28] (189.675, 64.505) 1078 cmac_top
+         out_data[27] (189.675, 62.605) 1078 cmac_top
+         out_data[26] (189.675, 60.705) 1078 cmac_top
+         out_data[25] (189.675, 58.805) 1078 cmac_top
+         out_data[24] (189.675, 56.905) 1078 cmac_top
+         out_data[23] (189.675, 55.005) 1078 cmac_top
+         out_data[22] (189.675, 53.105) 1078 cmac_top
+         out_data[21] (189.675, 51.205) 1078 cmac_top
+         out_data[20] (189.675, 49.305) 1078 cmac_top
+         out_data[1] (189.675, 13.205) 1078 cmac_top
+         out_data[19] (189.675, 47.405) 1078 cmac_top
+         out_data[18] (189.675, 45.505) 1078 cmac_top
+         out_data[17] (189.675, 43.605) 1078 cmac_top
+         out_data[16] (189.675, 41.705) 1078 cmac_top
+         out_data[15] (189.675, 39.805) 1078 cmac_top
+         out_data[14] (189.675, 37.905) 1078 cmac_top
+         out_data[13] (189.675, 36.005) 1078 cmac_top
+         out_data[12] (189.675, 34.105) 1078 cmac_top
+         out_data[11] (189.675, 32.205) 1078 cmac_top
+         out_data[10] (189.675, 30.305) 1078 cmac_top
+         out_data[0] (189.675, 11.305) 1078 cmac_top
+         done (189.675, 9.405) 1078 cmac_top
+         dat_pvld (0.125, 9.785) 1078 cmac_top
+         dat_pd[8] (0.125, 28.595) 1078 cmac_top
+         dat_pd[7] (0.125, 30.685) 1078 cmac_top
+         dat_pd[6] (0.125, 32.775) 1078 cmac_top
+         dat_pd[5] (0.125, 34.865) 1078 cmac_top
+         dat_pd[4] (0.125, 36.955) 1078 cmac_top
+         dat_pd[3] (0.125, 39.045) 1078 cmac_top
+         dat_pd[2] (0.125, 41.135) 1078 cmac_top
+         dat_pd[1] (0.125, 43.225) 1078 cmac_top
+         dat_pd[0] (0.125, 45.315) 1078 cmac_top
+         dat_mask[7] (0.125, 11.875) 1078 cmac_top
+         dat_mask[6] (0.125, 13.965) 1078 cmac_top
+         dat_mask[5] (0.125, 16.055) 1078 cmac_top
+         dat_mask[4] (0.125, 18.145) 1078 cmac_top
+         dat_mask[3] (0.125, 20.235) 1078 cmac_top
+         dat_mask[2] (0.125, 22.325) 1078 cmac_top
+         dat_mask[1] (0.125, 24.415) 1078 cmac_top
+         dat_mask[0] (0.125, 26.505) 1078 cmac_top
+         dat_data[9] (0.125, 160.265) 1078 cmac_top
+         dat_data[8] (0.125, 162.355) 1078 cmac_top
+         dat_data[7] (0.125, 164.445) 1078 cmac_top
+         dat_data[6] (0.125, 166.535) 1078 cmac_top
+         dat_data[63] (0.125, 47.405) 1078 cmac_top
+         dat_data[62] (0.125, 49.495) 1078 cmac_top
+         dat_data[61] (0.125, 51.585) 1078 cmac_top
+         dat_data[60] (0.125, 53.675) 1078 cmac_top
+         dat_data[5] (0.125, 168.625) 1078 cmac_top
+         dat_data[59] (0.125, 55.765) 1078 cmac_top
+         dat_data[58] (0.125, 57.855) 1078 cmac_top
+         dat_data[57] (0.125, 59.945) 1078 cmac_top
+         dat_data[56] (0.125, 62.035) 1078 cmac_top
+         dat_data[55] (0.125, 64.125) 1078 cmac_top
+         dat_data[54] (0.125, 66.215) 1078 cmac_top
+         dat_data[53] (0.125, 68.305) 1078 cmac_top
+         dat_data[52] (0.125, 70.395) 1078 cmac_top
+         dat_data[51] (0.125, 72.485) 1078 cmac_top
+         dat_data[50] (0.125, 74.575) 1078 cmac_top
+         dat_data[4] (0.125, 170.715) 1078 cmac_top
+         dat_data[49] (0.125, 76.665) 1078 cmac_top
+         dat_data[48] (0.125, 78.755) 1078 cmac_top
+         dat_data[47] (0.125, 80.845) 1078 cmac_top
+         dat_data[46] (0.125, 82.935) 1078 cmac_top
+         dat_data[45] (0.125, 85.025) 1078 cmac_top
+         dat_data[44] (0.125, 87.115) 1078 cmac_top
+         dat_data[43] (0.125, 89.205) 1078 cmac_top
+         dat_data[42] (0.125, 91.295) 1078 cmac_top
+         dat_data[41] (0.125, 93.385) 1078 cmac_top
+         dat_data[40] (0.125, 95.475) 1078 cmac_top
+         dat_data[3] (0.125, 172.805) 1078 cmac_top
+         dat_data[39] (0.125, 97.565) 1078 cmac_top
+         dat_data[38] (0.125, 99.655) 1078 cmac_top
+         dat_data[37] (0.125, 101.745) 1078 cmac_top
+         dat_data[36] (0.125, 103.835) 1078 cmac_top
+         dat_data[35] (0.125, 105.925) 1078 cmac_top
+         dat_data[34] (0.125, 108.015) 1078 cmac_top
+         dat_data[33] (0.125, 110.105) 1078 cmac_top
+         dat_data[32] (0.125, 112.195) 1078 cmac_top
+         dat_data[31] (0.125, 114.285) 1078 cmac_top
+         dat_data[30] (0.125, 116.375) 1078 cmac_top
+         dat_data[2] (0.125, 174.895) 1078 cmac_top
+         dat_data[29] (0.125, 118.465) 1078 cmac_top
+         dat_data[28] (0.125, 120.555) 1078 cmac_top
+         dat_data[27] (0.125, 122.645) 1078 cmac_top
+         dat_data[26] (0.125, 124.735) 1078 cmac_top
+         dat_data[25] (0.125, 126.825) 1078 cmac_top
+         dat_data[24] (0.125, 128.915) 1078 cmac_top
+         dat_data[23] (0.125, 131.005) 1078 cmac_top
+         dat_data[22] (0.125, 133.095) 1078 cmac_top
+         dat_data[21] (0.125, 135.185) 1078 cmac_top
+         dat_data[20] (0.125, 137.275) 1078 cmac_top
+         dat_data[1] (0.125, 176.985) 1078 cmac_top
+         dat_data[19] (0.125, 139.365) 1078 cmac_top
+         dat_data[18] (0.125, 141.455) 1078 cmac_top
+         dat_data[17] (0.125, 143.545) 1078 cmac_top
+         dat_data[16] (0.125, 145.635) 1078 cmac_top
+         dat_data[15] (0.125, 147.725) 1078 cmac_top
+         dat_data[14] (0.125, 149.815) 1078 cmac_top
+         dat_data[13] (0.125, 151.905) 1078 cmac_top
+         dat_data[12] (0.125, 153.995) 1078 cmac_top
+         dat_data[11] (0.125, 156.085) 1078 cmac_top
+         dat_data[10] (0.125, 158.175) 1078 cmac_top
+         dat_data[0] (0.125, 179.075) 1078 cmac_top
+         wt_sel[3] (30.900, 189.305) 1079 cmac_top
+         wt_sel[2] (33.100, 189.305) 1079 cmac_top
+         wt_sel[1] (35.300, 189.305) 1079 cmac_top
+         wt_sel[0] (37.500, 189.305) 1079 cmac_top
+         wt_pvld (11.100, 189.305) 1079 cmac_top
+         wt_mask[7] (13.300, 189.305) 1079 cmac_top
+         wt_mask[6] (15.500, 189.305) 1079 cmac_top
+         wt_mask[5] (17.700, 189.305) 1079 cmac_top
+         wt_mask[4] (19.900, 189.305) 1079 cmac_top
+         wt_mask[3] (22.100, 189.305) 1079 cmac_top
+         wt_mask[2] (24.300, 189.305) 1079 cmac_top
+         wt_mask[1] (26.500, 189.305) 1079 cmac_top
+         wt_mask[0] (28.700, 189.305) 1079 cmac_top
+         wt_data[9] (158.500, 189.305) 1079 cmac_top
+         wt_data[8] (160.700, 189.305) 1079 cmac_top
+         wt_data[7] (162.900, 189.305) 1079 cmac_top
+         wt_data[6] (165.100, 189.305) 1079 cmac_top
+         wt_data[63] (39.700, 189.305) 1079 cmac_top
+         wt_data[62] (41.900, 189.305) 1079 cmac_top
+         wt_data[61] (44.100, 189.305) 1079 cmac_top
+         wt_data[60] (46.300, 189.305) 1079 cmac_top
+         wt_data[5] (167.300, 189.305) 1079 cmac_top
+         wt_data[59] (48.500, 189.305) 1079 cmac_top
+         wt_data[58] (50.700, 189.305) 1079 cmac_top
+         wt_data[57] (52.900, 189.305) 1079 cmac_top
+         wt_data[56] (55.100, 189.305) 1079 cmac_top
+         wt_data[55] (57.300, 189.305) 1079 cmac_top
+         wt_data[54] (59.500, 189.305) 1079 cmac_top
+         wt_data[53] (61.700, 189.305) 1079 cmac_top
+         wt_data[52] (63.900, 189.305) 1079 cmac_top
+         wt_data[51] (66.100, 189.305) 1079 cmac_top
+         wt_data[50] (68.300, 189.305) 1079 cmac_top
+         wt_data[4] (169.500, 189.305) 1079 cmac_top
+         wt_data[49] (70.500, 189.305) 1079 cmac_top
+         wt_data[48] (72.700, 189.305) 1079 cmac_top
+         wt_data[47] (74.900, 189.305) 1079 cmac_top
+         wt_data[46] (77.100, 189.305) 1079 cmac_top
+         wt_data[45] (79.300, 189.305) 1079 cmac_top
+         wt_data[44] (81.500, 189.305) 1079 cmac_top
+         wt_data[43] (83.700, 189.305) 1079 cmac_top
+         wt_data[42] (85.900, 189.305) 1079 cmac_top
+         wt_data[41] (88.100, 189.305) 1079 cmac_top
+         wt_data[40] (90.300, 189.305) 1079 cmac_top
+         wt_data[3] (171.700, 189.305) 1079 cmac_top
+         wt_data[39] (92.500, 189.305) 1079 cmac_top
+         wt_data[38] (94.700, 189.305) 1079 cmac_top
+         wt_data[37] (96.900, 189.305) 1079 cmac_top
+         wt_data[36] (99.100, 189.305) 1079 cmac_top
+         wt_data[35] (101.300, 189.305) 1079 cmac_top
+         wt_data[34] (103.500, 189.305) 1079 cmac_top
+         wt_data[33] (105.700, 189.305) 1079 cmac_top
+         wt_data[32] (107.900, 189.305) 1079 cmac_top
+         wt_data[31] (110.100, 189.305) 1079 cmac_top
+         wt_data[30] (112.300, 189.305) 1079 cmac_top
+         wt_data[2] (173.900, 189.305) 1079 cmac_top
+         wt_data[29] (114.500, 189.305) 1079 cmac_top
+         wt_data[28] (116.700, 189.305) 1079 cmac_top
+         wt_data[27] (118.900, 189.305) 1079 cmac_top
+         wt_data[26] (121.100, 189.305) 1079 cmac_top
+         wt_data[25] (123.300, 189.305) 1079 cmac_top
+         wt_data[24] (125.500, 189.305) 1079 cmac_top
+         wt_data[23] (127.700, 189.305) 1079 cmac_top
+         wt_data[22] (129.900, 189.305) 1079 cmac_top
+         wt_data[21] (132.100, 189.305) 1079 cmac_top
+         wt_data[20] (134.300, 189.305) 1079 cmac_top
+         wt_data[1] (176.100, 189.305) 1079 cmac_top
+         wt_data[19] (136.500, 189.305) 1079 cmac_top
+         wt_data[18] (138.700, 189.305) 1079 cmac_top
+         wt_data[17] (140.900, 189.305) 1079 cmac_top
+         wt_data[16] (143.100, 189.305) 1079 cmac_top
+         wt_data[15] (145.300, 189.305) 1079 cmac_top
+         wt_data[14] (147.500, 189.305) 1079 cmac_top
+         wt_data[13] (149.700, 189.305) 1079 cmac_top
+         wt_data[12] (151.900, 189.305) 1079 cmac_top
+         wt_data[11] (154.100, 189.305) 1079 cmac_top
+         wt_data[10] (156.300, 189.305) 1079 cmac_top
+         wt_data[0] (178.300, 189.305) 1079 cmac_top
+         rstn (84.500, 0.125) 1079 cmac_top
+         clk (105.700, 0.125) 1079 cmac_top
+         VSS (0.100, 0.000) 1087 FILL1
+         VDD (0.100, 1.710) 1087 FILL1
+         VSS (0.085, 0.000) 1098 FILL1
+         VDD (0.090, 1.700) 1098 FILL1
+         VSS (0.100, 0.000) 1087 FILL2
+         VDD (0.100, 1.710) 1087 FILL2
+         VSS (0.085, 0.000) 1098 FILL2
+         VDD (0.090, 1.700) 1098 FILL2
+         VSS (0.100, 0.000) 1087 FILL4
+         VDD (0.100, 1.710) 1087 FILL4
+         VSS (0.085, 0.000) 1098 FILL4
+         VDD (0.090, 1.700) 1098 FILL4
+         VSS (0.100, 0.000) 1087 FILL8
+         VDD (0.100, 1.710) 1087 FILL8
+         VSS (0.085, 0.000) 1098 FILL8
+         VDD (0.090, 1.700) 1098 FILL8
+         VSS (0.100, 0.000) 1087 FILL16
+         VDD (0.100, 1.710) 1087 FILL16
+         VSS (0.085, 0.000) 1098 FILL16
+         VDD (0.090, 1.700) 1098 FILL16
+         VSS (0.100, 0.000) 1087 FILL32
+         VDD (0.100, 1.710) 1087 FILL32
+         VSS (0.085, 0.000) 1098 FILL32
+         VDD (0.090, 1.700) 1098 FILL32
+         VSS (0.100, 0.000) 1087 FILL64
+         VDD (0.100, 1.710) 1087 FILL64
+         VSS (0.085, 0.000) 1098 FILL64
+         VDD (0.090, 1.700) 1098 FILL64
+         Y (1.300, 0.665) 1087 AND3X1
+         VSS (0.100, 0.000) 1087 AND3X1
+         VDD (0.100, 1.710) 1087 AND3X1
+         C (0.100, 1.045) 1087 AND3X1
+         B (0.300, 0.855) 1087 AND3X1
+         A (0.900, 1.045) 1087 AND3X1
+         AND3X1 (0.000, 0.000) 1098 AND3X1
+         Y (0.100, 0.855) 1087 NOR2BX4
+         VSS (0.100, 0.000) 1087 NOR2BX4
+         VDD (0.100, 1.710) 1087 NOR2BX4
+         B (0.700, 0.855) 1087 NOR2BX4
+         AN (1.500, 1.045) 1087 NOR2BX4
+         NOR2BX4 (0.000, 0.000) 1098 NOR2BX4
+         Y (0.300, 0.855) 1087 XNOR2X2
+         VSS (0.100, 0.000) 1087 XNOR2X2
+         VDD (0.100, 1.710) 1087 XNOR2X2
+         B (1.495, 0.855) 1087 XNOR2X2
+         A (0.700, 0.855) 1087 XNOR2X2
+         XNOR2X2 (0.000, 0.270) 1098 XNOR2X2
+         Y (1.100, 0.475) 1087 AND3XL
+         VSS (0.100, 0.000) 1087 AND3XL
+         VDD (0.100, 1.710) 1087 AND3XL
+         C (0.100, 0.665) 1087 AND3XL
+         B (0.300, 0.855) 1087 AND3XL
+         A (0.900, 1.045) 1087 AND3XL
+         AND3XL (0.000, 0.000) 1098 AND3XL
+         Y (1.655, 0.855) 1087 NAND2X4
+         VSS (0.100, 0.000) 1087 NAND2X4
+         VDD (0.100, 1.710) 1087 NAND2X4
+         B (1.035, 0.835) 1087 NAND2X4
+         A (0.235, 0.665) 1087 NAND2X4
+         NAND2X4 (0.000, 0.185) 1098 NAND2X4
+         Y (1.300, 0.665) 1087 AND3X2
+         VSS (0.100, 0.000) 1087 AND3X2
+         VDD (0.100, 1.710) 1087 AND3X2
+         C (0.100, 0.855) 1087 AND3X2
+         B (0.300, 0.665) 1087 AND3X2
+         A (0.900, 1.045) 1087 AND3X2
+         AND3X2 (0.000, 0.000) 1098 AND3X2
+         Y (1.700, 0.855) 1087 AND3X4
+         VSS (0.100, 0.000) 1087 AND3X4
+         VDD (0.100, 1.710) 1087 AND3X4
+         C (0.100, 0.665) 1087 AND3X4
+         B (0.300, 0.665) 1087 AND3X4
+         A (0.900, 1.045) 1087 AND3X4
+         AND3X4 (0.000, 0.000) 1098 AND3X4
+         Y (0.260, 0.975) 1087 NAND2BX1
+         VSS (0.100, 0.000) 1087 NAND2BX1
+         VDD (0.100, 1.710) 1087 NAND2BX1
+         B (0.095, 0.665) 1087 NAND2BX1
+         AN (0.720, 0.870) 1087 NAND2BX1
+         NAND2BX1 (0.000, 0.270) 1098 NAND2BX1
+         Y (0.115, 0.595) 1087 NAND2BX2
+         VSS (0.100, 0.000) 1087 NAND2BX2
+         VDD (0.100, 1.710) 1087 NAND2BX2
+         B (0.115, 0.995) 1087 NAND2BX2
+         AN (1.150, 0.850) 1087 NAND2BX2
+         NAND2BX2 (0.000, 0.280) 1098 NAND2BX2
+         Y (0.100, 1.045) 1087 NOR2BX1
+         VSS (0.100, 0.000) 1087 NOR2BX1
+         VDD (0.100, 1.710) 1087 NOR2BX1
+         B (0.300, 0.665) 1087 NOR2BX1
+         AN (0.700, 0.855) 1087 NOR2BX1
+         NOR2BX1 (0.000, 0.240) 1098 NOR2BX1
+         Y (0.100, 0.855) 1087 NOR2BX2
+         VSS (0.100, 0.000) 1087 NOR2BX2
+         VDD (0.100, 1.710) 1087 NOR2BX2
+         B (0.900, 1.235) 1087 NOR2BX2
+         AN (1.100, 1.045) 1087 NOR2BX2
+         NOR2BX2 (0.000, 0.200) 1098 NOR2BX2
+         Y (1.700, 0.855) 1087 AND2X6
+         VSS (0.100, 0.000) 1087 AND2X6
+         VDD (0.100, 1.710) 1087 AND2X6
+         B (0.525, 0.855) 1087 AND2X6
+         A (0.100, 0.665) 1087 AND2X6
+         AND2X6 (0.000, 0.245) 1098 AND2X6
+         Y (0.500, 0.475) 1087 NAND2XL
+         VSS (0.100, 0.000) 1087 NAND2XL
+         VDD (0.100, 1.710) 1087 NAND2XL
+         B (0.300, 0.855) 1087 NAND2XL
+         A (0.100, 0.665) 1087 NAND2XL
+         NAND2XL (-0.015, 0.175) 1098 NAND2XL
+         Y (1.275, 0.665) 1087 AND2X4
+         VSS (0.100, 0.000) 1087 AND2X4
+         VDD (0.100, 1.710) 1087 AND2X4
+         B (0.135, 0.885) 1087 AND2X4
+         A (0.475, 1.045) 1087 AND2X4
+         AND2X4 (0.000, 0.235) 1098 AND2X4
+         Y (0.900, 0.665) 1087 NOR2X2
+         VSS (0.100, 0.000) 1087 NOR2X2
+         VDD (0.100, 1.710) 1087 NOR2X2
+         B (0.500, 1.045) 1087 NOR2X2
+         A (0.100, 0.855) 1087 NOR2X2
+         NOR2X2 (0.000, 0.190) 1098 NOR2X2
+         Y (0.910, 0.800) 1087 NAND2X2
+         VSS (0.100, 0.000) 1087 NAND2X2
+         VDD (0.100, 1.710) 1087 NAND2X2
+         B (0.520, 0.680) 1087 NAND2X2
+         A (0.110, 0.820) 1087 NAND2X2
+         NAND2X2 (0.000, 0.230) 1098 NAND2X2
+         Y (0.100, 0.475) 1087 CLKXOR2X1
+         Y (0.100, 0.470) 1087 CLKXOR2X1
+         VSS (0.100, 0.000) 1087 CLKXOR2X1
+         VDD (0.100, 1.710) 1087 CLKXOR2X1
+         B (1.100, 0.855) 1087 CLKXOR2X1
+         A (0.500, 0.665) 1087 CLKXOR2X1
+         CLKXOR2X1 (0.000, 0.250) 1098 CLKXOR2X1
+         Y (1.200, 1.015) 1087 AO21X1
+         VSS (0.100, 0.000) 1087 AO21X1
+         VDD (0.100, 1.710) 1087 AO21X1
+         B0 (0.700, 0.835) 1087 AO21X1
+         A1 (0.500, 0.515) 1087 AO21X1
+         A0 (0.300, 0.675) 1087 AO21X1
+         AO21X1 (0.000, 0.260) 1098 AO21X1
+         Y (0.700, 0.855) 1087 OR2X1
+         VSS (0.100, 0.000) 1087 OR2X1
+         VDD (0.100, 1.710) 1087 OR2X1
+         B (0.100, 0.665) 1087 OR2X1
+         A (0.300, 1.045) 1087 OR2X1
+         OR2X1 (0.000, 0.285) 1098 OR2X1
+         VSS (0.100, 0.000) 1087 ADDFX2
+         VDD (0.100, 1.710) 1087 ADDFX2
+         S (4.300, 0.665) 1087 ADDFX2
+         CO (0.100, 0.855) 1087 ADDFX2
+         CI (1.700, 0.475) 1087 ADDFX2
+         B (2.100, 1.045) 1087 ADDFX2
+         A (3.900, 0.855) 1087 ADDFX2
+         ADDFX2 (0.000, 0.000) 1098 ADDFX2
+         VSS (0.100, 0.000) 1087 ADDHX1
+         VDD (0.100, 1.710) 1087 ADDHX1
+         S (2.100, 0.855) 1087 ADDHX1
+         CO (0.100, 1.045) 1087 ADDHX1
+         B (0.500, 0.855) 1087 ADDHX1
+         A (0.300, 0.665) 1087 ADDHX1
+         ADDHX1 (0.000, 0.240) 1098 ADDHX1
+         VSS (0.100, 0.000) 1087 ADDFX1
+         VDD (0.100, 1.710) 1087 ADDFX1
+         S (2.900, 1.045) 1087 ADDFX1
+         CO (0.100, 1.045) 1087 ADDFX1
+         CI (1.500, 0.665) 1087 ADDFX1
+         B (1.900, 0.855) 1087 ADDFX1
+         A (1.702, 0.665) 1087 ADDFX1
+         ADDFX1 (0.000, 0.185) 1098 ADDFX1
+         Y (0.100, 0.475) 1087 XNOR2X1
+         VSS (0.100, 0.000) 1087 XNOR2X1
+         VDD (0.100, 1.710) 1087 XNOR2X1
+         B (0.900, 0.855) 1087 XNOR2X1
+         A (0.300, 0.665) 1087 XNOR2X1
+         XNOR2X1 (0.000, 0.265) 1098 XNOR2X1
+         Y (1.300, 0.665) 1087 OR2X4
+         VSS (0.100, 0.000) 1087 OR2X4
+         VDD (0.100, 1.710) 1087 OR2X4
+         B (0.100, 0.855) 1087 OR2X4
+         A (0.500, 1.045) 1087 OR2X4
+         OR2X4 (0.000, 0.245) 1098 OR2X4
+         VSS (0.100, 0.000) 1087 TLATNTSCAX6
+         VDD (0.100, 1.710) 1087 TLATNTSCAX6
+         SE (0.500, 0.665) 1087 TLATNTSCAX6
+         ECK (3.900, 0.855) 1087 TLATNTSCAX6
+         E (0.100, 0.855) 1087 TLATNTSCAX6
+         CK (0.700, 0.665) 1087 TLATNTSCAX6
+         TLATNTSCAX6 (0.000, 0.000) 1098 TLATNTSCAX6
+         Y (2.900, 1.045) 1087 CLKINVX16
+         VSS (0.100, 0.000) 1087 CLKINVX16
+         VDD (0.100, 1.710) 1087 CLKINVX16
+         A (0.700, 0.855) 1087 CLKINVX16
+         CLKINVX16 (0.000, 0.000) 1098 CLKINVX16
+         VSS (0.100, 0.000) 1087 DFFRX2
+         VDD (0.100, 1.710) 1087 DFFRX2
+         RN (1.300, 0.855) 1087 DFFRX2
+         QN (3.925, 1.045) 1087 DFFRX2
+         Q (3.460, 1.045) 1087 DFFRX2
+         D (0.300, 1.045) 1087 DFFRX2
+         CK (3.100, 1.045) 1087 DFFRX2
+         DFFRX2 (0.000, 0.275) 1098 DFFRX2
+         VSS (0.100, 0.000) 1087 DFFHQX8
+         VDD (0.100, 1.710) 1087 DFFHQX8
+         Q (0.100, 0.665) 1087 DFFHQX8
+         D (4.900, 0.855) 1087 DFFHQX8
+         CK (5.100, 0.855) 1087 DFFHQX8
+         DFFHQX8 (0.000, 0.000) 1098 DFFHQX8
+         Y (0.100, 0.475) 1087 OAI2BB1X1
+         VSS (0.100, 0.000) 1087 OAI2BB1X1
+         VDD (0.100, 1.710) 1087 OAI2BB1X1
+         B0 (0.300, 0.855) 1087 OAI2BB1X1
+         A1N (0.900, 0.665) 1087 OAI2BB1X1
+         A0N (0.500, 1.045) 1087 OAI2BB1X1
+         OAI2BB1X1 (0.000, 0.225) 1098 OAI2BB1X1
+         Y (0.100, 1.045) 1087 OAI2BB1X2
+         VSS (0.100, 0.000) 1087 OAI2BB1X2
+         VDD (0.100, 1.710) 1087 OAI2BB1X2
+         B0 (0.500, 0.855) 1087 OAI2BB1X2
+         A1N (1.700, 1.235) 1087 OAI2BB1X2
+         A0N (1.100, 0.665) 1087 OAI2BB1X2
+         OAI2BB1X2 (0.000, 0.000) 1098 OAI2BB1X2
+         Y (0.475, 0.665) 1087 NOR2X1
+         VSS (0.100, 0.000) 1087 NOR2X1
+         VDD (0.100, 1.710) 1087 NOR2X1
+         B (0.315, 1.045) 1087 NOR2X1
+         A (0.115, 0.810) 1087 NOR2X1
+         NOR2X1 (0.000, 0.195) 1098 NOR2X1
+         VSS (0.100, 0.000) 1087 SDFFRHQX1
+         VDD (0.100, 1.710) 1087 SDFFRHQX1
+         SI (4.300, 0.855) 1087 SDFFRHQX1
+         SE (4.100, 0.665) 1087 SDFFRHQX1
+         RN (1.300, 0.855) 1087 SDFFRHQX1
+         Q (0.100, 0.665) 1087 SDFFRHQX1
+         D (3.700, 0.855) 1087 SDFFRHQX1
+         CK (0.300, 0.855) 1087 SDFFRHQX1
+         SDFFRHQX1 (0.000, 0.250) 1098 SDFFRHQX1
+         Y (0.700, 0.665) 1087 AND2X2
+         VSS (0.100, 0.000) 1087 AND2X2
+         VDD (0.100, 1.710) 1087 AND2X2
+         B (0.100, 0.855) 1087 AND2X2
+         A (0.500, 1.045) 1087 AND2X2
+         AND2X2 (0.000, 0.285) 1098 AND2X2
+         Y (0.515, 0.800) 1087 NAND2X1
+         VSS (0.100, 0.000) 1087 NAND2X1
+         VDD (0.100, 1.710) 1087 NAND2X1
+         B (0.335, 0.700) 1087 NAND2X1
+         A (0.135, 0.860) 1087 NAND2X1
+         NAND2X1 (0.000, 0.180) 1098 NAND2X1
+         Y (0.700, 0.665) 1087 AND2X1
+         VSS (0.100, 0.000) 1087 AND2X1
+         VDD (0.100, 1.710) 1087 AND2X1
+         B (0.100, 0.855) 1087 AND2X1
+         A (0.500, 1.045) 1087 AND2X1
+         AND2X1 (0.000, 0.235) 1098 AND2X1
+         Y (0.700, 0.855) 1087 OR2X2
+         VSS (0.100, 0.000) 1087 OR2X2
+         VDD (0.100, 1.710) 1087 OR2X2
+         B (0.100, 0.475) 1087 OR2X2
+         A (0.300, 1.045) 1087 OR2X2
+         OR2X2 (0.000, 0.285) 1098 OR2X2
+         VSS (0.100, 0.000) 1087 DFFRHQX2
+         VDD (0.100, 1.710) 1087 DFFRHQX2
+         RN (1.700, 0.855) 1087 DFFRHQX2
+         Q (0.300, 0.665) 1087 DFFRHQX2
+         D (4.100, 0.665) 1087 DFFRHQX2
+         CK (0.700, 1.045) 1087 DFFRHQX2
+         DFFRHQX2 (0.000, 0.000) 1098 DFFRHQX2
+         VSS (0.100, 0.000) 1087 DFFTRXL
+         VDD (0.100, 1.710) 1087 DFFTRXL
+         RN (4.100, 0.475) 1087 DFFTRXL
+         QN (0.100, 0.665) 1087 DFFTRXL
+         Q (0.900, 0.855) 1087 DFFTRXL
+         D (4.300, 0.475) 1087 DFFTRXL
+         CK (1.100, 1.235) 1087 DFFTRXL
+         DFFTRXL (0.000, 0.000) 1098 DFFTRXL
+         VSS (0.100, 0.000) 1087 DFFTRX2
+         VDD (0.100, 1.710) 1087 DFFTRX2
+         RN (0.500, 1.045) 1087 DFFTRX2
+         QN (4.100, 0.665) 1087 DFFTRX2
+         Q (3.700, 0.665) 1087 DFFTRX2
+         D (0.100, 0.665) 1087 DFFTRX2
+         CK (3.300, 0.665) 1087 DFFTRX2
+         DFFTRX2 (0.000, 0.000) 1098 DFFTRX2
+         VSS (0.100, 0.000) 1087 DFFQX4
+         VDD (0.100, 1.710) 1087 DFFQX4
+         Q (0.700, 0.665) 1087 DFFQX4
+         D (3.700, 0.855) 1087 DFFQX4
+         CK (0.300, 0.855) 1087 DFFQX4
+         DFFQX4 (0.000, 0.000) 1098 DFFQX4
+         VSS (0.100, 0.000) 1087 DFFQX2
+         VDD (0.100, 1.710) 1087 DFFQX2
+         Q (3.100, 0.855) 1087 DFFQX2
+         D (0.900, 0.665) 1087 DFFQX2
+         CK (0.100, 0.665) 1087 DFFQX2
+         DFFQX2 (0.000, 0.000) 1098 DFFQX2
+         VSS (0.100, 0.000) 1087 DFFHQX1
+         VDD (0.100, 1.710) 1087 DFFHQX1
+         Q (0.100, 0.665) 1087 DFFHQX1
+         D (2.700, 0.855) 1087 DFFHQX1
+         CK (0.300, 1.045) 1087 DFFHQX1
+         DFFHQX1 (0.000, 0.280) 1098 DFFHQX1
+         VSS (0.100, 0.000) 1087 DFFRX1
+         VDD (0.100, 1.710) 1087 DFFRX1
+         RN (1.445, 0.855) 1087 DFFRX1
+         QN (0.090, 0.665) 1087 DFFRX1
+         Q (0.650, 0.665) 1087 DFFRX1
+         D (3.470, 0.675) 1087 DFFRX1
+         CK (0.950, 0.895) 1087 DFFRX1
+         DFFRX1 (0.000, 0.275) 1098 DFFRX1
+         VSS (0.100, 0.000) 1087 DFFRHQX1
+         VDD (0.100, 1.710) 1087 DFFRHQX1
+         RN (1.300, 0.855) 1087 DFFRHQX1
+         Q (0.100, 1.045) 1087 DFFRHQX1
+         D (3.300, 0.665) 1087 DFFRHQX1
+         CK (0.300, 0.855) 1087 DFFRHQX1
+         DFFRHQX1 (0.000, 0.170) 1098 DFFRHQX1
+         VSS (0.100, 0.000) 1087 DFFRHQX4
+         VDD (0.100, 1.710) 1087 DFFRHQX4
+         RN (1.500, 0.475) 1087 DFFRHQX4
+         Q (0.700, 0.855) 1087 DFFRHQX4
+         D (5.100, 0.665) 1087 DFFRHQX4
+         CK (0.300, 0.855) 1087 DFFRHQX4
+         DFFRHQX4 (0.000, 0.000) 1098 DFFRHQX4
+         VSS (0.100, 0.000) 1087 TLATNTSCAX3
+         VDD (0.100, 1.710) 1087 TLATNTSCAX3
+         SE (0.500, 0.665) 1087 TLATNTSCAX3
+         ECK (3.500, 0.665) 1087 TLATNTSCAX3
+         E (0.100, 0.855) 1087 TLATNTSCAX3
+         CK (0.700, 0.665) 1087 TLATNTSCAX3
+         TLATNTSCAX3 (0.000, 0.000) 1098 TLATNTSCAX3
+         Y (0.100, 1.045) 1087 TIEHI
+         VSS (0.100, 0.000) 1087 TIEHI
+         VDD (0.100, 1.710) 1087 TIEHI
+         TIEHI (0.000, 0.000) 1098 TIEHI
+         Y (0.265, 0.800) 1087 CLKBUFX4
+         VSS (0.100, 0.000) 1087 CLKBUFX4
+         VDD (0.100, 1.710) 1087 CLKBUFX4
+         A (0.900, 0.800) 1087 CLKBUFX4
+         CLKBUFX4 (0.000, 0.260) 1098 CLKBUFX4
+         Y (0.100, 0.665) 1087 CLKBUFX20
+         VSS (0.100, 0.000) 1087 CLKBUFX20
+         VDD (0.100, 1.710) 1087 CLKBUFX20
+         A (4.100, 0.855) 1087 CLKBUFX20
+         CLKBUFX20 (0.000, 0.000) 1098 CLKBUFX20
+         Y (1.300, 0.665) 1087 CLKINVX8
+         VSS (0.100, 0.000) 1087 CLKINVX8
+         VDD (0.100, 1.710) 1087 CLKINVX8
+         A (0.500, 0.855) 1087 CLKINVX8
+         CLKINVX8 (0.000, 0.000) 1098 CLKINVX8
+         Y (0.300, 1.045) 1087 CLKBUFX12
+         VSS (0.100, 0.000) 1087 CLKBUFX12
+         VDD (0.100, 1.710) 1087 CLKBUFX12
+         A (2.300, 1.045) 1087 CLKBUFX12
+         CLKBUFX12 (0.000, 0.000) 1098 CLKBUFX12
+         Y (0.100, 0.855) 1087 CLKBUFX6
+         VSS (0.100, 0.000) 1087 CLKBUFX6
+         VDD (0.100, 1.710) 1087 CLKBUFX6
+         A (1.500, 0.665) 1087 CLKBUFX6
+         CLKBUFX6 (0.000, 0.000) 1098 CLKBUFX6
+         Y (0.310, 0.760) 1087 INVXL
+         VSS (0.100, 0.000) 1087 INVXL
+         VDD (0.100, 1.710) 1087 INVXL
+         A (0.095, 0.760) 1087 INVXL
+         INVXL (0.010, 0.130) 1098 INVXL
+         Y (0.090, 0.820) 1087 BUFX3
+         VSS (0.100, 0.000) 1087 BUFX3
+         VDD (0.100, 1.710) 1087 BUFX3
+         A (0.905, 0.820) 1087 BUFX3
+         BUFX3 (0.000, 0.230) 1098 BUFX3
+         Y (0.110, 0.820) 1087 BUFX4
+         VSS (0.100, 0.000) 1087 BUFX4
+         VDD (0.100, 1.710) 1087 BUFX4
+         A (1.130, 0.820) 1087 BUFX4
+         BUFX4 (0.000, 0.220) 1098 BUFX4
+         VSS (0.100, 0.000) 1087 TLATNTSCAX2
+         VDD (0.100, 1.710) 1087 TLATNTSCAX2
+         SE (0.500, 0.665) 1087 TLATNTSCAX2
+         ECK (3.300, 0.475) 1087 TLATNTSCAX2
+         E (0.100, 0.665) 1087 TLATNTSCAX2
+         CK (0.700, 0.665) 1087 TLATNTSCAX2
+         TLATNTSCAX2 (0.000, 0.000) 1098 TLATNTSCAX2
+         Y (0.100, 0.475) 1087 TIELO
+         VSS (0.100, 0.000) 1087 TIELO
+         VDD (0.100, 1.710) 1087 TIELO
+         TIELO (0.000, 0.000) 1098 TIELO
+         Y (0.900, 0.855) 1087 CLKINVX6
+         VSS (0.100, 0.000) 1087 CLKINVX6
+         VDD (0.100, 1.710) 1087 CLKINVX6
+         A (0.500, 0.665) 1087 CLKINVX6
+         CLKINVX6 (0.000, 0.000) 1098 CLKINVX6
+         Y (0.690, 0.760) 1087 INVX3
+         VSS (0.110, 0.000) 1087 INVX3
+         VDD (0.085, 1.710) 1087 INVX3
+         A (0.095, 0.760) 1087 INVX3
+         INVX3 (0.000, 0.260) 1098 INVX3
+         Y (0.490, 0.760) 1087 INVX2
+         VSS (0.100, 0.000) 1087 INVX2
+         VDD (0.100, 1.710) 1087 INVX2
+         A (0.085, 0.760) 1087 INVX2
+         INVX2 (0.000, 0.250) 1098 INVX2
+         Y (0.290, 0.760) 1087 INVX1
+         VSS (0.100, 0.000) 1087 INVX1
+         VDD (0.100, 1.710) 1087 INVX1
+         A (0.090, 0.760) 1087 INVX1
+         INVX1 (0.000, 0.205) 1098 INVX1
+         Y (0.300, 1.045) 1087 CLKBUFX16
+         VSS (0.100, 0.000) 1087 CLKBUFX16
+         VDD (0.100, 1.710) 1087 CLKBUFX16
+         A (3.500, 0.855) 1087 CLKBUFX16
+         CLKBUFX16 (0.000, 0.000) 1098 CLKBUFX16
+         Y (0.300, 1.045) 1087 CLKBUFX3
+         VSS (0.100, 0.000) 1087 CLKBUFX3
+         VDD (0.100, 1.710) 1087 CLKBUFX3
+         A (0.900, 0.855) 1087 CLKBUFX3
+         CLKBUFX3 (0.000, 0.000) 1098 CLKBUFX3
+         Y (0.265, 0.810) 1087 CLKBUFX8
+         VSS (0.100, 0.000) 1087 CLKBUFX8
+         VDD (0.100, 1.710) 1087 CLKBUFX8
+         A (2.090, 0.810) 1087 CLKBUFX8
+         CLKBUFX8 (0.000, 0.285) 1098 CLKBUFX8
+         Y (0.255, 0.840) 1087 BUFX12
+         VSS (0.100, 0.000) 1087 BUFX12
+         VDD (0.100, 1.710) 1087 BUFX12
+         A (2.675, 0.835) 1087 BUFX12
+         BUFX12 (0.000, 0.280) 1098 BUFX12
+         Y (0.775, 1.045) 1087 CLKINVX4
+         VSS (0.100, 0.000) 1087 CLKINVX4
+         VDD (0.100, 1.710) 1087 CLKINVX4
+         A (0.375, 0.855) 1087 CLKINVX4
+         CLKINVX4 (0.000, 0.295) 1098 CLKINVX4
+         Y (0.225, 0.810) 1087 BUFX2
+         VSS (0.100, 0.000) 1087 BUFX2
+         VDD (0.100, 1.710) 1087 BUFX2
+         A (0.705, 0.815) 1087 BUFX2
+         BUFX2 (0.000, 0.260) 1098 BUFX2
+
+INFO:    Texts For SELECT -LABEL ...
+         ========================================================================
+
+INFO:    Texts For EXPAND_TEXT_ORIGIN ...
+         ========================================================================
+
+INFO:    Texts For DFM_TEXT ...
+         ========================================================================
+
+INFO:    Texts For Device Text Model Layer ...
+         ========================================================================
+
+INFO:    Texts For Device Text Property Layer ...
+         ========================================================================
+
+INFO:    Layer Summary(Texts For Connectivity):
+         ----------------------------------------------------------------------------
+             LAYER                       ID       TEXTS
+         ----------------------------------------------------------------------------
+         m3_label                      1078       173
+         m4_label                      1079        79
+         m1_pin                        1087       356
+         text                          1098        81
+         ----------------------------------------------------------------------------
+
+INFO:    Layer Summary(Texts For SELECT -LABEL):
+         ----------------------------------------------------------------------------
+             LAYER                       ID       TEXTS
+         ----------------------------------------------------------------------------
+         ----------------------------------------------------------------------------
+
+INFO:    Layer Summary(Texts For EXPAND_TEXT_ORIGIN):
+         ----------------------------------------------------------------------------
+             LAYER                       ID       TEXTS
+         ----------------------------------------------------------------------------
+         ----------------------------------------------------------------------------
+
+INFO:    Layer Summary(Texts For DFM_TEXT):
+         ----------------------------------------------------------------------------
+             LAYER                       ID       TEXTS
+         ----------------------------------------------------------------------------
+         ----------------------------------------------------------------------------
+
+INFO:    Expanded Cell Summary
+         cmac_top_VIA0 is expanded.
+         cmac_top_VIA1 is expanded.
+         cmac_top_VIA2 is expanded.
+         cmac_top_VIA11 is expanded.
+         M5_M4_HV is expanded.
+         M6_M5_HH is expanded.
+INFO:    Status: Runset 100% complete as of 2026-12-03 18:58:53   Elapsed: 00:00:21
+         Worker: Active CPUs  Total Mem(MB)  Active Mem(MB)  CPU time(s)
+              1:    1 /   1             20              20            0
+              2:    1 /   1             21              20            0
+              3:    1 /   1             28              28            0
+              4:    1 /   1             20              20            0
+              5:    1 /   1             21              20            0
+              6:    1 /   1             21              20            0
+              7:    1 /   1             21              20            0
+              8:    1 /   1             24              24            0
+INFO:	 Status: Finishing as of 2026-12-03 18:58:53   Elapsed: 00:00:22   CPU time[s]: 22
+INFO:    Resource usage by worker at exit:
+                  CPU      Elapsed  CPUs       CPU       Peak        Peak engine
+         Worker:  time[s]  time[s]  Allocated  usage[%]  Memory[MB]  Memory[MB]
+              1:        0       12          1      4.60          57           20
+              2:        0       12          1      1.65          24           20
+              3:        0       13          1      2.62          52           28
+              4:        0       13          1      2.12          49           20
+              5:        0       13          1      1.58          24           20
+              6:        0       14          1      1.89          24           20
+              7:        0       13          1      1.96          24           20
+              8:        0       12          1      1.84          26           24
+         Worker resource usage  summary: Total CPU[s]: 0  Run duration[s]: 14  Max peak memory[MB]: 57
+         Worker CPU utilization summary: 0 of 102 available CPU seconds ( 0.00%) with 8 average available CPU(s)
+INFO:    Extraction result: ERRORS (Reporter)
+INFO:    Generating summary in /vast/projects/radway/ese-5700-fall/djindal/project2/out/lvs/result.sum
+INFO:    All selected rules completed
+         Total CPU Time                    : 10(s)
+         Total Real Time                   : 22(s)
+         Total Original Geometry           : 87356(1035329)
+         Total ERC RuleChecks              : 0
+         Total ERC Results                 : 0 (0)
+
+
+INFO:    Comparing netlists ...
+INFO:    Setup VLDB (0s)
+INFO:    Init sch rules (0s)
+INFO:    Init lay rules (0s)
+INFO:    Init structures (0s)
+INFO:    Set cells to delete (0s)
+INFO:    Check expand on pin error (0s)
+INFO:    Reading schematic network
+INFO:     inputting cdl netlist /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/cdl/gsclib045.cdl...
+INFO:     finished loading cdl netlist /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/cdl/gsclib045.cdl (0s)
+          inputting verilog netlist ../cmac_top.pnr.lvs.v...
+WARNING (NVN-15191): Verilog is case sensitive. Ignoring schematic_case_sensitive no for this file.
+WARNING (NVN-13259): The char '\' will be truncated from the beginning of net names. This will cause nets to be combined that have the same name 
+           and do not have this prefix.
+           To prevent renaming, use '-keep_backslash' option in the 'schematic_path' or 'layout_path' command.
+INFO:     finished loading verilog netlist ../cmac_top.pnr.lvs.v (0s)
+INFO:     commit cdl netlist(s)...
+INFO:     finished committing cdl netlists (0s)
+INFO:    Post sch netlist rule processing (0s)
+INFO:    Reading layout network
+INFO:     inputting (fast parser) cdl netlist  cmac_top.lvs.sp...
+INFO:     finished loading cdl netlist cmac_top.lvs.sp (1s)
+INFO:     commit cdl netlist(s)...
+INFO:     finished committing cdl netlists (0s)
+INFO:    Post lay netlist rule processing (0s)
+INFO:    Processing blackBox rules (0s)
+INFO:    Processing bindings (0s)
+INFO:    Commit sch verilog netlist (0s)
+INFO:    Commit lay verilog netlist (0s)
+INFO:    Erase netlist data (0s)
+INFO:    Set blackbox cells (0s)
+INFO:    Sch put cells in memory (0s)
+INFO:    Sch update netlist rules (0s)
+INFO:    Sch set devices to delete (0s)
+INFO:    Sch adjust device pins (0s)
+INFO:    Sch calc hier order (0s)
+INFO:    Sch process inherited connections (0s)
+INFO:    Sch generate qrc files (0s)
+INFO:    Sch handle global pins (0s)
+INFO:    Sch apply rule actions with processed netlist (0s)
+INFO:    Sch process cell supply (0s)
+INFO:    Lay put cells in memory (0s)
+INFO:    Lay update netlist rules (0s)
+INFO:    Lay set devices to delete (0s)
+INFO:    Lay calc hier order (0s)
+INFO:    Lay process inherited connections (0s)
+INFO:    Lay generate qrc files (0s)
+INFO:    Lay handle global pins (0s)
+INFO:    Lay apply rule actions with processed netlist (0s)
+INFO:    Lay process cell supply (0s)
+INFO:    Check if interposer flow (0s)
+INFO:    Check binding file (0s)
+INFO:    Set topcell global pin indicator (0s)
+INFO:    Calculate preserve parameterized cells (0s)
+INFO:    Check generic device bindings (0s)
+INFO:    Calculate primitive device bindings (0s)
+INFO:    Remove unused device parameters (0s)
+INFO:    Set instances to flatten inside cells (0s)
+INFO:    Calculate parameters (0s)
+INFO:    Start sch normalization (0s)
+INFO:    Start lay normalization (0s)
+INFO:    Calculate primitive device bindings (2nd time) (0s)
+INFO:    Finalize binding (0s)
+INFO:    Sch join nets (0s)
+INFO:    Sch setup hier normalization (0s)
+INFO:    Sch remove feedthroughs and black box cell instances (0s)
+INFO:    Sch remove identical pins (0s)
+INFO:    Sch calc connection counts (0s)
+INFO:    Run genHierCells (0s)
+INFO:    Reset normalization flags (0s)
+INFO:    Lay join nets (0s)
+INFO:    Lay setup hier normalization (0s)
+INFO:    Lay remove feedthroughs and black box cell instances (0s)
+INFO:    Lay remove identical pins (0s)
+INFO:    Lay calc connection counts (0s)
+INFO:    Normalize sch (0s)
+INFO:    Read in color file (0s)
+INFO:    Set scale factor per cell (0s)
+INFO:    Setup property init rules (0s)
+INFO:    Write sch vldb file (0s)
+INFO:    Write lay vldb file (0s)
+INFO:    Apply preserve parameterized cells (0s)
+INFO:    Cleanup after VLDB processing (0s)
+WARNING (NVN-15002): Rule 'lvs_recognize_gates -all' was set, but either
+           the power net or the ground net (or both) was missing as follows.
+               schematic power
+               schematic ground
+               layout power
+               layout ground
+           Rule 'lvs_recognize_gates -all' requires both power and ground nets to operate.
+           These can be identified using rules 'lvs_power_name' and 'lvs_ground_name'.
+           Resetting rule to 'lvs_recognize_gates -simple'
+WARNING (NVN-10006): No ecdb file available.
+
+INFO:    Cell comparison output format:
+            <Comparing|Top Cell> <Layout Cell> vs <Schematic Cell>
+               <Layout instances> insts vs <Schematic instances> insts  (<Time>)-<Status>
+
+         Top Cell  cmac_top vs cmac_top
+            71805 insts vs 71805 insts . . . . . . . . . . . . . . . . . .  (1s)-mismatch
+
+INFO:    Generating the LVS report...
+           Report Init (0s)
+           Load common queries (1s)
+           Create report (0s)
+           Cleanup (0s)
+INFO:    Report finished
+
+INFO:    Extraction Run Summary
+         Total CPU Time        : 10(s)
+         Total Real Time       : 22(s)
+         Peak Memory Used      : 313.00(M)
+
+
+INFO:    NVN Run Summary
+         Total CPU Time        : 2(s)
+         Total Real Time       : 3(s)
+         Peak Memory Used      : 400.20(M)
+
+
+INFO:    LVS Summary
+         Total CPU Time        : 12(s)
+         Total Real Time       : 25(s)
+         Peak Memory Used      : 400.20(M)
+
+    #########################################################################################
+    #                                                                                       #
+    # Run Result             : MISMATCH                                                     #
+    #                                                                                       #
+    # Run Summary            : [ERROR] Extraction Errors (refer to Extraction Report File)  #
+    #                        : [ERROR] Connectivity Mismatches                              #
+    #                        : [INFO]  ERC Results: Empty                                   #
+    #                        : [INFO]  Some Sections Have Been Truncated                    #
+    #                                                                                       #
+    # ERC Summary File       : result.sum                                                   #
+    # Extraction Report File : cmac_top.lvsrpt                                              #
+    # Comparison Report File : cmac_top.lvsrpt.cls                                          #
+    #                                                                                       #
+    #########################################################################################
+
+INFO:    Checking in all SoftShare licenses.
+
+Pegasus finished normally. 2026-12-03 18:58:58

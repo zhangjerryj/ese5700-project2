@@ -1,0 +1,551 @@
+xrun -q -sv -define NO_REF -define GLS -define SDF_FILE=\"out/cmac_top.sdf\" -timescale 1ns/1ps -access +r -sdf_verbose -maxdelays tb/tb_cmac.sv out/cmac_top.pnr.v -v /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v +tclk=6.0 +power +vcd +vcdfile=out/cmac_gls.vcd
+   RC_CG_MOD_82 RC_CG_HIER_INST73 (.enable(core_pvld),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,36519|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,17): test
+
+   RC_CG_MOD_83 RC_CG_HIER_INST74 (.enable(FE_OFN9_pvld_d_1),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,36522|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,37): test
+
+   RC_CG_MOD_84 RC_CG_HIER_INST75 (.enable(pvld_d[0]),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,36525|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,57): test
+
+   RC_CG_MOD_81 RC_CG_HIER_INST72 (.enable(in_dat_pvld_d1),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,35323|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,77): test
+
+   RC_CG_MOD RC_CG_HIER_INST0 (.enable(n_331),
+                            |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2511|28): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,97): test
+
+   RC_CG_MOD_1 RC_CG_HIER_INST1 (.enable(n_333),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2514|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,117): test
+
+   RC_CG_MOD_2 RC_CG_HIER_INST2 (.enable(n_332),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2517|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,137): test
+
+   RC_CG_MOD_3 RC_CG_HIER_INST3 (.enable(n_334),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2520|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,157): test
+
+   RC_CG_MOD_4 RC_CG_HIER_INST4 (.enable(n_387),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2523|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,177): test
+
+   RC_CG_MOD_5 RC_CG_HIER_INST5 (.enable(n_381),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2526|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,197): test
+
+   RC_CG_MOD_6 RC_CG_HIER_INST6 (.enable(n_385),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2529|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,217): test
+
+   RC_CG_MOD_7 RC_CG_HIER_INST7 (.enable(FE_OFN302_n_298),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2532|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,237): test
+
+   RC_CG_MOD_8 RC_CG_HIER_INST8 (.enable(n_388),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2535|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,257): test
+
+   RC_CG_MOD_9 RC_CG_HIER_INST9 (.enable(n_384),
+                              |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2538|30): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,280): test
+
+   RC_CG_MOD_10 RC_CG_HIER_INST10 (.enable(n_383),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2541|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,300): test
+
+   RC_CG_MOD_11 RC_CG_HIER_INST11 (.enable(n_386),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2544|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,320): test
+
+   RC_CG_MOD_12 RC_CG_HIER_INST12 (.enable(n_382),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2547|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,340): test
+
+   RC_CG_MOD_13 RC_CG_HIER_INST13 (.enable(n_379),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2550|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,360): test
+
+   RC_CG_MOD_14 RC_CG_HIER_INST14 (.enable(n_378),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2553|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,380): test
+
+   RC_CG_MOD_15 RC_CG_HIER_INST15 (.enable(n_377),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2556|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,400): test
+
+   RC_CG_MOD_16 RC_CG_HIER_INST16 (.enable(n_376),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2559|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,420): test
+
+   RC_CG_MOD_17 RC_CG_HIER_INST17 (.enable(n_375),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2562|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,440): test
+
+   RC_CG_MOD_18 RC_CG_HIER_INST18 (.enable(n_374),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2565|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,460): test
+
+   RC_CG_MOD_19 RC_CG_HIER_INST19 (.enable(n_373),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2568|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,480): test
+
+   RC_CG_MOD_20 RC_CG_HIER_INST20 (.enable(FE_OFN297_n_295),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2571|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,500): test
+
+   RC_CG_MOD_21 RC_CG_HIER_INST21 (.enable(n_372),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2574|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,520): test
+
+   RC_CG_MOD_22 RC_CG_HIER_INST22 (.enable(n_371),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2577|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,540): test
+
+   RC_CG_MOD_23 RC_CG_HIER_INST23 (.enable(n_370),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2580|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,560): test
+
+   RC_CG_MOD_24 RC_CG_HIER_INST24 (.enable(n_369),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2583|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,580): test
+
+   RC_CG_MOD_25 RC_CG_HIER_INST25 (.enable(n_368),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2586|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,600): test
+
+   RC_CG_MOD_26 RC_CG_HIER_INST26 (.enable(n_367),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2589|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,620): test
+
+   RC_CG_MOD_27 RC_CG_HIER_INST27 (.enable(n_366),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2592|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,640): test
+
+   RC_CG_MOD_28 RC_CG_HIER_INST28 (.enable(n_365),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2595|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,660): test
+
+   RC_CG_MOD_29 RC_CG_HIER_INST29 (.enable(n_364),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2598|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,680): test
+
+   RC_CG_MOD_30 RC_CG_HIER_INST30 (.enable(FE_OFN298_n_296),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2601|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,700): test
+
+   RC_CG_MOD_31 RC_CG_HIER_INST31 (.enable(n_363),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2604|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,720): test
+
+   RC_CG_MOD_32 RC_CG_HIER_INST32 (.enable(n_362),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2607|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,740): test
+
+   RC_CG_MOD_33 RC_CG_HIER_INST33 (.enable(n_361),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2610|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,760): test
+
+   RC_CG_MOD_34 RC_CG_HIER_INST34 (.enable(n_360),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2613|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,780): test
+
+   RC_CG_MOD_35 RC_CG_HIER_INST35 (.enable(n_359),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2616|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,800): test
+
+   RC_CG_MOD_36 RC_CG_HIER_INST36 (.enable(n_358),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2619|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,820): test
+
+   RC_CG_MOD_37 RC_CG_HIER_INST37 (.enable(n_357),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2622|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,840): test
+
+   RC_CG_MOD_38 RC_CG_HIER_INST38 (.enable(n_356),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2625|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,860): test
+
+   RC_CG_MOD_39 RC_CG_HIER_INST39 (.enable(n_393),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2628|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,880): test
+
+   RC_CG_MOD_40 RC_CG_HIER_INST40 (.enable(FE_OFN301_n_297),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2631|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,900): test
+
+   RC_CG_MOD_41 RC_CG_HIER_INST41 (.enable(n_355),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2634|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,920): test
+
+   RC_CG_MOD_42 RC_CG_HIER_INST42 (.enable(n_354),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2637|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,940): test
+
+   RC_CG_MOD_43 RC_CG_HIER_INST43 (.enable(n_353),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2640|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,960): test
+
+   RC_CG_MOD_44 RC_CG_HIER_INST44 (.enable(n_396),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2643|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,980): test
+
+   RC_CG_MOD_45 RC_CG_HIER_INST45 (.enable(n_352),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2646|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1000): test
+
+   RC_CG_MOD_46 RC_CG_HIER_INST46 (.enable(n_351),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2649|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1020): test
+
+   RC_CG_MOD_47 RC_CG_HIER_INST47 (.enable(n_350),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2652|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1040): test
+
+   RC_CG_MOD_48 RC_CG_HIER_INST48 (.enable(n_349),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2655|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1060): test
+
+   RC_CG_MOD_49 RC_CG_HIER_INST49 (.enable(n_398),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2658|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1080): test
+
+   RC_CG_MOD_50 RC_CG_HIER_INST50 (.enable(n_348),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2661|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1100): test
+
+   RC_CG_MOD_52 RC_CG_HIER_INST52 (.enable(n_391),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2664|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1120): test
+
+   RC_CG_MOD_53 RC_CG_HIER_INST53 (.enable(in_wt_pvld),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2667|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1140): test
+
+   RC_CG_MOD_54 RC_CG_HIER_INST54 (.enable(FE_OFN296_n_294),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2670|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1160): test
+
+   RC_CG_MOD_55 RC_CG_HIER_INST55 (.enable(n_394),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2673|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1180): test
+
+   RC_CG_MOD_56 RC_CG_HIER_INST56 (.enable(n_395),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2676|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1200): test
+
+   RC_CG_MOD_57 RC_CG_HIER_INST57 (.enable(n_347),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2679|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1220): test
+
+   RC_CG_MOD_58 RC_CG_HIER_INST58 (.enable(n_397),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2682|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1240): test
+
+   RC_CG_MOD_59 RC_CG_HIER_INST59 (.enable(n_346),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2685|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1260): test
+
+   RC_CG_MOD_60 RC_CG_HIER_INST60 (.enable(n_345),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2688|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1280): test
+
+   RC_CG_MOD_61 RC_CG_HIER_INST61 (.enable(n_392),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2691|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1300): test
+
+   RC_CG_MOD_62 RC_CG_HIER_INST62 (.enable(n_344),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2694|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1320): test
+
+   RC_CG_MOD_63 RC_CG_HIER_INST63 (.enable(n_343),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2697|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1340): test
+
+   RC_CG_MOD_64 RC_CG_HIER_INST64 (.enable(n_342),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2700|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1360): test
+
+   RC_CG_MOD_65 RC_CG_HIER_INST65 (.enable(n_341),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2703|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1380): test
+
+   RC_CG_MOD_66 RC_CG_HIER_INST66 (.enable(n_340),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2706|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1400): test
+
+   RC_CG_MOD_67 RC_CG_HIER_INST67 (.enable(n_380),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,2709|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,1420): test
+
+   RC_CG_MOD_70_21177 RC_CG_HIER_INST68 (.enable(beat),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,8500|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,6269): test
+
+   RC_CG_MOD_74_21180 RC_CG_HIER_INST69 (.enable(valid_q[1]),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,8503|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,6289): test
+
+   RC_CG_MOD_78_21183 RC_CG_HIER_INST70 (.enable(FE_OFN306_valid_q_0),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,8506|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,6309): test
+
+   RC_CG_MOD_70 RC_CG_HIER_INST68 (.enable(beat),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,15450|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,13197): test
+
+   RC_CG_MOD_74 RC_CG_HIER_INST69 (.enable(valid_q[1]),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,15453|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,13217): test
+
+   RC_CG_MOD_78 RC_CG_HIER_INST70 (.enable(valid_q[0]),
+                                |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,15456|32): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,13237): test
+
+   RC_CG_MOD_70_21179 RC_CG_HIER_INST68 (.enable(beat),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,22432|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,20153): test
+
+   RC_CG_MOD_74_21182 RC_CG_HIER_INST69 (.enable(valid_q[1]),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,22435|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,20173): test
+
+   RC_CG_MOD_78_21185 RC_CG_HIER_INST70 (.enable(valid_q[0]),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,22438|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,20193): test
+
+   RC_CG_MOD_70_21178 RC_CG_HIER_INST68 (.enable(FE_OFN492_beat),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,29501|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,27131): test
+
+   RC_CG_MOD_74_21181 RC_CG_HIER_INST69 (.enable(valid_q[1]),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,29504|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,27151): test
+
+   RC_CG_MOD_78_21184 RC_CG_HIER_INST70 (.enable(FE_OFN1760_valid_q_0),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,29507|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,27171): test
+
+   RC_CG_MOD_51 RC_CG_DECLONE_HIER_INST (.enable(sc2mac_dat_pvld),
+                                      |
+xmelab: *W,CUVWSI (./out/cmac_top.pnr.v,36273|38): 1 input port was not connected:
+xmelab: (./out/cmac_top.pnr.v,34253): test
+
+	Top level design units:
+		tb_cmac
+	Reading SDF file from location "out/cmac_top.sdf"
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.084) (0.149)) of instance tb_cmac.dut.u_core.u_active.\dat_actv_pvld_reg0_reg[0]  of module DFFRHQX4 <./out/cmac_top.sdf, line 19952>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.085) (0.154)) of instance tb_cmac.dut.u_core.u_active.dat_actv_stripe_end_reg of module DFFRHQX1 <./out/cmac_top.sdf, line 19970>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.15)) of instance tb_cmac.dut.u_core.u_active.\dat_pre_nz_reg[0]  of module DFFRX1 <./out/cmac_top.sdf, line 19990>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.15)) of instance tb_cmac.dut.u_core.u_active.\dat_pre_nz_reg[1]  of module DFFRX1 <./out/cmac_top.sdf, line 20010>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.15)) of instance tb_cmac.dut.u_core.u_active.\dat_pre_nz_reg[2]  of module DFFRX1 <./out/cmac_top.sdf, line 20030>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.15)) of instance tb_cmac.dut.u_core.u_active.\dat_pre_nz_reg[3]  of module DFFRX1 <./out/cmac_top.sdf, line 20050>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.15)) of instance tb_cmac.dut.u_core.u_active.\dat_pre_nz_reg[4]  of module DFFRX1 <./out/cmac_top.sdf, line 20070>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.15)) of instance tb_cmac.dut.u_core.u_active.\dat_pre_nz_reg[5]  of module DFFRX1 <./out/cmac_top.sdf, line 20090>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.15)) of instance tb_cmac.dut.u_core.u_active.\dat_pre_nz_reg[6]  of module DFFRX1 <./out/cmac_top.sdf, line 20110>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.15)) of instance tb_cmac.dut.u_core.u_active.\dat_pre_nz_reg[7]  of module DFFRX1 <./out/cmac_top.sdf, line 20130>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.085) (0.154)) of instance tb_cmac.dut.u_core.u_active.dat_pre_pvld_reg of module DFFRHQX1 <./out/cmac_top.sdf, line 20148>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.085) (0.154)) of instance tb_cmac.dut.u_core.u_active.dat_pre_stripe_end_reg of module DFFRHQX1 <./out/cmac_top.sdf, line 20166>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.085) (0.154)) of instance tb_cmac.dut.u_core.u_active.dat_pre_stripe_st_reg of module DFFRHQX1 <./out/cmac_top.sdf, line 20184>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.089) (0.154)) of instance tb_cmac.dut.u_core.u_active.\wt0_actv_nz_reg[0]  of module DFFRHQX1 <./out/cmac_top.sdf, line 21170>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.09) (0.153)) of instance tb_cmac.dut.u_core.u_active.\wt0_actv_nz_reg[1]  of module DFFRHQX1 <./out/cmac_top.sdf, line 21188>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.156)) of instance tb_cmac.dut.u_core.u_active.\wt0_actv_nz_reg[2]  of module DFFRHQX1 <./out/cmac_top.sdf, line 21206>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.156)) of instance tb_cmac.dut.u_core.u_active.\wt0_actv_nz_reg[3]  of module DFFRHQX1 <./out/cmac_top.sdf, line 21224>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.156)) of instance tb_cmac.dut.u_core.u_active.\wt0_actv_nz_reg[4]  of module DFFRHQX1 <./out/cmac_top.sdf, line 21242>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.156)) of instance tb_cmac.dut.u_core.u_active.\wt0_actv_nz_reg[5]  of module DFFRHQX1 <./out/cmac_top.sdf, line 21260>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.076) (0.146)) of instance tb_cmac.dut.u_core.u_active.\wt0_actv_nz_reg[6]  of module DFFRHQX1 <./out/cmac_top.sdf, line 21278>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.076) (0.146)) of instance tb_cmac.dut.u_core.u_active.\wt0_actv_nz_reg[7]  of module DFFRHQX1 <./out/cmac_top.sdf, line 21296>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.153)) of instance tb_cmac.dut.u_core.u_active.\wt0_sd_nz_reg[0]  of module DFFRHQX2 <./out/cmac_top.sdf, line 22274>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.153)) of instance tb_cmac.dut.u_core.u_active.\wt0_sd_nz_reg[1]  of module DFFRHQX2 <./out/cmac_top.sdf, line 22292>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.153)) of instance tb_cmac.dut.u_core.u_active.\wt0_sd_nz_reg[2]  of module DFFRHQX2 <./out/cmac_top.sdf, line 22310>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.153)) of instance tb_cmac.dut.u_core.u_active.\wt0_sd_nz_reg[3]  of module DFFRHQX2 <./out/cmac_top.sdf, line 22328>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.153)) of instance tb_cmac.dut.u_core.u_active.\wt0_sd_nz_reg[4]  of module DFFRHQX2 <./out/cmac_top.sdf, line 22346>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.153)) of instance tb_cmac.dut.u_core.u_active.\wt0_sd_nz_reg[5]  of module DFFRHQX2 <./out/cmac_top.sdf, line 22364>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.084) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt0_sd_nz_reg[6]  of module DFFRHQX2 <./out/cmac_top.sdf, line 22382>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.084) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt0_sd_nz_reg[7]  of module DFFRHQX2 <./out/cmac_top.sdf, line 22400>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.077) (0.143)) of instance tb_cmac.dut.u_core.u_active.\wt1_actv_nz_reg[0]  of module DFFRHQX1 <./out/cmac_top.sdf, line 23386>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.077) (0.143)) of instance tb_cmac.dut.u_core.u_active.\wt1_actv_nz_reg[1]  of module DFFRHQX1 <./out/cmac_top.sdf, line 23404>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.148)) of instance tb_cmac.dut.u_core.u_active.\wt1_actv_nz_reg[2]  of module DFFRHQX1 <./out/cmac_top.sdf, line 23422>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.148)) of instance tb_cmac.dut.u_core.u_active.\wt1_actv_nz_reg[3]  of module DFFRHQX1 <./out/cmac_top.sdf, line 23440>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.148)) of instance tb_cmac.dut.u_core.u_active.\wt1_actv_nz_reg[4]  of module DFFRHQX1 <./out/cmac_top.sdf, line 23458>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.148)) of instance tb_cmac.dut.u_core.u_active.\wt1_actv_nz_reg[5]  of module DFFRHQX1 <./out/cmac_top.sdf, line 23476>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.148)) of instance tb_cmac.dut.u_core.u_active.\wt1_actv_nz_reg[6]  of module DFFRHQX1 <./out/cmac_top.sdf, line 23494>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.148)) of instance tb_cmac.dut.u_core.u_active.\wt1_actv_nz_reg[7]  of module DFFRHQX1 <./out/cmac_top.sdf, line 23512>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.082) (0.144)) of instance tb_cmac.dut.u_core.u_active.\wt1_sd_nz_reg[0]  of module DFFRHQX4 <./out/cmac_top.sdf, line 24490>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.149)) of instance tb_cmac.dut.u_core.u_active.\wt1_sd_nz_reg[1]  of module DFFRHQX2 <./out/cmac_top.sdf, line 24508>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.149)) of instance tb_cmac.dut.u_core.u_active.\wt1_sd_nz_reg[2]  of module DFFRHQX2 <./out/cmac_top.sdf, line 24526>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.149)) of instance tb_cmac.dut.u_core.u_active.\wt1_sd_nz_reg[3]  of module DFFRHQX2 <./out/cmac_top.sdf, line 24544>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.149)) of instance tb_cmac.dut.u_core.u_active.\wt1_sd_nz_reg[4]  of module DFFRHQX2 <./out/cmac_top.sdf, line 24562>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.149)) of instance tb_cmac.dut.u_core.u_active.\wt1_sd_nz_reg[5]  of module DFFRHQX2 <./out/cmac_top.sdf, line 24580>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.149)) of instance tb_cmac.dut.u_core.u_active.\wt1_sd_nz_reg[6]  of module DFFRHQX2 <./out/cmac_top.sdf, line 24598>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.149)) of instance tb_cmac.dut.u_core.u_active.\wt1_sd_nz_reg[7]  of module DFFRHQX2 <./out/cmac_top.sdf, line 24616>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.081) (0.154)) of instance tb_cmac.dut.u_core.u_active.\wt2_actv_nz_reg[0]  of module DFFRHQX1 <./out/cmac_top.sdf, line 25602>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.081) (0.154)) of instance tb_cmac.dut.u_core.u_active.\wt2_actv_nz_reg[1]  of module DFFRHQX1 <./out/cmac_top.sdf, line 25620>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.081) (0.154)) of instance tb_cmac.dut.u_core.u_active.\wt2_actv_nz_reg[2]  of module DFFRHQX1 <./out/cmac_top.sdf, line 25638>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.085) (0.158)) of instance tb_cmac.dut.u_core.u_active.\wt2_actv_nz_reg[3]  of module DFFRHQX1 <./out/cmac_top.sdf, line 25656>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.085) (0.158)) of instance tb_cmac.dut.u_core.u_active.\wt2_actv_nz_reg[4]  of module DFFRHQX1 <./out/cmac_top.sdf, line 25674>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.085) (0.158)) of instance tb_cmac.dut.u_core.u_active.\wt2_actv_nz_reg[5]  of module DFFRHQX1 <./out/cmac_top.sdf, line 25692>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.089) (0.155)) of instance tb_cmac.dut.u_core.u_active.\wt2_actv_nz_reg[6]  of module DFFRHQX1 <./out/cmac_top.sdf, line 25710>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.089) (0.155)) of instance tb_cmac.dut.u_core.u_active.\wt2_actv_nz_reg[7]  of module DFFRHQX1 <./out/cmac_top.sdf, line 25728>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.152)) of instance tb_cmac.dut.u_core.u_active.\wt2_sd_nz_reg[0]  of module DFFRHQX4 <./out/cmac_top.sdf, line 26706>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt2_sd_nz_reg[1]  of module DFFRHQX2 <./out/cmac_top.sdf, line 26724>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt2_sd_nz_reg[2]  of module DFFRHQX2 <./out/cmac_top.sdf, line 26742>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt2_sd_nz_reg[3]  of module DFFRHQX2 <./out/cmac_top.sdf, line 26760>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt2_sd_nz_reg[4]  of module DFFRHQX2 <./out/cmac_top.sdf, line 26778>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt2_sd_nz_reg[5]  of module DFFRHQX2 <./out/cmac_top.sdf, line 26796>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt2_sd_nz_reg[6]  of module DFFRHQX2 <./out/cmac_top.sdf, line 26814>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.08) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt2_sd_nz_reg[7]  of module DFFRHQX2 <./out/cmac_top.sdf, line 26832>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.078) (0.151)) of instance tb_cmac.dut.u_core.u_active.\wt3_actv_nz_reg[0]  of module DFFRHQX1 <./out/cmac_top.sdf, line 27818>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.078) (0.151)) of instance tb_cmac.dut.u_core.u_active.\wt3_actv_nz_reg[1]  of module DFFRHQX1 <./out/cmac_top.sdf, line 27836>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.078) (0.151)) of instance tb_cmac.dut.u_core.u_active.\wt3_actv_nz_reg[2]  of module DFFRHQX1 <./out/cmac_top.sdf, line 27854>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.075) (0.149)) of instance tb_cmac.dut.u_core.u_active.\wt3_actv_nz_reg[3]  of module DFFRHQX1 <./out/cmac_top.sdf, line 27872>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.075) (0.149)) of instance tb_cmac.dut.u_core.u_active.\wt3_actv_nz_reg[4]  of module DFFRHQX1 <./out/cmac_top.sdf, line 27890>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.079) (0.153)) of instance tb_cmac.dut.u_core.u_active.\wt3_actv_nz_reg[5]  of module DFFRHQX1 <./out/cmac_top.sdf, line 27908>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.082) (0.151)) of instance tb_cmac.dut.u_core.u_active.\wt3_actv_nz_reg[6]  of module DFFRHQX1 <./out/cmac_top.sdf, line 27926>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.082) (0.151)) of instance tb_cmac.dut.u_core.u_active.\wt3_actv_nz_reg[7]  of module DFFRHQX1 <./out/cmac_top.sdf, line 27944>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.088) (0.164)) of instance tb_cmac.dut.u_core.u_active.\wt3_sd_nz_reg[0]  of module DFFRHQX2 <./out/cmac_top.sdf, line 28922>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.088) (0.164)) of instance tb_cmac.dut.u_core.u_active.\wt3_sd_nz_reg[1]  of module DFFRHQX2 <./out/cmac_top.sdf, line 28940>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.088) (0.164)) of instance tb_cmac.dut.u_core.u_active.\wt3_sd_nz_reg[2]  of module DFFRHQX2 <./out/cmac_top.sdf, line 28958>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.164)) of instance tb_cmac.dut.u_core.u_active.\wt3_sd_nz_reg[3]  of module DFFRHQX2 <./out/cmac_top.sdf, line 28976>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.088) (0.164)) of instance tb_cmac.dut.u_core.u_active.\wt3_sd_nz_reg[4]  of module DFFRHQX2 <./out/cmac_top.sdf, line 28994>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.091) (0.164)) of instance tb_cmac.dut.u_core.u_active.\wt3_sd_nz_reg[5]  of module DFFRHQX1 <./out/cmac_top.sdf, line 29012>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.164)) of instance tb_cmac.dut.u_core.u_active.\wt3_sd_nz_reg[6]  of module DFFRHQX2 <./out/cmac_top.sdf, line 29030>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.164)) of instance tb_cmac.dut.u_core.u_active.\wt3_sd_nz_reg[7]  of module DFFRHQX2 <./out/cmac_top.sdf, line 29048>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.156)) of instance tb_cmac.dut.u_core.u_active.\wt_pre_nz_reg[0]  of module DFFRHQX1 <./out/cmac_top.sdf, line 30026>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.082) (0.151)) of instance tb_cmac.dut.u_core.u_active.\wt_pre_nz_reg[1]  of module DFFRHQX4 <./out/cmac_top.sdf, line 30044>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.084) (0.155)) of instance tb_cmac.dut.u_core.u_active.\wt_pre_nz_reg[2]  of module DFFRHQX1 <./out/cmac_top.sdf, line 30062>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.082) (0.15)) of instance tb_cmac.dut.u_core.u_active.\wt_pre_nz_reg[3]  of module DFFRHQX4 <./out/cmac_top.sdf, line 30080>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.082) (0.151)) of instance tb_cmac.dut.u_core.u_active.\wt_pre_nz_reg[4]  of module DFFRHQX4 <./out/cmac_top.sdf, line 30098>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.082) (0.15)) of instance tb_cmac.dut.u_core.u_active.\wt_pre_nz_reg[5]  of module DFFRHQX4 <./out/cmac_top.sdf, line 30116>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.082) (0.15)) of instance tb_cmac.dut.u_core.u_active.\wt_pre_nz_reg[6]  of module DFFRHQX4 <./out/cmac_top.sdf, line 30134>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.082) (0.15)) of instance tb_cmac.dut.u_core.u_active.\wt_pre_nz_reg[7]  of module DFFRHQX4 <./out/cmac_top.sdf, line 30152>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.084) (0.155)) of instance tb_cmac.dut.u_core.u_active.\wt_pre_sel_reg[0]  of module DFFRHQX1 <./out/cmac_top.sdf, line 30170>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.084) (0.155)) of instance tb_cmac.dut.u_core.u_active.\wt_pre_sel_reg[1]  of module DFFRHQX1 <./out/cmac_top.sdf, line 30188>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.084) (0.155)) of instance tb_cmac.dut.u_core.u_active.\wt_pre_sel_reg[2]  of module DFFRHQX1 <./out/cmac_top.sdf, line 30206>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.084) (0.155)) of instance tb_cmac.dut.u_core.u_active.\wt_pre_sel_reg[3]  of module DFFRHQX1 <./out/cmac_top.sdf, line 30224>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.152)) of instance tb_cmac.dut.u_core.u_active.\dat_actv_nz_reg0_reg[0]  of module DFFRHQX1 <./out/cmac_top.sdf, line 33619>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.152)) of instance tb_cmac.dut.u_core.u_active.\dat_actv_nz_reg0_reg[1]  of module DFFRHQX1 <./out/cmac_top.sdf, line 33637>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.152)) of instance tb_cmac.dut.u_core.u_active.\dat_actv_nz_reg0_reg[2]  of module DFFRHQX1 <./out/cmac_top.sdf, line 33655>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.152)) of instance tb_cmac.dut.u_core.u_active.\dat_actv_nz_reg0_reg[3]  of module DFFRHQX1 <./out/cmac_top.sdf, line 33673>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.152)) of instance tb_cmac.dut.u_core.u_active.\dat_actv_nz_reg0_reg[4]  of module DFFRHQX1 <./out/cmac_top.sdf, line 33691>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.152)) of instance tb_cmac.dut.u_core.u_active.\dat_actv_nz_reg0_reg[5]  of module DFFRHQX1 <./out/cmac_top.sdf, line 33709>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.152)) of instance tb_cmac.dut.u_core.u_active.\dat_actv_nz_reg0_reg[6]  of module DFFRHQX1 <./out/cmac_top.sdf, line 33727>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.152)) of instance tb_cmac.dut.u_core.u_active.\dat_actv_nz_reg0_reg[7]  of module DFFRHQX1 <./out/cmac_top.sdf, line 33745>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.157)) of instance tb_cmac.dut.u_core.u_active.wt0_sd_pvld_reg of module SDFFRHQX1 <./out/cmac_top.sdf, line 33765>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.157)) of instance tb_cmac.dut.u_core.u_active.wt1_sd_pvld_reg of module SDFFRHQX1 <./out/cmac_top.sdf, line 33785>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.157)) of instance tb_cmac.dut.u_core.u_active.wt2_sd_pvld_reg of module SDFFRHQX1 <./out/cmac_top.sdf, line 33805>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.157)) of instance tb_cmac.dut.u_core.u_active.wt3_sd_pvld_reg of module SDFFRHQX1 <./out/cmac_top.sdf, line 33825>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt0_actv_pvld_reg[0]  of module DFFRHQX1 <./out/cmac_top.sdf, line 33843>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.069) (0.143)) of instance tb_cmac.dut.u_core.u_active.wt1_actv_vld_reg of module DFFRHQX1 <./out/cmac_top.sdf, line 33861>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt1_actv_pvld_reg[0]  of module DFFRHQX1 <./out/cmac_top.sdf, line 33879>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt2_actv_pvld_reg[0]  of module DFFRHQX1 <./out/cmac_top.sdf, line 33897>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.069) (0.143)) of instance tb_cmac.dut.u_core.u_active.wt3_actv_vld_reg of module DFFRHQX1 <./out/cmac_top.sdf, line 33915>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.069) (0.143)) of instance tb_cmac.dut.u_core.u_active.wt0_actv_vld_reg of module DFFRHQX1 <./out/cmac_top.sdf, line 33933>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.069) (0.143)) of instance tb_cmac.dut.u_core.u_active.wt2_actv_vld_reg of module DFFRHQX1 <./out/cmac_top.sdf, line 33951>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.083) (0.157)) of instance tb_cmac.dut.u_core.u_active.\wt3_actv_pvld_reg[0]  of module DFFRHQX1 <./out/cmac_top.sdf, line 33969>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.087) (0.121)) of instance tb_cmac.dut.u_core.u_active.\dat_actv_data_reg0_reg[10]  of module DFFRX2 <./out/cmac_top.sdf, line 34381>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.075) (0.138)) of instance tb_cmac.dut.u_core.u_rt_out.done_q_reg of module DFFRX1 <./out/cmac_top.sdf, line 106718>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.075) (0.135)) of instance tb_cmac.dut.\pvld_d_reg[2]  of module DFFRX2 <./out/cmac_top.sdf, line 107456>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.074) (0.139)) of instance tb_cmac.dut.\pvld_d_reg[1]  of module DFFRX1 <./out/cmac_top.sdf, line 107491>.
+xmelab: *W,SDFNET: Unable to annotate to non-existent timing check (RECREM RN (posedge CK) (-0.074) (0.139)) of instance tb_cmac.dut.\pvld_d_reg[0]  of module DFFRX1 <./out/cmac_top.sdf, line 107511>.
+	SDF statistics: 
+		 No. of Pathdelays = 26145   	 No. of Disabled Pathdelays = 0        Annotated = 100.00% (26145/26145) 
+		 No. of Tchecks    = 5438    	 No. of Disabled Tchecks    = 0        Annotated = 95.81% (5210/5438) 
+xcelium> source /vast/projects/radway/cad-tools/cadence/installs/XCELIUM2403/tools/xcelium/files/xmsimrc
+xcelium> run
+------------------------------------------------------------
+tb_cmac: 200 stripes, 3200 output beats expected, 3200 from DUT, 54502 nonzero MACs
+tb_cmac: DUT latency 5..5 cycles, input window 3200 cycles (13..3212)
+tb_cmac: PASS
+------------------------------------------------------------
+Simulation complete via $finish(1) at time 19305 NS + 0
+./tb/tb_cmac.sv:365   $finish;
+xcelium> exit

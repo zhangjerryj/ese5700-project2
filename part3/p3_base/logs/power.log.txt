@@ -1,0 +1,1529 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.10-p003_1, built Thu Feb 1 13:54:57 PST 2024
+Options:	-no_gui -batch -files scripts/power.tcl -log out/power 
+Date:		Thu Dec  3 18:56:57 2026
+Host:		epyc-2-12 (x86_64 w/Linux 6.8.0-117-generic) (64cores*256cpus*AMD EPYC 9555 64-Core Processor 1024KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[18:56:57.215041] Configured Lic search path (23.02-s003): 1711@head.hep.upenn.edu
+
+		invs	Innovus Implementation System	23.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+Change the soft stacksize limit to 0.2%RAM (3094 mbytes). Set global soft_stack_size_limit to change the value.
+Initializing synthesis services. 4172934
+Loading PLUS pre-generated definitions
+source /vast/projects/radway/cad-tools/cadence/installs/DDI231/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl
+Loading attribute definitions from mini dummy db...
+Info: Defined 22799 Synthesis attributes
+Info: Skipped defining 414 Synthesis attributes already defined in Innovus
+source /vast/projects/radway/cad-tools/cadence/installs/DDI231/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_msg_defs.tcl
+
+**INFO:  MMMC transition support version v31-84 
+
+<CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+<CMD> suppressMessage ENCEXT-2799
+<CMD> getVersion
+<CMD> define_proc_arguments ViaFillQor -info {This procedure extracts Viafill details from innovus db} -define_args {
+        {-window "window coordinates" "" list optional}
+        {-window_size "window size in microns" "" string optional}
+    
+    }
+[INFO] Loading Pegasus 23.20 fill procedures
+**WARN: Tk package not loaded. The Pegasus fill DRC monitor is disabled.
+<CMD> define_proc_arguments ProcessFills -info {This procedure processes Fill types} -define_args {
+    {-fillInfo "Design Fill data" "" list required}
+				{-csvName "File path for Fill Data csv file" "Path of CSV file" string required}
+				{-selectFill "type of fill to be selected in session" "list of BRIDGE/EXTENSION/STAMP/FLOATING" list required}
+    {-output_data "Boolean Flag to output Fill Data for further processing" "" string required}
+}
+<CMD> define_proc_arguments FillQor -info {This procedure extracts fill details from innovus db} -define_args {
+    {-layers "Fills Cleanup on which all layers" "list of Metal/Routing layers" list optional}
+				{-selectFill "type of fill to be selected in session" "list of BRIDGE/EXTENSION/STAMP/FLOATING" list optional}
+				{-outData "Boolean Flag to output Fill Data for further processing" "" boolean optional}
+    {-outDataFile "File path for Fill Data csv file" "Path of CSV file" string optional}
+}
+<CMD> define_proc_arguments ProcessFills_fast -info {This procedure processes Fill types} -define_args {
+    {-fillInfo "Design Fill data" "" list required}
+				{-csvName "File path for Fill Data csv file" "Path of CSV file" string required}
+				{-selectFill "type of fill to be selected in session" "list of BRIDGE/EXTENSION/STAMP/FLOATING" list required}
+    {-output_data "Boolean Flag to output Fill Data for further processing" "" string required}
+}
+<CMD> define_proc_arguments FillQor_fast -info {This procedure extracts fill details from innovus db} -define_args {
+    {-layers "Fills Cleanup on which all layers" "list of Metal/Routing layers" list optional}
+				{-selectFill "type of fill to be selected in session" "list of BRIDGE/EXTENSION/STAMP/FLOATING" list optional}
+				{-outData "Boolean Flag to output Fill Data for further processing" "" boolean optional}
+    {-outDataFile "File path for Fill Data csv file" "Path of CSV file" string optional}
+}
+<CMD> define_proc_arguments ProcessFills_fast_stampOnly -info {This procedure processes Fill types} -define_args {
+    {-fillInfo "Design Fill data" "" list required}
+	
+}
+<CMD> define_proc_arguments FillQor_fast_stampOnly -info {This procedure extracts fill details from innovus db} -define_args {
+    {-layers "Fills Cleanup on which all layers" "list of Metal/Routing layers" list optional}
+}
+Sourcing file "scripts/power.tcl" ...
+<CMD> restoreDesign out/db/final.enc.dat cmac_top
+#% Begin load design ... (date=12/03 18:57:33, mem=1709.0M)
+Loading design 'cmac_top' saved by 'Innovus' '23.10-p003_1' on 'Thu Dec 3 18:56:09 2026'.
+% Begin Load MMMC data ... (date=12/03 18:57:34, mem=1714.4M)
+% End Load MMMC data ... (date=12/03 18:57:34, total cpu=0:00:00.1, real=0:00:00.0, peak res=1714.8M, current mem=1714.8M)
+rc_typ
+
+Loading LEF file /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/lef/gsclib045_tech.lef ...
+Set DBUPerIGU to M2 pitch 400.
+
+Loading LEF file /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/lef/gsclib045_macro.lef ...
+**WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/viewDefinition.tcl
+Reading libs_tt timing library '/vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP9'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP8'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP7'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP6'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP5'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP4'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP3'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP2'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP10'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+Read 489 cells in library 'slow_vdd1v0' 
+*** End library_loading (cpu=0.01min, real=0.02min, mem=45.5M, fe_cpu=0.23min, fe_real=0.63min, fe_mem=1693.9M) ***
+% Begin Load netlist data ... (date=12/03 18:57:35, mem=1737.4M)
+*** Begin netlist parsing (mem=1693.9M) ***
+Created 489 new cells from 1 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilogBinary netlist '/vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/cmac_top.v.bin'
+
+*** Memory Usage v#2 (Current mem = 1701.883M, initial mem = 828.926M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1701.9M) ***
+% End Load netlist data ... (date=12/03 18:57:35, total cpu=0:00:00.1, real=0:00:00.0, peak res=1749.7M, current mem=1749.7M)
+Set top cell to cmac_top.
+Hooked 489 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell cmac_top ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+** info: there are 677 modules.
+** info: there are 7353 stdCell insts.
+** info: there are 0 insts with no signal pins.
+
+*** Memory Usage v#2 (Current mem = 1753.797M, initial mem = 828.926M) ***
+*info: set bottom ioPad orient R0
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Loading preference file /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/gui.pref.tcl ...
+##  Process: 45            (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 45nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.1.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(-capFilterMode option of the setExtractRCMode) is 'relAndCoup' for all engines.
+	The accuracy mode for postRoute effortLevel low extraction will be set to 'high'.
+	Default value for EffortLevel(-effortLevel option of the setExtractRCMode) in postRoute extraction mode will be 'medium' if Quantus QRC technology file is specified else 'low'.
+**WARN: (IMPOPT-3602):	The specified path group name tdgp_reg2reg_default is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <high> specified for tdgp_reg2reg_default path_group
+Slack adjustment of -0 applied on tdgp_reg2reg_default path_group
+**WARN: (IMPTCM-77):	Option "-drouteStartIteration" for command setNanoRouteMode is obsolete and will be removed in a future release. The obsolete option still works in this release but to avoid this warning and to ensure compatibility with future releases, remove the obsolete option from your script.
+AAE_INFO: switching setDelayCal -siAware from false to true ...
+AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+Change floorplan default-technical-site to 'CoreSite'.
+*Info: initialize multi-corner CTS.
+Total number of combinational cells: 318
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 9
+List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 CLKINVX4 CLKINVX3 CLKINVX6 CLKINVX8 INVX1 INVX2 INVX12 INVX16 INVX20 INVXL INVX3 INVX4 INVX6 INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+% Begin Load MMMC data post ... (date=12/03 18:57:35, mem=2081.8M)
+% End Load MMMC data post ... (date=12/03 18:57:35, total cpu=0:00:00.0, real=0:00:00.0, peak res=2081.8M, current mem=2081.8M)
+Reading floorplan file - /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/cmac_top.fp.gz (mem = 2037.8M).
+% Begin Load floorplan data ... (date=12/03 18:57:35, mem=2082.4M)
+*info: reset 10347 existing net BottomPreferredLayer and AvoidDetour
+Deleting old partition specification.
+Set FPlanBox to (0 0 379600 378860)
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+ ... processed partition successfully.
+Reading binary special route file /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/cmac_top.fp.spr.gz (Created by Innovus v23.10-p003_1 on Thu Dec  3 18:56:08 2026, version: 1)
+Convert 0 swires and 0 svias from compressed groups
+20 swires and 60 svias were compressed
+20 swires and 44 svias were decompressed from small or sparse groups
+Ending "Read special route file" (total cpu=0:00:00.0, real=0:00:00.0, peak res=2084.1M, current mem=2084.1M)
+There are 104 nets with weight being set
+There are 104 nets with bottomPreferredRoutingLayer being set
+There are 104 nets with avoidDetour being set
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+% End Load floorplan data ... (date=12/03 18:57:36, total cpu=0:00:00.1, real=0:00:00.0, peak res=2084.8M, current mem=2084.8M)
+% Begin Load SymbolTable ... (date=12/03 18:57:36, mem=2085.0M)
+Reading congestion map file /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/cmac_top.route.congmap.gz ...
+Suppress "**WARN ..." messages.
+Un-suppress "**WARN ..." messages.
+% End Load SymbolTable ... (date=12/03 18:57:37, total cpu=0:00:00.0, real=0:00:01.0, peak res=2086.9M, current mem=2086.9M)
+Loading place ...
+% Begin Load placement data ... (date=12/03 18:57:37, mem=2086.9M)
+Reading placement file - /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/cmac_top.place.gz.
+** Reading stdCellPlacement_binary (Created by Innovus v23.10-p003_1 on Thu Dec  3 18:56:08 2026, version# 2) ...
+Read Views for adaptive view pruning ...
+Read 0 views from Binary DB for adaptive view pruning
+*** applyConnectGlobalNets disabled.
+*** Completed restorePlace (cpu=0:00:00.0 real=0:00:00.0 mem=2041.8M) ***
+Total net length = 1.254e+05 (6.583e+04 5.953e+04) (ext = 6.120e+03)
+% End Load placement data ... (date=12/03 18:57:37, total cpu=0:00:00.1, real=0:00:00.0, peak res=2089.5M, current mem=2089.5M)
+Reading PG file /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/cmac_top.pg.gz, version#2, (Created by Innovus v23.10-p003_1 on       Thu Dec  3 18:56:08 2026)
+*** Completed restorePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=2038.8M) ***
+% Begin Load routing data ... (date=12/03 18:57:37, mem=2090.1M)
+Reading routing file - /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/cmac_top.route.gz.
+Reading Innovus routing data (Created by Innovus v23.10-p003_1 on Thu Dec  3 18:56:08 2026 Format: 23.1) ...
+*** Total 9553 nets are successfully restored.
+*** Completed restoreRoute (cpu=0:00:00.0 real=0:00:00.0 mem=2047.8M) ***
+% End Load routing data ... (date=12/03 18:57:37, total cpu=0:00:00.1, real=0:00:00.0, peak res=2100.5M, current mem=2100.5M)
+TAT_INFO: ::restoreCongMap REAL = 0 : CPU = 0 : MEM = 0.
+Reading property file /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/cmac_top.prop
+*** Completed restoreProperty (cpu=0:00:00.0 real=0:00:01.0 mem=2051.8M) ***
+Reading dirtyarea snapshot file /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/cmac_top.db.da.gz (Create by Innovus v23.10-p003_1 on Thu Dec  3 18:56:08 2026, version: 7).
+Loading preRoute extraction data from directory '/vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/extraction/' ...
+Extraction setup Started for TopCell cmac_top 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For postRoute extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Reading layer map file '/vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/misc/qrc.layermap'.
+**ERROR: (IMPEXT-1240):	No leftech map for via LEF layer 'Cont' in layermap File '/vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/misc/qrc.layermap'.
+**ERROR: (IMPEXT-1240):	No leftech map for via LEF layer 'Bondpad' in layermap File '/vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/misc/qrc.layermap'.
+**ERROR: (IMPEXT-1243):	Some of LEF names mapping are missing in technology file /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/mmmc/rc_typ/qrcTechFile. Provide complete mapping information in layermap file '/vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/misc/qrc.layermap'.
+Generating auto layer map file.
+Loading preRoute extracted patterns from file '/vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/cmac_top.techData.gz' ...
+Completed (cpu: 0:00:00.4 real: 0:00:00.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: view_tt
+    RC-Corner Name        : rc_typ
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 125 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/mmmc/rc_typ/qrcTechFile'
+Initializing multi-corner resistance tables ...
+Default value for postRoute extraction mode's effortLevel (-effortLevel option of setExtractRCMode) changed to 'medium'.
+dc_tt
+Start generating vias ..
+#Skip building auto via since it is not turned on.
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Via generation completed.
+% Begin Load power constraints ... (date=12/03 18:57:39, mem=2152.1M)
+'set_default_switching_activity' finished successfully.
+% End Load power constraints ... (date=12/03 18:57:39, total cpu=0:00:00.1, real=0:00:01.0, peak res=2159.1M, current mem=2159.1M)
+dc_tt
+% Begin load AAE data ... (date=12/03 18:57:40, mem=2175.0M)
+**WARN: (IMPESI-3505):	setDelayCalMode -eng_enablePrePlacedFlow false (default=false) will be obsoleted along with its sgs2set equivalent.  This parameter will continue to be supported in the current release, but will be removed in the next major release of the software.
+AAE DB initialization (MEM=2146.85 CPU=0:00:00.0 REAL=0:00:00.0) 
+% End load AAE data ... (date=12/03 18:57:40, total cpu=0:00:00.4, real=0:00:00.0, peak res=2182.1M, current mem=2182.1M)
+Restoring CCOpt config...
+  Extracting original clock gating for clk...
+    clock_tree clk contains 1136 sinks and 84 clock gates.
+  Extracting original clock gating for clk done.
+  The skew group clk/func was created. It contains 1136 sinks and 1 sources.
+  The skew group clk/func was created. It contains 1136 sinks and 1 sources.
+Restoring CCOpt config done.
+Total number of combinational cells: 318
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 9
+List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 CLKINVX4 CLKINVX3 CLKINVX6 CLKINVX8 INVX1 INVX2 INVX12 INVX16 INVX20 INVXL INVX3 INVX4 INVX6 INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+**WARN: (IMPCTE-107):	The following globals have been obsoleted since version . They will be removed in the next release. 
+timing_aocv_enable_gba_combine_launch_capture
+timing_enable_backward_compatible_latch_thru_mt_mode
+timing_enable_separate_device_slew_effect_sensitivities
+#% End load design ... (date=12/03 18:57:40, total cpu=0:00:04.2, real=0:00:07.0, peak res=2200.3M, current mem=2187.3M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-200            1  Pin '%s' in macro '%s' has no ANTENNAGAT...
+WARNING   IMPFP-3961           4  The techSite '%s' has no related standar...
+ERROR     IMPEXT-1240          2  No leftech map for via LEF layer '%s' in...
+ERROR     IMPEXT-1243          1  Some of LEF names mapping are missing in...
+WARNING   IMPESI-3505          1  setDelayCalMode -eng_%s (default=%s) wil...
+WARNING   IMPOPT-3602          1  The specified path group name %s is not ...
+WARNING   IMPCTE-107           1  The following globals have been obsolete...
+WARNING   IMPTCM-77            1  Option "%s" for command %s is obsolete a...
+WARNING   TECHLIB-302         10  No function defined for cell '%s'. The c...
+*** Message Summary: 19 warning(s), 3 error(s)
+
+<CMD> set_power_analysis_mode -method static -analysis_view view_tt
+** WARN:  (VOLTUS_POWR-3212): The 'set_power_analysis_mode -leakage_power_view |-dynamic_power_view|-analysis_view' will be obsolete in 18.20 release. Use 'set_analysis_view -leakage <> | -dynamic <>' to set leakage and dynamic power views.
+
+<CMD> read_activity_file -reset
+<CMD> read_activity_file -format VCD -scope tb_cmac/dut out/cmac_gls.vcd
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: cmac_top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: cmac_top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+clk(166.667MHz) Parsing VCD file out/cmac_gls.vcd
+
+Starting Reading VCD variables
+2026-Dec-03 18:57:41 (2026-Dec-03 23:57:41 GMT)
+2026-Dec-03 18:57:41 (2026-Dec-03 23:57:41 GMT): 10%
+2026-Dec-03 18:57:41 (2026-Dec-03 23:57:41 GMT): 20%
+2026-Dec-03 18:57:41 (2026-Dec-03 23:57:41 GMT): 30%
+2026-Dec-03 18:57:41 (2026-Dec-03 23:57:41 GMT): 40%
+2026-Dec-03 18:57:41 (2026-Dec-03 23:57:41 GMT): 50%
+2026-Dec-03 18:57:41 (2026-Dec-03 23:57:41 GMT): 60%
+2026-Dec-03 18:57:41 (2026-Dec-03 23:57:41 GMT): 70%
+2026-Dec-03 18:57:41 (2026-Dec-03 23:57:41 GMT): 80%
+2026-Dec-03 18:57:41 (2026-Dec-03 23:57:41 GMT): 90%
+
+Finished Reading VCD variables
+2026-Dec-03 18:57:41 (2026-Dec-03 23:57:41 GMT)
+   
+The vcd command required:
+   		2.15 user, 0.33 system, and 2.35 real seconds
+
+   Total number of value changes: 10330078.
+
+   Total simulation time: 1.9305e-05s.
+
+   With this vcd command,  10310980 value changes and 1.9194e-05 second
+simulation time were counted for power consumption calculation.
+
+  Filename (activity)                    : out/cmac_gls.vcd
+  Names in file that matched to design   : 36109/50108
+  Annotation coverage for this file
+   (Unique nets matched/Total nets)       : 9551/9551 = 100%
+
+  13999 nets were found in the VCD file(s) but were not in
+  the design.  These nets are not reported because
+  'set_power_analysis_mode' -report_missing_nets' is set to false
+(default).
+
+  Total annotation coverage for all files of type VCD: 9551/9551 = 100%
+  Percent of VCD annotated nets with zero toggles: 102/9551 = 1.06795%
+
+'read_activity_file' finished successfully.
+<CMD> propagate_activity
+AAE_INFO: opIsDesignInPostRouteState() is 1
+AAE_INFO: resetNetProps viewIdx 0 
+Starting SI iteration 1 using Infinite Timing Windows
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: cmac_top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+Extraction called for design 'cmac_top' of instances=13410 and nets=10347 using extraction engine 'postRoute' at effort level 'signoff' .
+rc_typ
+
+
+  Cadence Quantus Extraction - 64-bit Parasitic Extractor - Version
+22.1.1-s215 Mon Nov 20 10:19:54 PST 2023
+---------------------------------------------------------------------------------------------------------------
+                                  Copyright 2023 Cadence Design Systems,
+Inc.
+
+
+
+INFO (EXTQRCXLOG-128) : Quantus command line:
+ Started at: 2026-Dec-03 18:57:44 (2026-Dec-03 23:57:44 GMT)
+ Executable:
+/vast/projects/radway/cad-tools/cadence/installs/DDI231/INNOVUS231/tools.lnx86/extraction/bin/64bit/qrc
+ Options:     -cmd
+/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/qrc.cmd
+/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/qrc.def.gz
+ Current working directory:
+/vast/projects/radway/ese-5700-fall/djindal/project2
+
+
+INFO (EXTQRCXLOG-103) : The Command File Options for the current Quantus run are as follows:
+
+extract \
+	 -selection "all" \
+	 -type "rc_coupled"
+extraction_setup \
+	 -promote_pin_pad "LOGICAL" \
+	 -technology_layer_map \
+		"Poly  poly_conn  " \
+		"Metal1  metal1_conn  " \
+		"Via1  Via1  " \
+		"Metal2  metal2_conn  " \
+		"Via2  Via2  " \
+		"Metal3  metal3_conn  " \
+		"Via3  Via3  " \
+		"Metal4  metal4_conn  " \
+		"Via4  Via4  " \
+		"Metal5  metal5_conn  " \
+		"Via5  Via5  " \
+		"Metal6  metal6_conn  " \
+		"Via6  Via6  " \
+		"Metal7  metal7_conn  " \
+		"Via7  Via7  " \
+		"Metal8  metal8_conn  " \
+		"Via8  Via8  " \
+		"Metal9  metal9_conn  " \
+		"Via9  Via9  " \
+		"Metal10  metal10_conn  " \
+		"Metal11  metal11_conn  " \
+		"Via10  via10_cap  "
+filter_coupling_cap \
+	 -cap_filtering_mode "absolute_and_relative" \
+	 -coupling_cap_threshold_absolute 0.1 \
+	 -coupling_cap_threshold_relative 1.0 \
+	 -total_cap_threshold 0.0
+input_db -type def \
+	 -lef_file_list_file "/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/qrc.leflist"
+log_file \
+	 -dump_options true \
+	 -file_name "qrc_4172934_20261203_18:57:43_533.log"
+output_db -type spef \
+	 -short_incomplete_net_pins true \
+	 -subtype "STANDARD"
+output_setup \
+	 -compressed true \
+	 -directory_name "/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy" \
+	 -file_name "cmac_top" \
+	 -temporary_directory_name "/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy"
+process_technology \
+	 -technology_corner \
+		"rc_typ" \
+	 -technology_library_file "/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/_qrc_techlib.defs" \
+	 -technology_name "_qrc_tech_" \
+	 -temperature \
+		"125"
+
+
+
+sh: /usr/bin/mpstat: No such file or directory
+
+INFO (EXTGRMP-102) : Starting at 2026-Dec-03 18:57:44 (2026-Dec-03 23:57:44 GMT) on host
+epyc-2-12 with pid 4177698.
+Running binary as: 
+ /vast/projects/radway/cad-tools/cadence/installs/DDI231/INNOVUS231/tools.lnx86/extraction/bin/64bit/qrc
+-cmd
+/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/qrc.cmd
+/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/qrc.def.gz
+ 
+
+WARNING (EXTGRMP-414) : No GDSII/OASIS file is specified. Setting graybox type as LEF_OBSTRUCTION.
+
+INFO (EXTGRMP-142) : Command line arguments:
+"-cmd"
+"/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/qrc.cmd"
+"/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/qrc.def.gz"
+
+INFO (EXTGRMP-143) : Option extraction_setup -copy_port_to_obs = "true"
+
+INFO (EXTGRMP-143) : Option log_file = "qrc_4172934_20261203_18:57:43_533.log"
+
+INFO (EXTGRMP-143) : Option log_file -message_config_file = ""
+
+INFO (EXTGRMP-143) : Option log_file -max_error_messages = "100"
+
+INFO (EXTGRMP-143) : Option log_file -max_warning_messages = "10"
+
+INFO (EXTGRMP-143) : Option log_file -max_info_messages = "1000"
+
+INFO (EXTGRMP-143) : Option process_technology -technology_name = ""
+
+INFO (EXTGRMP-143) : Option EM_techname = ""
+
+INFO (EXTGRMP-143) : Option process_technology -EM_WEE_clamping_factor = "0.7"
+
+INFO (EXTGRMP-143) : Option input_db -libgen_library_name = ""
+
+INFO (EXTGRMP-143) : Option oa_default_rule_name = ""
+
+INFO (EXTGRMP-143) : Option graybox -type = "obs"
+
+INFO (EXTGRMP-143) : Option graybox -use_macro_density = "false"
+
+INFO (EXTGRMP-143) : Option comp_prealloc = "0"
+
+INFO (EXTGRMP-143) : Option net_prealloc = "0"
+
+INFO (EXTGRMP-143) : Option output_setup -directory_name =
+"/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy"
+
+INFO (EXTGRMP-143) : Option output_db -units = "micron"
+
+INFO (EXTGRMP-143) : Option user_comment = ""
+
+INFO (EXTGRMP-143) : Option output_cache_directory_name =
+"/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/.qrctemp"
+
+INFO (EXTGRMP-143) : Option keep_temporary_files = "false"
+
+INFO (EXTGRMP-143) : Option output_density_tiles = "false"
+
+INFO (EXTGRMP-143) : Option output_setup -file_name = "cmac_top"
+
+INFO (EXTGRMP-143) : Option output_db -type spef -predefined_spef_cells_file = ""
+
+INFO (EXTGRMP-143) : Option parasitic_reduction -enable_reduction = "false"
+
+INFO (EXTGRMP-143) : Option debug_log = "false"
+
+INFO (EXTGRMP-143) : Option output_db -type spef -subtype = "generic"
+
+INFO (EXTGRMP-143) : Option output_db -type dspf -subtype = "none"
+
+INFO (EXTGRMP-143) : Option output_sstorm_db_name = ""
+
+INFO (EXTGRMP-143) : Option netlist_output = "none"
+
+INFO (EXTGRMP-143) : Option output_db -type coupling_cap_reports = "false"
+
+INFO (EXTGRMP-143) : Option output_db -type rcdb = "false"
+
+INFO (EXTGRMP-143) : Option output_db -hierarchy_delimiter = "/"
+
+INFO (EXTGRMP-143) : Option output_db -busbit_delimiter = "[]"
+
+INFO (EXTGRMP-143) : Option output_db -pin_delimiter = ":"
+
+INFO (EXTGRMP-143) : Option output_db -output_incomplete_nets_type = "no_pin one_pin
+disconnected_pin multiple_partitions floating_resistors"
+
+INFO (EXTGRMP-143) : Option truncate_regular_wires = "false"
+
+INFO (EXTGRMP-143) : Option extraction_setup -layout_scale = "1.0"
+
+INFO (EXTGRMP-143) : Option output_setup -file_max_size = "9223372036854775807"
+
+INFO (EXTGRMP-143) : Option log_file -dump_options = "true"
+
+INFO (EXTGRMP-143) : Option short_incomplete_net_pins = "true"
+
+INFO (EXTGRMP-143) : Option promote_incomplete_net_pins = "true"
+
+INFO (EXTGRMP-143) : Option output_db -output_incomplete_nets = "true"
+
+INFO (EXTGRMP-143) : Option output_db -output_unrouted_nets = "false"
+
+INFO (EXTGRMP-143) : Option output_db -escape_special_characters = "true"
+
+INFO (EXTGRMP-143) : Option lumped_cc_threshold = "0.0"
+
+INFO (EXTGRMP-143) : Option parasitic_reduction -max_frequency = "1.0e+08"
+
+INFO (EXTGRMP-143) : Option output_setup -compressed = "true"
+
+INFO (EXTGRMP-143) : Option max_resistor_length = "100.0"
+
+INFO (EXTGRMP-143) : Option promote_feedthru_ports = "none"
+
+INFO (EXTGRMP-143) : Option promote_instance_ports = "none"
+
+INFO (EXTGRMP-143) : Option output_promoted_feedthrus = "false"
+
+INFO (EXTGRMP-143) : Option output_unconnected_pins = "false"
+
+INFO (EXTGRMP-143) : Option remove_floating_metals = "false"
+
+INFO (EXTGRMP-143) : Option promote_pin_pad = "logical"
+
+INFO (EXTGRMP-143) : Option eco_compatible_mode = "false"
+
+INFO (EXTGRMP-143) : Option output setup   -max_message_in_shorts_file = "100"
+
+INFO (EXTGRMP-143) : Option cap_mode_2915 = "true"
+
+INFO (EXTGRMP-143) : Option quickcap_file = "false"
+
+INFO (EXTGRMP-143) : Option ict_file = "process.ict"
+
+INFO (EXTGRMP-143) : Option quickcap_netfile = "qapi.net"
+
+INFO (EXTGRMP-143) : Option lefcap_output = "false"
+
+INFO (EXTGRMP-143) : Option lefcap_scale = "1.25"
+
+INFO (EXTGRMP-143) : Option lefres_output = "false"
+
+INFO (EXTGRMP-143) : Option kfactor_file = ""
+
+INFO (EXTGRMP-143) : Option total_c_threshold = "0"
+
+INFO (EXTGRMP-143) : Option relative_c_threshold = "1"
+
+INFO (EXTGRMP-143) : Option output_cap_filtering_mode = "relative_and_coupling"
+
+INFO (EXTGRMP-143) : Option cap_mode = "default"
+
+INFO (EXTGRMP-143) : Option parallel_options = ""
+
+INFO (EXTGRMP-143) : Option load_optimized_views = "true"
+
+INFO (EXTGRMP-143) : Option enable_metal_fill_effects = "true"
+
+INFO (EXTGRMP-143) : Option metal_fill -enable_advanced_virtual_fill = "false"
+
+INFO (EXTGRMP-143) : Option metal_fill -type = "floating"
+
+INFO (EXTGRMP-143) : Option vmf_metal_scheme_file = ""
+
+INFO (EXTGRMP-143) : Option vmf_rule_file = ""
+
+INFO (EXTGRMP-143) : Option extraction_setup -ignore_conn_to_bump = "true"
+
+INFO (EXTGRMP-143) : Option extraction_setup -lic_queue = "0"
+
+INFO (EXTGRMP-143) : Option extraction_setup -cerebrus_license_only = "false"
+
+INFO (EXTGRMP-143) : Option input_db -type metal_fill -gds_file = ""
+
+INFO (EXTGRMP-143) : Option density_check_method = "none"
+
+INFO (EXTGRMP-143) : Option process_technology -technology_corner = "rc_typ"
+
+INFO (EXTGRMP-143) : Option process_technology -EM_technology_corner = ""
+
+INFO (EXTGRMP-143) : Option process_technology -temperature = "125"
+
+INFO (EXTGRMP-143) : Option promote_gray_data_pins = "false"
+
+INFO (EXTGRMP-143) : Option extraction_setup -enable_layer_bias = "false"
+
+INFO (EXTGRMP-143) : Option output_db -map_eeq_to_master = "false"
+
+INFO (EXTGRMP-143) : Option output_db -match_res_cap = "false"
+
+INFO (EXTGRMP-143) : Option merge_tile_boundary_data = "true"
+
+INFO (EXTGRMP-143) : Option coupling_c_threshold = "0.1"
+
+INFO (EXTGRMP-143) : Option use_icecaps_models_only = "false"
+
+INFO (EXTGRMP-143) : Option output_db -type spef -use_name_map = "true"
+
+INFO (EXTGRMP-143) : Option output_db -type spef -name_map_start_index = "0"
+
+INFO (EXTGRMP-143) : Option distributed_processing -timeout = "300"
+
+INFO (EXTGRMP-143) : Option distributed_processing -num_of_trials = "0"
+
+INFO (EXTGRMP-143) : Option output_db -type dspf -add_cap_prefix = "false"
+
+INFO (EXTGRMP-143) : Option output_db -type oa = "false"
+
+INFO (EXTGRMP-143) : Option oa_analysis_point = "default"
+
+INFO (EXTGRMP-143) : Option extraction_setup -enable_sensitivity_extraction = "false"
+
+INFO (EXTGRMP-143) : Option report_details = "false"
+
+INFO (EXTGRMP-143) : Option input_db -type metal_fill -offset_x = "0.0"
+
+INFO (EXTGRMP-143) : Option input_db -type metal_fill -offset_y = "0.0"
+
+INFO (EXTGRMP-143) : Option extraction_setup -ignore_pushdown_blockages = "false"
+
+INFO (EXTGRMP-143) : Option output_setup -compress_temporary_files = "true"
+
+INFO (EXTGRMP-143) : Option strong_gray_debug = "false"
+
+INFO (EXTGRMP-143) : Option output_db -disable_instances = "true"
+
+INFO (EXTGRMP-143) : Option output_db -disable_subnodes = "true"
+
+INFO (EXTGRMP-143) : Option output_db -type coupling_cap_reports -dump_erosion_info = ""
+
+INFO (EXTGRMP-143) : Option output_db -include_parasitic_res_width_drawn = "true"
+
+INFO (EXTGRMP-143) : Option output_db -include_parasitic_res_parameters_unscaled = "false"
+
+INFO (EXTGRMP-143) : Option enable_active_fill_via_processing = "false"
+
+INFO (EXTGRMP-143) : Option output_db -add_explicit_vias = "false"
+
+INFO (EXTGRMP-143) : Option output_db -include_parasitic_cap_layers = "false"
+
+INFO (EXTGRMP-143) : Option capacitance -ground_net = "0"
+
+INFO (EXTGRMP-143) : Option output_db -include_parasitic_res_temp_coeff = "false"
+
+INFO (EXTGRMP-143) : Option output_setup -write_coupled_decoupled_files = "false"
+
+INFO (EXTGRMP-143) : Option capacitance_coupling = "default"
+
+INFO (EXTGRMP-143) : Option extraction_setup -gds_top_cell = ""
+
+INFO (EXTGRMP-143) : Option input_db -directory_name = ""
+
+INFO (EXTGRMP-143) : Option binary_input = "false"
+
+INFO (EXTGRMP-143) : Option binary_output = "false"
+
+INFO (EXTGRMP-143) : Option output_setup -enable_ieee_sensitivity = "false"
+
+INFO (EXTGRMP-143) : Option input_db -bump_map_file = ""
+
+INFO (EXTGRMP-143) : Option extraction_setup -enable_bump_instance = "false"
+
+INFO (EXTGRMP-143) : Option extraction_setup -enable_tsv_instance = "false"
+
+INFO (EXTGRMP-143) : Option extraction_setup -enable_TSV_STA_Cc_model = "false"
+
+INFO (EXTGRMP-143) : Option extraction_setup -stitch_bump_model = "false"
+
+INFO (EXTGRMP-143) : Option extraction_setup -stitch_tsv_model = "none"
+
+INFO (EXTGRMP-143) : Option enable_eco_mode = "false"
+
+INFO (EXTGRMP-143) : Option eco_file = ""
+
+INFO (EXTGRMP-143) : Option override_eco_reference = "true"
+
+INFO (EXTGRMP-143) : Option analysis_mode = "timing"
+
+INFO (EXTGRMP-143) : Option use_lef_for_hierarchical_def = "false"
+
+INFO (EXTGRMP-143) : Option enable_ws_r_scaling = "false"
+
+INFO (EXTGRMP-143) : Option include_gate_forming_layers = "false"
+
+INFO (EXTGRMP-143) : Option log_file -strict_error_reporting = "false"
+
+INFO (EXTGRMP-143) : Option log_file -report_outside_die_area_object = "false"
+
+INFO (EXTGRMP-143) : Option report_outside_diearea_object_error_limit = "1"
+
+INFO (EXTGRMP-143) : Option change_overhang_direction = "false"
+
+INFO (EXTGRMP-143) : Option ubump_subckt_file = ""
+
+INFO (EXTGRMP-143) : Option tsv_subckt_file = ""
+
+INFO (EXTGRMP-143) : Option output_setup -write_drc_violations = "false"
+
+INFO (EXTGRMP-143) : Option log_file -max_drc_messages = "1000"
+
+INFO (EXTGRMP-143) : Option keep_ftv_terms = "false"
+
+INFO (EXTGRMP-143) : Option write_ftv_nets = "false"
+
+INFO (EXTGRMP-143) : Option LEF files =
+"/vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/lef/gsclib045_tech.lef
+/vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/lef/gsclib045_macro.lef"
+
+INFO (EXTGRMP-143) : Option DEF files =
+"/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/qrc.def.gz"
+
+INFO (EXTGRMP-143) : Option GDSII files = ""
+
+INFO (EXTGRMP-143) : Option GDSII/RDL files = ""
+
+INFO (EXTGRMP-143) : Option SPICE files = ""
+
+INFO (EXTGRMP-143) : Option DENSITY cells = ""
+
+INFO (EXTGRMP-143) : Option stitch bump cells = ""
+
+INFO (EXTGRMP-143) : Option ignored macros = ""
+
+INFO (EXTGRMP-143) : Option black macros = ""
+
+INFO (EXTGRMP-156) : Layer mappings from the command file.
+Poly --> poly_conn
+Metal1 --> metal1_conn
+Via1 --> Via1
+Metal2 --> metal2_conn
+Via2 --> Via2
+Metal3 --> metal3_conn
+Via3 --> Via3
+Metal4 --> metal4_conn
+Via4 --> Via4
+Metal5 --> metal5_conn
+Via5 --> Via5
+Metal6 --> metal6_conn
+Via6 --> Via6
+Metal7 --> metal7_conn
+Via7 --> Via7
+Metal8 --> metal8_conn
+Via8 --> Via8
+Metal9 --> metal9_conn
+Via9 --> Via9
+Metal10 --> metal10_conn
+Metal11 --> metal11_conn
+Via10 --> via10_cap
+
+INFO (EXTGRMP-276) : Gds/Oasis Layer Map settings were not specified.
+
+INFO (EXTGRMP-548) : Gds/Oasis Fill layer Map settings were not specified.
+
+INFO (EXTGRMP-550) : Gds/Oasis Active Fill layer Map settings were not specified.
+
+INFO (EXTGRMP-562) : HPB layer settings were not specified.
+
+INFO (EXTGRMP-828) : Gds/Oasis InfoGds layer Map settings were not specified.
+
+INFO (EXTGRMP-623) : Background density layer mappings were not specified.
+
+INFO (EXTGRMP-144) : There were no layer bias commands for R values.
+
+INFO (EXTGRMP-147) : Layer bias settings for C values were not specified.
+
+INFO (EXTGRMP-149) : Lefcap area scale settings were not specified.
+
+INFO (EXTGRMP-153) : Lefcap edge scale settings were not specified.
+
+INFO (EXTGRMP-151) : Parameter name settings were not specified.
+
+INFO (EXTGRMP-260) : Layer cluster settings were not specified.
+
+INFO (EXTHPY-253) : Extraction started at Thu Dec  3 18:57:44 2026.
+
+INFO (EXTHPY-232) : Preprocessing stage started at Thu Dec  3 18:57:44 2026.
+
+INFO (EXTGRMP-103) : Local job on epyc-2-12 obtained for resource 0 with 2 cores at 2026-Dec-03
+18:57:44 (2026-Dec-03 23:57:44 GMT); 
+
+WARNING (EXTGRMP-103) : Maximum size of the process stack (stacksize) on host epyc-2-12 is 3244294144 bytes. Set it to a large value, preferably unlimited, to avoid any unexpected issues.
+
+
+INFO (EXTGRMP-205) : Reading DEF file: /tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/qrc.def.gz
+
+INFO (EXTGRMP-336) : Reading technology data and cell definitions from LEF file:
+
+INFO (EXTGRMP-338) : /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/lef/gsclib045_tech.lef
+
+WARNING (EXTGRMP-330) : LEF layer "PWdummy" is not mapped with any tech file layer. Ignoring its definition. 
+An error will be issued if its definition is required.
+
+WARNING (EXTGRMP-605) : Layer "PWdummy" will not be extracted and will be ignored.
+
+WARNING (EXTGRMP-330) : LEF layer "Nwell" is not mapped with any tech file layer. Ignoring its definition. 
+An error will be issued if its definition is required.
+
+WARNING (EXTGRMP-605) : Layer "Nwell" will not be extracted and will be ignored.
+
+WARNING (EXTGRMP-605) : Layer "Oxide" will not be extracted and will be ignored.
+
+WARNING (EXTGRMP-605) : Layer "Poly" will not be extracted and will be ignored.
+
+WARNING (EXTGRMP-330) : LEF layer "Cont" is not mapped with any tech file layer. Ignoring its definition. 
+An error will be issued if its definition is required.
+
+INFO (EXTGRMP-338) : /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/lef/gsclib045_macro.lef
+
+INFO (EXTGRMP-195) : Reading VIAS section.
+
+INFO (EXTGRMP-195) : Reading COMPONENTS section.
+
+INFO (EXTGRMP-195) : Reading PINS section.
+
+INFO (EXTGRMP-195) : Reading NETS section.
+
+INFO (EXTGRMP-195) : Reading SPECIALNETS section.
+
+WARNING (EXTGRMP-330) : LEF layer "Bondpad" is not mapped with any tech file layer. Ignoring its definition. 
+An error will be issued if its definition is required.
+
+WARNING (EXTGRMP-184) : Gray-box mode -type lef_obstruction was selected for extraction, but 68 macro definitions did not include any obstruction data in LEF. The first 10 macros are:
+ ANTENNA CLKINVX1 CLKINVX12 CLKINVX16 CLKINVX2 CLKINVX20 CLKINVX3 CLKINVX4 CLKINVX6 CLKINVX8
+Check the library inputs and log files from library setup to determine whether there is a problem.
+
+INFO (EXTGRMP-248) : METAL FILL data is not available in DEF file.
+
+INFO (EXTGRMP-292) : Checking Command/Tech/License Files.
+
+INFO (EXTGRMP-802) : Summary of license(s) checkout :
+	1 of QTS300, 1 of QTS310
+
+INFO (EXTGRMP-281) : Manufacturing Data Information :- 
+  DEF/GDS/OASIS/LEF file 
+    does NOT contain MetalFill data. 
+  Techfile  
+    does     contain WEE data.     
+    does     contain Erosion data t=f( density ,width) 
+    does NOT contain R(w) data.    
+    does NOT contain R(w, s) data.  
+    does NOT contain TC(w) data.    
+    does     contain T/B enlargement data. 
+    does     contain Floating Metal Fill models. 
+    does NOT contain WBE data.
+
+INFO (EXTGRMP-613) : Turbo Reduction is now turned on by default.
+
+INFO (EXTGRMP-294) : RCs effects computed for this session include :- 
+ MetalFill        : OFF 
+ WEE Effects      : rc 
+ Erosion Effects  : Rule-Based Erosion Table: rc t=f(density,width) 
+ T/B Enlargements : ON 
+ R(w) Effects     : n/a 
+ R(w,s) Effects   : n/a 
+ TC(w) Effects    : n/a 
+Some effects indicate n/a because of non-availability of relevant input data (or) requested to be off.
+
+INFO (EXTGRMP-207) : Reading DEF file completed successfully.
+
+INFO (EXTGRMP-211) : Reading geometric data from DEF file:
+/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/qrc.def.gz
+
+INFO (EXTSNZ-156) :    1%
+
+INFO (EXTSNZ-156) :    2%
+
+INFO (EXTSNZ-156) :    3%
+
+INFO (EXTSNZ-156) :    4%
+
+INFO (EXTSNZ-156) :    5%
+
+INFO (EXTSNZ-156) :    6%
+
+INFO (EXTSNZ-156) :    7%
+
+INFO (EXTSNZ-156) :    8%
+
+INFO (EXTSNZ-156) :    9%
+
+INFO (EXTSNZ-156) :    10%
+
+INFO (EXTSNZ-156) :    11%
+
+INFO (EXTSNZ-156) :    12%
+
+INFO (EXTSNZ-156) :    13%
+
+INFO (EXTSNZ-156) :    14%
+
+INFO (EXTSNZ-156) :    15%
+
+INFO (EXTSNZ-156) :    16%
+
+INFO (EXTSNZ-156) :    17%
+
+INFO (EXTSNZ-156) :    18%
+
+INFO (EXTSNZ-156) :    19%
+
+INFO (EXTSNZ-156) :    20%
+
+INFO (EXTSNZ-156) :    21%
+
+INFO (EXTSNZ-156) :    22%
+
+INFO (EXTSNZ-156) :    23%
+
+INFO (EXTSNZ-156) :    24%
+
+INFO (EXTSNZ-156) :    25%
+
+INFO (EXTSNZ-156) :    26%
+
+INFO (EXTSNZ-156) :    27%
+
+INFO (EXTSNZ-156) :    28%
+
+INFO (EXTSNZ-156) :    29%
+
+INFO (EXTSNZ-156) :    30%
+
+INFO (EXTSNZ-156) :    31%
+
+INFO (EXTSNZ-156) :    32%
+
+INFO (EXTSNZ-156) :    33%
+
+INFO (EXTSNZ-156) :    34%
+
+INFO (EXTSNZ-156) :    35%
+
+INFO (EXTSNZ-156) :    36%
+
+INFO (EXTSNZ-156) :    37%
+
+INFO (EXTSNZ-156) :    38%
+
+INFO (EXTSNZ-156) :    39%
+
+INFO (EXTSNZ-156) :    40%
+
+INFO (EXTSNZ-156) :    41%
+
+INFO (EXTSNZ-156) :    42%
+
+INFO (EXTSNZ-156) :    43%
+
+INFO (EXTSNZ-156) :    44%
+
+INFO (EXTSNZ-156) :    45%
+
+INFO (EXTSNZ-156) :    46%
+
+INFO (EXTSNZ-156) :    47%
+
+INFO (EXTSNZ-156) :    48%
+
+INFO (EXTSNZ-156) :    49%
+
+INFO (EXTSNZ-156) :    50%
+
+INFO (EXTSNZ-156) :    51%
+
+INFO (EXTSNZ-156) :    52%
+
+INFO (EXTSNZ-156) :    53%
+
+INFO (EXTSNZ-156) :    54%
+
+INFO (EXTSNZ-156) :    55%
+
+INFO (EXTSNZ-156) :    56%
+
+INFO (EXTSNZ-156) :    57%
+
+INFO (EXTSNZ-156) :    58%
+
+INFO (EXTSNZ-156) :    59%
+
+INFO (EXTSNZ-156) :    60%
+
+INFO (EXTSNZ-156) :    61%
+
+INFO (EXTSNZ-156) :    62%
+
+INFO (EXTSNZ-156) :    63%
+
+INFO (EXTSNZ-156) :    64%
+
+INFO (EXTSNZ-156) :    65%
+
+INFO (EXTSNZ-156) :    66%
+
+INFO (EXTSNZ-156) :    67%
+
+INFO (EXTSNZ-156) :    68%
+
+INFO (EXTSNZ-156) :    69%
+
+INFO (EXTSNZ-156) :    70%
+
+INFO (EXTSNZ-156) :    71%
+
+INFO (EXTSNZ-156) :    72%
+
+INFO (EXTSNZ-156) :    73%
+
+INFO (EXTSNZ-156) :    74%
+
+INFO (EXTSNZ-156) :    75%
+
+INFO (EXTSNZ-156) :    76%
+
+INFO (EXTSNZ-156) :    77%
+
+INFO (EXTSNZ-156) :    78%
+
+INFO (EXTSNZ-156) :    79%
+
+INFO (EXTSNZ-156) :    80%
+
+INFO (EXTSNZ-156) :    81%
+
+INFO (EXTSNZ-156) :    82%
+
+INFO (EXTSNZ-156) :    83%
+
+INFO (EXTSNZ-156) :    84%
+
+INFO (EXTSNZ-156) :    85%
+
+INFO (EXTSNZ-156) :    86%
+
+INFO (EXTSNZ-156) :    87%
+
+INFO (EXTSNZ-156) :    88%
+
+INFO (EXTSNZ-156) :    89%
+
+INFO (EXTSNZ-156) :    90%
+
+INFO (EXTSNZ-156) :    91%
+
+INFO (EXTSNZ-156) :    92%
+
+INFO (EXTSNZ-156) :    93%
+
+INFO (EXTSNZ-156) :    94%
+
+INFO (EXTSNZ-156) :    95%
+
+INFO (EXTSNZ-156) :    96%
+
+INFO (EXTSNZ-156) :    97%
+
+INFO (EXTSNZ-156) :    98%
+
+INFO (EXTSNZ-156) :    99%
+
+INFO (EXTGRMP-213) : Reading geometric data from DEF completed successfully.
+
+INFO (EXTHPY-101) : Initializing gray data from all cell instances for capacitance extraction.
+
+INFO (EXTHPY-102) : Processing of gray data completed successfully.
+
+INFO (EXTHPY-156) : Gray pins that are touching or overlapping extracted nets will be treated as gray data during extraction.
+
+INFO (EXTHPY-233) : Preprocessing stage completed successfully at Thu Dec  3 18:57:50 2026 with 2 CPU(s).
+
+INFO (EXTHPY-247) : Preprocessing stage:
+ Duration: 00:00:06, Max (Total) memory: 518 MB
+ Max (CPU) memory: 426 MB, Max (CPU) time: 00:00:02
+
+INFO (EXTHPY-173) : Capacitance extraction started at Thu Dec  3 18:57:50 2026.
+
+INFO (EXTHPY-103) : Extracting capacitance values.
+
+INFO (EXTHPY-267) :  
+ DESIGN                       : cmac_top
+ DEF/OA DIEAREA BBOX          : 0 0 379600 378860
+ DEF/OA UNITS                 : 2000
+ FINAL SCALE FACTOR           : 1
+ 
+ ESTIMATED COMPRESSED DEF SIZE: 956890
+ TILE SIZE                    : 50x50 squm
+ TILE COUNT                   : 16
+ CLUSTER SIZE                 : 257
+ CAPDB PARTITIONS             : 16
+
+INFO (EXTHPY-104) :    0%
+
+INFO (EXTHPY-104) :    14%
+
+INFO (EXTHPY-104) :    29%
+
+INFO (EXTHPY-104) :    43%
+
+INFO (EXTHPY-104) :    57%
+
+INFO (EXTHPY-104) :    71%
+
+INFO (EXTHPY-104) :    86%
+
+INFO (EXTHPY-104) :    100%
+
+INFO (EXTHPY-174) : Capacitance extraction completed successfully at Thu Dec  3 18:57:52 2026 with 2 CPU(s).
+
+INFO (EXTHPY-248) : Capacitance extraction:
+ Duration: 00:00:02, Max (Total) memory: 567 MB
+ Max (CPU) memory: 444 MB, Max (CPU) time: 00:00:02
+
+INFO (EXTHPY-175) : Output generation started at Thu Dec  3 18:57:52 2026.
+
+INFO (EXTSNZ-156) :    0%
+
+WARNING (EXTGRMP-574) : There are 33 unrouted nets. 
+Please check file *.incompletenets in your output directory for details.
+
+INFO (EXTHPY-176) : Output generation completed successfully at Thu Dec  3 18:57:53 2026 with 2 CPU(s).
+
+INFO (EXTHPY-249) : Output generation:
+ Duration: 00:00:01, Max (Total) memory: 559 MB
+ Max (CPU) memory: 443 MB, Max (CPU) time: 00:00:01
+
+INFO (EXTHPY-143) : ---Summary of Stage Duration
+ Preprocessing stage:
+ Duration: 00:00:06, Max (Total) memory: 518 MB
+ Max (CPU) memory: 426 MB, Max (CPU) time: 00:00:02
+ Capacitance extraction:
+ Duration: 00:00:02, Max (Total) memory: 567 MB
+ Max (CPU) memory: 444 MB, Max (CPU) time: 00:00:02
+ Output generation:
+ Duration: 00:00:01, Max (Total) memory: 559 MB
+ Max (CPU) memory: 443 MB, Max (CPU) time: 00:00:01
+
+INFO (EXTGRMP-103) : NOTE: Using advanced paramter1: 1013
+
+INFO (EXTGRMP-103) : NOTE: Using advanced paramter2: 1.96162 (from techfile)
+
+INFO (EXTGRMP-103) : NOTE: Using advanced paramter3: YES
+
+INFO (EXTHPY-254) : Extraction completed successfully at Thu Dec  3 18:57:54 2026.
+
+Warning message summary: 
+
+Message Code(ID)   Count     Message
+=================|=========|=======================================================================================================================
+EXTGRMP-103       1          Maximum size of the process stack (stacksize) on host epyc-2-12 is 3244294144 bytes. Set it to a large value, preferably unlimited, to avoid any unexpected issues.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+EXTGRMP-184       1          Gray-box mode -type lef_obstruction was selected for extraction, but 68 macro definitions did not include any obstruction data in LEF. The first 10 macros are:
+ ANTENNA CLKINVX1 CLKINVX12 CLKINVX16 CLKINVX2 CLKINVX20 CLKINVX3 CLKINVX4 CLKINVX6 CLKINVX8
+Check the library inputs and log files from library setup to determine whether there is a problem.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+EXTGRMP-330       4          LEF layer "PWdummy" is not mapped with any tech file layer. Ignoring its definition. 
+An error will be issued if its definition is required.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+EXTGRMP-414       1          No GDSII/OASIS file is specified. Setting graybox type as LEF_OBSTRUCTION.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+EXTGRMP-574       1          There are 33 unrouted nets. 
+Please check file *.incompletenets in your output directory for details.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+EXTGRMP-605       4          Layer "PWdummy" will not be extracted and will be ignored.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+
+TOTAL WARNINGS: 12 
+TOTAL ERRORS: 0 
+---------------------------------------------------------------------------------------------------------------------------------------------------
+----
+
+Ending at 2026-Dec-03 18:57:54 (2026-Dec-03 23:57:54 GMT).
+
+ Tool:                    Cadence Quantus Extraction 64-bit
+ Version:                 22.1.1-s215 Mon Nov 20 10:19:54 PST 2023
+ IR Build No:             215 
+ Techfile:               
+/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/_qrc_techdir/rc_typ/qrcTechFile
+; version: 19.1.2-s160 
+ License(s) used:         1 of QTS300, 1 of QTS310 
+ User Name:               djindal
+ Host Name:               epyc-2-12
+ Host OS Release:         Linux 6.8.0-117-generic
+ Host OS Version:         #117-Ubuntu SMP PREEMPT_DYNAMIC Tue May  5
+19:26:24 UTC 2026
+ CPU Model Name:          AMD EPYC 9555 64-Core Processor
+ L1d Cache:               48K
+ L1i Cache:               32K
+ L2 Cache:                1024K
+ L3 Cache:                32768K
+ Memory:                  1511 GB
+ Run duration:            00:00:05 CPU time, 00:00:10 clock time
+ Max (Total) memory used: 567 MB
+ Max (CPU) memory used:   444 MB
+ Max Temp-Directory used: 9 MB
+ Nets/hour:               6852K nets/CPU-hr, 3426K nets/clock-hr
+ Design data:
+    Components:           13410
+    Phy components:       6057
+    Nets:                 9518
+    Unconnected pins:     33
+ Warning messages:        12
+ Error messages:          0
+
+Exit code 0.
+Cadence Quantus Extraction completed successfully at 2026-Dec-03 18:57:54
+(2026-Dec-03 23:57:54 GMT).
+*** qrc completed. ***
+Begin read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 2796.160M)
+Following parasitics specified for RC corner rc_typ:
+	/tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/cmac_top.spef.gz (spef)
+		Cell cmac_top has spef /tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/cmac_top.spef.gz specified
+Start spef parsing (MEM=2796.16).
+SPEF file /tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/tmp_qrc_lSkcGy/cmac_top.spef.gz.
+Number of Resistors     : 43457
+Number of Ground Caps   : 41256
+Number of Coupling Caps : 18382
+
+End spef parsing (MEM=2256.16 CPU=0:00:00.4 REAL=0:00:00.0).
+Cell cmac_top, hinst 
+Done read_parasitics... (cpu: 0:00:00.7 real: 0:00:01.0 mem: 2256.160M)
+AAE_INFO: 1 threads acquired from CTE.
+Start delay calculation (fullDC) (1 T). (MEM=2308.53)
+Total number of fetched objects 9635
+AAE_INFO-618: Total number of nets in the design is 10347,  95.8 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2341.91 CPU=0:00:01.0 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=2337.3 CPU=0:00:01.2 REAL=0:00:02.0)
+Save waveform /tmp/innovus_temp_4172934_epyc-2-12_djindal_fTVNnY/.AAE_7Rk2H9/.AAE_4172934/waveform.data...
+Loading CTE timing window with TwFlowType 0...(CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 2742.2M)
+Add other clocks and setupCteToAAEClockMapping during iter 1
+Loading CTE timing window is completed (CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 2742.2M)
+Starting SI iteration 2
+Start delay calculation (fullDC) (1 T). (MEM=2375.09)
+Glitch Analysis: View view_tt -- Total Number of Nets Skipped = 53. 
+Glitch Analysis: View view_tt -- Total Number of Nets Analyzed = 9635. 
+Total number of fetched objects 9635
+AAE_INFO-618: Total number of nets in the design is 10347,  1.8 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2380.02 CPU=0:00:00.1 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2380.02 CPU=0:00:00.1 REAL=0:00:00.0)
+
+Power Net Detected:
+        Voltage	    Name
+             0V	    VSS
+           0.9V	    VDD
+
+Starting Levelizing
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT)
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT): 10%
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT): 20%
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT): 30%
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT): 40%
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT): 50%
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT): 60%
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT): 70%
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT): 80%
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT): 90%
+
+Finished Levelizing
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT)
+
+Starting Activity Propagation
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT)
+
+Finished Activity Propagation
+2026-Dec-03 18:58:00 (2026-Dec-03 23:58:00 GMT)
+
+Activity annotation summary:
+        Primary Inputs : 161/161 = 100%
+          Flop outputs : 1249/1249 = 100%
+  Memory/Macro outputs : 0/0 = 0%
+      Tristate outputs : 0/0 = 0%
+            Total Nets : 9551/9551 = 100%
+
+<CMD> get_activity -report_cell_group_activity_summary
+<CMD> dump_unannotated_nets -type vcd -file out/reports/signoff_power_unannotated.rpt
+  Writing net annotation file out/reports/signoff_power_unannotated.rpt.
+** WARN:  (VOLTUS_POWR-1609):   Clock 'default' cannot be set to negative frequency '-1'. Ignoring this assignment.
+
+<CMD> report_power -outfile out/reports/signoff_power.rpt
+env CDS_WORKAREA is set to /vast/projects/radway/ese-5700-fall/djindal/project2
+             0V	    VSS
+           0.9V	    VDD
+Using Power View: view_tt.
+** WARN:  (VOLTUS_POWR-1609):   Clock 'default' cannot be set to negative frequency '-1'. Ignoring this assignment.
+
+
+Begin Power Analysis
+
+             0V	    VSS
+           0.9V	    VDD
+
+Begin Processing Timing Library for Power Calculation
+
+Ended Processing Timing Library for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2377.80MB/4312.10MB/3191.10MB)
+
+
+
+Begin Processing Power Net/Grid for Power Calculation
+
+Ended Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2377.80MB/4312.10MB/3191.10MB)
+
+Begin Processing Timing Window Data for Power Calculation
+
+clk(166.667MHz) ** INFO:  (VOLTUS_POWR-2054): Setting default frequency to the dominant frequency 166.667MHz.
+
+	To force set default frequency/period. Use either of the following command options:
+		set_power_analysis_mode        -default_frequency <frequency value>
+		set_default_switching_activity -period            <period value>.
+
+Ended Processing Timing Window Data for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2377.80MB/4312.10MB/3191.10MB)
+
+Begin Processing User Attributes
+
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2377.80MB/4312.10MB/3191.10MB)
+
+Begin Processing Signal Activity
+
+
+Starting Activity Propagation
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT)
+
+Finished Activity Propagation
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT)
+
+Activity annotation summary:
+        Primary Inputs : 161/161 = 100%
+          Flop outputs : 1249/1249 = 100%
+  Memory/Macro outputs : 0/0 = 0%
+      Tristate outputs : 0/0 = 0%
+            Total Nets : 9551/9551 = 100%
+
+Ended Processing Signal Activity: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2377.80MB/4312.10MB/3191.10MB)
+
+Begin Power Computation
+
+      ----------------------------------------------------------
+      # of cell(s) missing both power/leakage table: 0
+      # of cell(s) missing power table: 2
+      # of cell(s) missing leakage table: 0
+      ----------------------------------------------------------
+CellName                                  Missing Table(s)
+TIEHI                                     internal power, 
+TIELO                                     internal power, 
+
+
+
+Starting Calculating power
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT)
+ ... Calculating switching power
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT): 10%
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT): 20%
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT): 30%
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT): 40%
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT): 50%
+ ... Calculating internal and leakage power
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT): 60%
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT): 70%
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT): 80%
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT): 90%
+
+Finished Calculating power
+2026-Dec-03 18:58:01 (2026-Dec-03 23:58:01 GMT)
+      # of MSMV cell(s) missing power_level: 0
+Ended Power Computation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2379.80MB/4320.11MB/3191.10MB)
+
+Begin Processing User Attributes
+
+Begin Processing set_power
+Ended Processing set_power: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2379.80MB/4320.11MB/3191.10MB)
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2379.80MB/4320.11MB/3191.10MB)
+
+Ended Power Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2379.80MB/4320.11MB/3191.10MB)
+
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2381.80MB/4320.11MB/3191.10MB)
+Begin Static Power Report Generation
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.72007797 	   59.8169%
+Total Switching Power:       0.48318231 	   40.1380%
+Total Leakage Power:         0.00054314 	    0.0451%
+Total Power:                 1.20380341
+-----------------------------------------------------------------------------------------
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2383.80MB/4320.11MB/3191.10MB)
+
+
+Output file is out/reports/signoff_power.rpt.
+<CMD> report_power -hierarchy 3 -outfile out/reports/signoff_power_hier.rpt
+env CDS_WORKAREA is set to /vast/projects/radway/ese-5700-fall/djindal/project2
+Using Power View: view_tt.
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2383.80MB/4320.11MB/3191.10MB)
+Begin Static Power Report Generation
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.72007797 	   59.8169%
+Total Switching Power:       0.48318231 	   40.1380%
+Total Leakage Power:         0.00054314 	    0.0451%
+Total Power:                 1.20380341
+-----------------------------------------------------------------------------------------
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2383.80MB/4320.11MB/3191.10MB)
+
+
+Output file is out/reports/signoff_power_hier.rpt.
+<CMD> report_power -clock_network all -outfile out/reports/signoff_power_clock.rpt
+env CDS_WORKAREA is set to /vast/projects/radway/ese-5700-fall/djindal/project2
+Using Power View: view_tt.
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2383.80MB/4320.11MB/3191.10MB)
+Begin Static Power Report Generation
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.72007797 	   59.8169%
+Total Switching Power:       0.48318231 	   40.1380%
+Total Leakage Power:         0.00054314 	    0.0451%
+Total Power:                 1.20380341
+-----------------------------------------------------------------------------------------
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2383.80MB/4320.11MB/3191.10MB)
+
+
+Output file is out/reports/signoff_power_clock.rpt.
+
+*** Memory Usage v#2 (Current mem = 2696.438M, initial mem = 828.926M) ***
+*** Message Summary: 19 warning(s), 3 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:36.4, real=0:01:04, mem=2696.4M) ---
