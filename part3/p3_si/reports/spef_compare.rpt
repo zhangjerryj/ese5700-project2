@@ -1,0 +1,4 @@
+                                 nets   total C (pF)
+out/cmac_top.innovus.spef        9554         14.004
+out/cmac_top.spef                9554         14.613
+total C difference (second vs first): +4.35 %

@@ -1,0 +1,889 @@
+xrun -q -sv -define NO_REF -define GLS -define SDF_FILE=\"out/cmac_top.sdf\" -timescale 1ns/1ps -access +r -sdf_verbose -maxdelays tb/tb_cmac.sv out/cmac_top.pnr.v -v /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v +tclk=4.8 +seed=1 +stripes=400
+xcelium> source /vast/projects/radway/cad-tools/cadence/installs/XCELIUM2403/tools/xcelium/files/xmsimrc
+xcelium> run
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:377172 PS, posedge D:377059 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 377172 PS
+
+ERROR @391000: beat 41: got mask d pd 00a data 06X1c0388000007f002, expected mask d pd 00a data 06a1c0388000007f002
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:775556 PS, posedge D:775552 PS,  0.105 : 105 PS,  0.039 : 39 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_1.\sum_q1_reg[10] 
+            Time: 775556 PS
+
+ERROR @790000: beat 109: got mask 7 pd 01f data 000000c1ebfX0f0005f, expected mask 7 pd 01f data 000000c1ebfa0f0005f
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:929172 PS, negedge D:929100 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 929172 PS
+
+ERROR @943000: beat 128: got mask d pd 05c data 01Xe605b10000002be1, expected mask d pd 05c data 017e605b10000002be1
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:943572 PS, negedge D:943465 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 943572 PS
+
+ERROR @958000: beat 129: got mask f pd 02e data feX0bfd67c0d6d7f650, expected mask f pd 02e data fe50bfd67c0d6d7f650
+
+Warning!  Timing violation
+           $setuphold<hold>( posedge CK:1202772 PS, negedge D:1202793 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 1202793 PS
+
+
+Warning!  Timing violation
+           $setuphold<hold>( posedge CK:1202772 PS, posedge D:1202796 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 1202796 PS
+
+ERROR @1217000: beat 171: got mask f pd 009 data fXX2a0cfd41ccbfc9d4, expected mask f pd 009 data fa22a0cfd41ccbfc9d4
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:1245972 PS, posedge D:1245879 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 1245972 PS
+
+ERROR @1260000: beat 176: got mask e pd 014 data fdX0de4293fb4e80000, expected mask e pd 014 data fda0de4293fb4e80000
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:1404372 PS, negedge D:1404271 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 1404372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:1404372 PS, posedge D:1404274 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 1404372 PS
+
+ERROR @1418000: beat 196: got mask e pd 03d data 0XX4bf01b4131900000, expected mask e pd 03d data 0514bf01b4131900000
+
+Warning!  Timing violation
+           $setuphold<hold>( posedge CK:1533972 PS, posedge D:1533976 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 1533976 PS
+
+ERROR @1548000: beat 213: got mask f pd 039 data fbX39efd3c130400dd4, expected mask f pd 039 data fb839efd3c130400dd4
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:2047572 PS, posedge D:2047569 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 2047572 PS
+
+ERROR @2062000: beat 285: got mask f pd 019 data f6X83f4233fef9ff412, expected mask f pd 019 data f6a83f4233fef9ff412
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:2148372 PS, posedge D:2148259 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 2148372 PS
+
+ERROR @2162000: beat 298: got mask b pd 012 data 00X6000003fd5cff34f, expected mask b pd 012 data 0096000003fd5cff34f
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:2292372 PS, negedge D:2292312 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 2292372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:2378772 PS, negedge D:2378681 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 2378772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:2378772 PS, posedge D:2378684 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 2378772 PS
+
+
+Warning!  Timing violation
+           $setuphold<hold>( posedge CK:2412372 PS, posedge D:2412411 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 2412411 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:2513172 PS, negedge D:2513156 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 2513172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:2796372 PS, posedge D:2796264 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 2796372 PS
+
+
+Warning!  Timing violation
+           $setuphold<hold>( posedge CK:3084372 PS, posedge D:3084380 PS,  0.123 : 123 PS,  0.025 : 25 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[9] 
+            Time: 3084380 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:3117972 PS, negedge D:3117904 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 3117972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:3117972 PS, posedge D:3117907 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 3117972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:3295572 PS, negedge D:3295500 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 3295572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:3444372 PS, negedge D:3444340 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 3444372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:3444372 PS, posedge D:3444343 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 3444372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:3516372 PS, posedge D:3516295 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 3516372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:3789972 PS, negedge D:3789886 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 3789972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:4164372 PS, negedge D:4164279 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 4164372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:4164372 PS, posedge D:4164282 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 4164372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:4178772 PS, posedge D:4178746 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 4178772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:4274772 PS, posedge D:4274675 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 4274772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:4346772 PS, negedge D:4346676 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 4346772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:4356372 PS, negedge D:4356299 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 4356372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:4937172 PS, posedge D:4937069 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 4937172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:5109972 PS, negedge D:5109873 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 5109972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:5460372 PS, posedge D:5460264 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 5460372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:5748372 PS, negedge D:5748283 PS,  0.123 : 123 PS,  0.025 : 25 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[9] 
+            Time: 5748372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:5921172 PS, negedge D:5921104 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 5921172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:5978772 PS, negedge D:5978727 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 5978772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:5978772 PS, posedge D:5978730 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 5978772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:6170756 PS, posedge D:6170684 PS,  0.105 : 105 PS,  0.039 : 39 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_1.\sum_q1_reg[10] 
+            Time: 6170756 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:6295572 PS, posedge D:6295467 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 6295572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:6305172 PS, negedge D:6305072 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 6305172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:6305172 PS, posedge D:6305075 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 6305172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:6444372 PS, posedge D:6444348 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 6444372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:6444372 PS, negedge D:6444317 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 6444372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:6621972 PS, posedge D:6621884 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 6621972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:6650772 PS, negedge D:6650749 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 6650772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:6650772 PS, posedge D:6650752 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 6650772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:6866772 PS, posedge D:6866708 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 6866772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:6866772 PS, negedge D:6866677 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 6866772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:6957972 PS, negedge D:6957889 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 6957972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:7250772 PS, negedge D:7250670 PS,  0.123 : 123 PS,  0.025 : 25 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[9] 
+            Time: 7250772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:7346772 PS, posedge D:7346652 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 7346772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:7409172 PS, negedge D:7409072 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 7409172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:7409172 PS, posedge D:7409075 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 7409172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:7692372 PS, negedge D:7692291 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 7692372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:7692372 PS, posedge D:7692294 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 7692372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:7874772 PS, negedge D:7874665 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 7874772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:8004372 PS, posedge D:8004277 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 8004372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:8138772 PS, posedge D:8138672 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 8138772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:8210772 PS, negedge D:8210756 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 8210772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:8421972 PS, negedge D:8421873 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 8421972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:8613972 PS, negedge D:8613869 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 8613972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:8613972 PS, posedge D:8613872 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 8613972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:8681172 PS, negedge D:8681164 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 8681172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:8681172 PS, posedge D:8681167 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 8681172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:9045972 PS, negedge D:9045963 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 9045972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:9045972 PS, posedge D:9045966 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 9045972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:9434772 PS, posedge D:9434707 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 9434772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:9468372 PS, posedge D:9468256 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 9468372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:9957972 PS, posedge D:9957966 PS,  0.123 : 123 PS,  0.025 : 25 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[9] 
+            Time: 9957972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:10250772 PS, posedge D:10250670 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 10250772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:10284372 PS, negedge D:10284265 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 10284372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:10423572 PS, negedge D:10423564 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 10423572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:10423572 PS, posedge D:10423567 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 10423572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:10740372 PS, posedge D:10740277 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 10740372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:10855572 PS, negedge D:10855467 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 10855572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:11201172 PS, negedge D:11201107 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 11201172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:11786772 PS, negedge D:11786755 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 11786772 PS
+
+
+Warning!  Timing violation
+           $setuphold<hold>( posedge CK:11786772 PS, posedge D:11786786 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 11786786 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:12305172 PS, posedge D:12305067 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 12305172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:12463572 PS, negedge D:12463514 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 12463572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:12463572 PS, posedge D:12463517 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 12463572 PS
+
+
+Warning!  Timing violation
+           $setuphold<hold>( posedge CK:12535572 PS, posedge D:12535580 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 12535580 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:12785172 PS, negedge D:12785086 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 12785172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:12785172 PS, posedge D:12785089 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 12785172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:12900372 PS, posedge D:12900258 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 12900372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:12962772 PS, posedge D:12962653 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 12962772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:13044372 PS, negedge D:13044269 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 13044372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:13044372 PS, posedge D:13044272 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 13044372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:13073156 PS, negedge D:13073073 PS,  0.105 : 105 PS,  0.039 : 39 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_1.\sum_q1_reg[10] 
+            Time: 13073156 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:13735572 PS, negedge D:13735503 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 13735572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:14119572 PS, negedge D:14119476 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 14119572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:14172356 PS, posedge D:14172253 PS,  0.105 : 105 PS,  0.039 : 39 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_1.\sum_q1_reg[10] 
+            Time: 14172356 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:14306772 PS, negedge D:14306708 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 14306772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:14369172 PS, negedge D:14369166 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 14369172 PS
+
+
+Warning!  Timing violation
+           $setuphold<hold>( posedge CK:14369172 PS, posedge D:14369197 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 14369197 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:14436372 PS, posedge D:14436368 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 14436372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:14527572 PS, negedge D:14527506 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 14527572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:14527572 PS, posedge D:14527509 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 14527572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:15141972 PS, posedge D:15141853 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 15141972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:15429972 PS, posedge D:15429901 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 15429972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:16265172 PS, negedge D:16265095 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 16265172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:16625156 PS, negedge D:16625076 PS,  0.105 : 105 PS,  0.039 : 39 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_1.\sum_q1_reg[10] 
+            Time: 16625156 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:16663572 PS, negedge D:16663492 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 16663572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:17479572 PS, posedge D:17479517 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 17479572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:17479572 PS, negedge D:17479486 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 17479572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:17695572 PS, posedge D:17695477 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 17695572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:17877972 PS, posedge D:17877887 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 17877972 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:18050772 PS, negedge D:18050654 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 18050772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:18113172 PS, negedge D:18113065 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 18113172 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:19226772 PS, negedge D:19226692 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 19226772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:19226772 PS, posedge D:19226695 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 19226772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:19538772 PS, negedge D:19538744 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 19538772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:19538772 PS, posedge D:19538747 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 19538772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:20210772 PS, negedge D:20210698 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 20210772 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:20916372 PS, posedge D:20916276 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 20916372 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:21151572 PS, negedge D:21151457 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 21151572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:21305156 PS, negedge D:21305067 PS,  0.105 : 105 PS,  0.039 : 39 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_1.\sum_q1_reg[10] 
+            Time: 21305156 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:21439572 PS, negedge D:21439489 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 21439572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:21439572 PS, posedge D:21439492 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 21439572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:21679572 PS, negedge D:21679503 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 21679572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:21679572 PS, posedge D:21679506 PS,  0.101 : 101 PS,  0.041 : 41 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[11] 
+            Time: 21679572 PS
+
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:22217172 PS, posedge D:22217149 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 22217172 PS
+
+------------------------------------------------------------
+tb_cmac: 400 stripes, 3342 output beats expected, 3342 from DUT, 54090 nonzero MACs
+tb_cmac: DUT latency 5..5 cycles, input window 4651 cycles (18..4668)
+tb_cmac: FAIL (101 mismatches, 3342 of 3342 beats received)
+------------------------------------------------------------
+Simulation complete via $finish(1) at time 22432800 PS + 0
+./tb/tb_cmac.sv:365   $finish;
+xcelium> exit

@@ -1,0 +1,286 @@
+*----------------------------------------------------------------------------------------
+*	Innovus 23.10-p003_1 (64bit) 02/01/2024 13:54 (Linux 3.10.0-693.el7.x86_64)
+*	
+*
+* 	Date & Time:	2026-Dec-03 19:17:03 (2026-Dec-04 00:17:03 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: cmac_top
+*
+*	Liberty Libraries used: 
+*	        view_tt: /vast/projects/radway/ese-5700-fall/djindal/project2/out/db/final.enc.dat/libs/mmmc/slow_vdd1v0_basicCells.lib
+*
+*	Power Domain used: 
+*              Rail:        VDD      Voltage:        0.9 
+*
+*       Power View : view_tt
+*
+*       User-Defined Activity : N.A.
+*
+*	Switching Activity File used: 
+*	        out/cmac_gls.vcd
+*                    Vcd Window used(Start Time, Stop Time):   
+*                     Vcd Scale Factor: 1 
+* *                    Design annotation coverage: 0/9587 = 0% 
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: N.A.
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile out/reports/signoff_power_hier.rpt -hierarchy 3
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.72821150 	   59.4882%
+Total Switching Power:       0.49537168 	   40.4673%
+Total Leakage Power:         0.00054387 	    0.0444%
+Total Power:                 1.22412705 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                        0.2443     0.04148   0.0001533      0.2859       23.36 
+Macro                                  0           0           0           0           0 
+IO                                     0           0           0           0           0 
+Combinational                     0.4238      0.4025   0.0003752      0.8267       67.53 
+Clock (Combinational)            0.01163     0.02204   4.154e-06     0.03367        2.75 
+Clock (Sequential)               0.04846     0.02936   1.125e-05     0.07783       6.358 
+-----------------------------------------------------------------------------------------
+Total                             0.7282      0.4954   0.0005439       1.224         100 
+-----------------------------------------------------------------------------------------
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+clk                              0.06008      0.0514   1.541e-05      0.1115       9.108 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)     0.06008      0.0514   1.541e-05      0.1115       9.108 
+-----------------------------------------------------------------------------------------
+Clock: clk
+Clock Period: 0.006000 usec 
+Clock Toggle Rate:   333.3333 Mhz 
+Clock Static Probability:  0.5000
+
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                       0.9     0.7282      0.4954   0.0005439       1.224         100 
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.72821150 	   59.4882%
+Total Switching Power:       0.49537168 	   40.4673%
+Total Leakage Power:         0.00054387 	    0.0444%
+Total Power:                 1.22412705 
+-----------------------------------------------------------------------------------------
+
+
+Hierarchy                       Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+u_core                            0.7062      0.4745   0.0005351       1.181        96.5  
+RC_CG_HIER_INST73              0.0006803   0.0005183     1.2e-07    0.001199     0.09792  
+RC_CG_HIER_INST74              0.0006795   0.0004613     1.2e-07    0.001141      0.0932  
+RC_CG_HIER_INST75              0.0006796   0.0006306     1.2e-07     0.00131       0.107  
+u_core/u_active                   0.1222     0.03887   0.0001477      0.1612       13.17  
+u_core/u_mac_0                    0.1389     0.09838    9.24e-05      0.2374       19.39  
+u_core/u_mac_1                    0.1376     0.09196   9.082e-05      0.2297       18.76  
+u_core/u_mac_2                    0.1399       0.098   9.249e-05       0.238       19.44  
+u_core/u_mac_3                    0.1447      0.1072   9.357e-05       0.252       20.58  
+u_core/u_rt_out                0.0003584           0   2.325e-07   0.0003586      0.0293  
+u_core/RC_CG_HIER_INST72       0.0006805   0.0007122     1.2e-07    0.001393      0.1138  
+u_core/RC_CG_DECLONE_HIER_INST
+                               0.0009136    0.001107   1.602e-07    0.002021      0.1651  
+u_core/u_active/RC_CG_HIER_INST0
+                                0.000486   4.763e-05    1.53e-07   0.0005338     0.04361  
+u_core/u_active/RC_CG_HIER_INST1
+                               0.0007805   7.086e-05   2.588e-07   0.0008516     0.06957  
+u_core/u_active/RC_CG_HIER_INST2
+                               0.0004861   4.573e-05    1.53e-07    0.000532     0.04346  
+u_core/u_active/RC_CG_HIER_INST3
+                               0.0004861   5.687e-05    1.53e-07   0.0005431     0.04437  
+u_core/u_active/RC_CG_HIER_INST4
+                               0.0006093   0.0003408   1.193e-07   0.0009503     0.07763  
+u_core/u_active/RC_CG_HIER_INST5
+                               0.0006087   0.0003227   1.193e-07   0.0009315      0.0761  
+u_core/u_active/RC_CG_HIER_INST6
+                               0.0006083   0.0002855   1.193e-07   0.0008939     0.07303  
+u_core/u_active/RC_CG_HIER_INST7
+                               0.0006805   0.0005328     1.2e-07    0.001213     0.09912  
+u_core/u_active/RC_CG_HIER_INST8
+                               0.0006088   0.0002879   1.193e-07   0.0008968     0.07326  
+u_core/u_active/RC_CG_HIER_INST9
+                               0.0006093   0.0002998   1.193e-07   0.0009092     0.07427  
+u_core/u_active/RC_CG_HIER_INST10
+                               0.0006064   0.0003293   1.193e-07   0.0009359     0.07645  
+u_core/u_active/RC_CG_HIER_INST11
+                               0.0006106   0.0003174   1.193e-07   0.0009281     0.07582  
+u_core/u_active/RC_CG_HIER_INST12
+                               0.0006059   0.0002744   1.193e-07   0.0008805     0.07193  
+u_core/u_active/RC_CG_HIER_INST13
+                                0.000371   3.809e-05   1.185e-07   0.0004092     0.03343  
+u_core/u_active/RC_CG_HIER_INST14
+                               0.0003698   3.015e-05   1.185e-07      0.0004     0.03268  
+u_core/u_active/RC_CG_HIER_INST15
+                               0.0003706   3.798e-05   1.185e-07   0.0004087     0.03338  
+u_core/u_active/RC_CG_HIER_INST16
+                               0.0003712   3.392e-05   1.185e-07   0.0004052      0.0331  
+u_core/u_active/RC_CG_HIER_INST17
+                                 0.00037   3.474e-05   1.185e-07   0.0004048     0.03307  
+u_core/u_active/RC_CG_HIER_INST18
+                               0.0003692   3.595e-05   1.185e-07   0.0004053     0.03311  
+u_core/u_active/RC_CG_HIER_INST19
+                               0.0003712   3.597e-05   1.185e-07   0.0004073     0.03327  
+u_core/u_active/RC_CG_HIER_INST20
+                               0.0004829   7.393e-05    1.53e-07    0.000557      0.0455  
+u_core/u_active/RC_CG_HIER_INST21
+                               0.0003716   3.551e-05   1.185e-07   0.0004072     0.03326  
+u_core/u_active/RC_CG_HIER_INST22
+                               0.0003701    3.63e-05   1.185e-07   0.0004065     0.03321  
+u_core/u_active/RC_CG_HIER_INST23
+                                0.000372   3.302e-05   1.185e-07   0.0004052      0.0331  
+u_core/u_active/RC_CG_HIER_INST24
+                                 0.00037   3.893e-05   1.185e-07   0.0004091     0.03342  
+u_core/u_active/RC_CG_HIER_INST25
+                               0.0003706   3.044e-05   1.185e-07   0.0004012     0.03277  
+u_core/u_active/RC_CG_HIER_INST26
+                               0.0003716   3.623e-05   1.185e-07    0.000408     0.03333  
+u_core/u_active/RC_CG_HIER_INST27
+                               0.0003712   3.173e-05   1.185e-07    0.000403     0.03292  
+u_core/u_active/RC_CG_HIER_INST28
+                               0.0003705   3.325e-05   1.185e-07   0.0004039     0.03299  
+u_core/u_active/RC_CG_HIER_INST29
+                               0.0004326   0.0001082   1.188e-07   0.0005409     0.04419  
+u_core/u_active/RC_CG_HIER_INST30
+                               0.0003747   4.902e-05   1.185e-07   0.0004238     0.03462  
+u_core/u_active/RC_CG_HIER_INST31
+                               0.0003708   4.249e-05   1.185e-07   0.0004134     0.03377  
+u_core/u_active/RC_CG_HIER_INST32
+                               0.0003708   3.628e-05   1.185e-07   0.0004072     0.03326  
+u_core/u_active/RC_CG_HIER_INST33
+                                 0.00037   3.238e-05   1.185e-07   0.0004025     0.03288  
+u_core/u_active/RC_CG_HIER_INST34
+                               0.0003713   4.156e-05   1.185e-07    0.000413     0.03374  
+u_core/u_active/RC_CG_HIER_INST35
+                               0.0003708   3.672e-05   1.185e-07   0.0004076      0.0333  
+u_core/u_active/RC_CG_HIER_INST36
+                               0.0003708   3.129e-05   1.185e-07   0.0004022     0.03285  
+u_core/u_active/RC_CG_HIER_INST37
+                               0.0004332   0.0001539   1.188e-07   0.0005873     0.04797  
+u_core/u_active/RC_CG_HIER_INST38
+                               0.0003731   3.453e-05   1.185e-07   0.0004078     0.03331  
+u_core/u_active/RC_CG_HIER_INST39
+                               0.0006064   0.0002908   1.193e-07   0.0008973      0.0733  
+u_core/u_active/RC_CG_HIER_INST40
+                               0.0003747   3.636e-05   1.185e-07   0.0004112     0.03359  
+u_core/u_active/RC_CG_HIER_INST41
+                               0.0003702    3.28e-05   1.185e-07   0.0004031     0.03293  
+u_core/u_active/RC_CG_HIER_INST42
+                               0.0003718   3.288e-05   1.185e-07   0.0004048     0.03307  
+u_core/u_active/RC_CG_HIER_INST43
+                               0.0003696   2.866e-05   1.185e-07   0.0003984     0.03255  
+u_core/u_active/RC_CG_HIER_INST44
+                               0.0006106   0.0004102   1.194e-07    0.001021      0.0834  
+u_core/u_active/RC_CG_HIER_INST45
+                               0.0003704   3.189e-05   1.185e-07   0.0004024     0.03287  
+u_core/u_active/RC_CG_HIER_INST46
+                               0.0003698   3.943e-05   1.185e-07   0.0004093     0.03344  
+u_core/u_active/RC_CG_HIER_INST47
+                               0.0003706   3.817e-05   1.185e-07   0.0004089      0.0334  
+u_core/u_active/RC_CG_HIER_INST48
+                               0.0003704   3.621e-05   1.185e-07   0.0004067     0.03323  
+u_core/u_active/RC_CG_HIER_INST49
+                               0.0006087   0.0002966   1.193e-07   0.0009055     0.07397  
+u_core/u_active/RC_CG_HIER_INST50
+                               0.0004329   0.0001227   1.188e-07   0.0005557     0.04539  
+u_core/u_active/RC_CG_HIER_INST52
+                                0.000609   0.0003151   1.194e-07   0.0009242      0.0755  
+u_core/u_active/RC_CG_HIER_INST53
+                               0.0004389   0.0001668   1.188e-07   0.0006058     0.04949  
+u_core/u_active/RC_CG_HIER_INST54
+                                0.000483   6.341e-05    1.53e-07   0.0005466     0.04465  
+u_core/u_active/RC_CG_HIER_INST55
+                               0.0006096   0.0003211   1.193e-07   0.0009308     0.07604  
+u_core/u_active/RC_CG_HIER_INST56
+                               0.0006082   0.0002684   1.193e-07   0.0008768     0.07162  
+u_core/u_active/RC_CG_HIER_INST57
+                               0.0004335   0.0001424   1.188e-07    0.000576     0.04706  
+u_core/u_active/RC_CG_HIER_INST58
+                               0.0006095   0.0002971   1.193e-07   0.0009067     0.07407  
+u_core/u_active/RC_CG_HIER_INST59
+                               0.0004334   0.0001387   1.188e-07   0.0005722     0.04675  
+u_core/u_active/RC_CG_HIER_INST60
+                               0.0004336   0.0001278   1.188e-07   0.0005615     0.04587  
+u_core/u_active/RC_CG_HIER_INST61
+                               0.0006061   0.0003297   1.193e-07   0.0009359     0.07645  
+u_core/u_active/RC_CG_HIER_INST62
+                               0.0003704   4.002e-05   1.185e-07   0.0004105     0.03353  
+u_core/u_active/RC_CG_HIER_INST63
+                               0.0004338   0.0001491   1.188e-07    0.000583     0.04763  
+u_core/u_active/RC_CG_HIER_INST64
+                               0.0004328   0.0001247   1.188e-07   0.0005576     0.04555  
+u_core/u_active/RC_CG_HIER_INST65
+                               0.0003705   3.503e-05   1.185e-07   0.0004057     0.03314  
+u_core/u_active/RC_CG_HIER_INST66
+                                0.000371   3.066e-05   1.185e-07   0.0004017     0.03282  
+u_core/u_active/RC_CG_HIER_INST67
+                               0.0003747   2.472e-05   1.185e-07   0.0003995     0.03264  
+u_core/u_mac_0/RC_CG_HIER_INST68
+                                0.001787     0.00258   3.268e-07    0.004368      0.3568  
+u_core/u_mac_0/RC_CG_HIER_INST69
+                                0.000913    0.001189   1.602e-07    0.002102      0.1717  
+u_core/u_mac_0/RC_CG_HIER_INST70
+                               0.0009131    0.001135   1.602e-07    0.002048      0.1673  
+u_core/u_mac_1/RC_CG_HIER_INST68
+                                0.001534      0.0017   2.776e-07    0.003234      0.2642  
+u_core/u_mac_1/RC_CG_HIER_INST69
+                               0.0009129    0.001051   1.602e-07    0.001964      0.1604  
+u_core/u_mac_1/RC_CG_HIER_INST70
+                               0.0009131    0.001192   1.602e-07    0.002105      0.1719  
+u_core/u_mac_2/RC_CG_HIER_INST68
+                                0.001534    0.001912   2.777e-07    0.003446      0.2815  
+u_core/u_mac_2/RC_CG_HIER_INST69
+                               0.0009124   0.0009497   1.602e-07    0.001862      0.1521  
+u_core/u_mac_2/RC_CG_HIER_INST70
+                               0.0009131     0.00125   1.602e-07    0.002164      0.1768  
+u_core/u_mac_3/RC_CG_HIER_INST68
+                                0.001534    0.002208   2.777e-07    0.003742      0.3057  
+u_core/u_mac_3/RC_CG_HIER_INST69
+                               0.0009124    0.000993   1.602e-07    0.001906      0.1557  
+u_core/u_mac_3/RC_CG_HIER_INST70
+                                0.001533    0.001428   2.776e-07    0.002961      0.2419  
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power:       CTS_ccl_a_buf_00018 (CLKBUFX20):         0.007562 
+*                Highest Leakage Power:       CTS_ccl_a_buf_00018 (CLKBUFX20):        6.189e-07 
+*          Total Cap:      2.17484e-11 F
+*          Total instances in design:  7389
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

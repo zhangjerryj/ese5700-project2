@@ -1,0 +1,272 @@
+
+Cadence Tempus(TM) Timing Solution.
+Copyright 2023 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.10-p001_1, built Wed Nov 29 19:09:55 PST 2023
+Options:	-no_gui -batch -files scripts/tempus.tcl -log out/tempus 
+Date:		Thu Dec  3 19:42:41 2026
+Host:		epyc-2-12 (x86_64 w/Linux 6.8.0-117-generic) (64cores*256cpus*AMD EPYC 9555 64-Core Processor 1024KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[19:42:41.214953] Configured Lic search path (23.02-s003): 1711@head.hep.upenn.edu
+
+		tpsxl	Tempus Timing Signoff Solution XL	23.1	checkout succeeded
+		16 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+Change the soft stacksize limit to 0.2%RAM (3094 mbytes). Set global soft_stack_size_limit to change the value.
+environment variable TMPDIR is '/tmp/ssv_tmpdir_191601_mOWyDg'.
+#@ Processing -files option
+Sourcing tcl/tk file 'scripts/tempus.tcl' ...
+<CMD> read_lib /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib
+<CMD> read_verilog out/cmac_top.pnr.v
+<CMD> set_top_module cmac_top
+#% Begin Load MMMC data ... (date=12/03 19:43:02, mem=1561.4M)
+Number of views requested 1 are allowed with the current licenses... continuing with set_analysis_view.
+#% End Load MMMC data ... (date=12/03 19:43:02, total cpu=0:00:00.0, real=0:00:00.0, peak res=1562.5M, current mem=1562.5M)
+default_emulate_early_rc_corner default_emulate_late_rc_corner default_emulate_rc_corner
+Loading view definition file from .ssv_emulate_view_definition_191601.tcl
+Reading default_emulate_libset_max timing library '/vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP9'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP8'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP7'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP6'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP5'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP4'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP3'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP2'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'DECAP10'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib)
+Read 489 cells in library 'slow_vdd1v0' 
+*** End library_loading (cpu=0.00min, real=0.00min, mem=43.5M, fe_cpu=0.18min, fe_real=0.35min, fe_mem=1539.7M) ***
+#% Begin Load netlist data ... (date=12/03 19:43:02, mem=1571.4M)
+*** Begin netlist parsing (mem=1539.7M) ***
+Reading verilog netlist 'out/cmac_top.pnr.v'
+
+*** Memory Usage v#1 (Current mem = 1743.680M, initial mem = 825.598M) ***
+*** End netlist parsing (cpu=0:00:00.1, real=0:00:01.0, mem=1743.7M) ***
+#% End Load netlist data ... (date=12/03 19:43:03, total cpu=0:00:00.3, real=0:00:01.0, peak res=1728.0M, current mem=1721.9M)
+Set top cell to cmac_top.
+Starting consistency checks on late and early library sets of delay corner 'default_emulate_delay_corner'
+late library set: default_emulate_libset_max
+early library set: default_emulate_libset_min
+Completed consistency checks. Status: Successful
+Starting consistency checks on late and early library sets of delay corner 'default_emulate_delay_corner'
+late library set: default_emulate_libset_max
+early library set: default_emulate_libset_min
+Completed consistency checks. Status: Successful
+Building hierarchical netlist for Cell cmac_top ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+** info: there are 581 modules.
+** info: there are 7389 stdCell insts.
+** info: there are 0 insts with no signal pins.
+
+*** Memory Usage v#1 (Current mem = 2111.711M, initial mem = 825.598M) ***
+Set Default Input Pin Transition as 0.1 ps.
+/dev/null
+Extraction setup Started for TopCell cmac_top 
+Summary of Active RC-Corners : 
+ 
+ Analysis View: default_emulate_view
+    RC-Corner Name        : default_emulate_rc_corner
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+Starting consistency checks on late and early library sets of delay corner 'default_emulate_delay_corner'
+late library set: default_emulate_libset_max
+early library set: default_emulate_libset_min
+Completed consistency checks. Status: Successful
+Reading timing constraints file '/dev/null' ...
+Current (total cpu=0:00:11.5, real=0:00:23.0, peak res=2404.0M, current mem=2404.0M)
+Total number of combinational cells: 316
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX12 BUFX16 BUFX2 BUFX20 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX2 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX12 CLKINVX16 CLKINVX2 CLKINVX20 CLKINVX3 CLKINVX4 CLKINVX6 CLKINVX8 INVX1 INVX12 INVX16 INVX2 INVX20 INVX3 INVX4 INVX6 INVXL INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X4 DLY4X1
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+default_emulate_constraint_mode
+Extraction setup Started for TopCell cmac_top 
+Summary of Active RC-Corners : 
+ 
+ Analysis View: default_emulate_view
+    RC-Corner Name        : default_emulate_rc_corner
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 125 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+Extraction setup Started for TopCell cmac_top 
+Summary of Active RC-Corners : 
+ 
+ Analysis View: default_emulate_view
+    RC-Corner Name        : default_emulate_rc_corner
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 125 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+Extraction setup Started for TopCell cmac_top 
+Summary of Active RC-Corners : 
+ 
+ Analysis View: default_emulate_view
+    RC-Corner Name        : default_emulate_rc_corner
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 125 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+default_emulate_libset_max default_emulate_libset_min
+<CMD> read_sdc constraints/cmac_top.sdc
+Current (total cpu=0:00:11.8, real=0:00:23.0, peak res=2434.4M, current mem=2371.9M)
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2376.2M, current mem=2376.2M)
+Current (total cpu=0:00:11.9, real=0:00:23.0, peak res=2434.4M, current mem=2376.2M)
+<CMD> read_spef out/cmac_top.spef
+
+SPEF files for RC Corner default_emulate_rc_corner:
+Top-level spef file 'out/cmac_top.spef'.
+Start spef parsing (MEM=2566.59).
+SPEF file out/cmac_top.spef.
+Number of Resistors     : 43720
+Number of Ground Caps   : 41484
+Number of Coupling Caps : 18788
+
+End spef parsing (MEM=2589.59 CPU=0:00:00.4 REAL=0:00:00.0).
+33 nets are missing in SPEF file. The names of these nets are saved in ./default_emulate_rc_corner.missing_nets.rpt.
+<CMD> set_propagated_clock [all_clocks]
+<CMD> set_analysis_mode -analysisType onChipVariation -cppr both
+default_emulate_constraint_mode
+<CMD> set_delay_cal_mode -engine aae -SIAware true
+AAE_INFO: switching setDelayCal -siAware from false to true ...
+AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+<CMD> update_timing -full
+AAE_INFO: opIsDesignInPostRouteState() is 0
+AAE_INFO: deleting AAE DB in update_timing -full ...
+AAE DB initialization (MEM=2617.5 CPU=0:00:00.0 REAL=0:00:00.0) 
+AAE_INFO: resetNetProps viewIdx 0 
+Starting SI iteration 1 using Infinite Timing Windows
+Start slew iteration 
+#################################################################################
+# Design Name: cmac_top
+# Design Mode: 65nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2371.35)
+/dev/null
+/dev/null
+End delay calculation. (MEM=2396.2 CPU=0:00:00.1 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2390.19 CPU=0:00:00.2 REAL=0:00:00.0)
+update aggressor slew in non distributed run
+End Slew iteration 
+Start delay calculation (fullDC) (1 T). (MEM=2390.3)
+AAE_INFO-618: Total number of nets in the design is 10382,  96.0 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2500.02 CPU=0:00:00.9 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=2500.02 CPU=0:00:00.9 REAL=0:00:01.0)
+esiiDumpWaveformsThread is successfull 1 
+Save waveform /tmp/ssv_tmpdir_191601_mOWyDg/.AAE_GNgrsd/.AAE_191601/waveform.data in separate thread...
+Finish pthread dumping compressed waveforms.
+Loading CTE timing window with TwFlowType 0...(CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 3255.6M)
+Loading CTE timing window is completed (CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 3255.6M)
+Starting SI iteration 2
+Start delay calculation (fullDC) (1 T). (MEM=2479.96)
+AAE_INFO-618: Total number of nets in the design is 10382,  1.0 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2485.59 CPU=0:00:00.1 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=2487.6 CPU=0:00:00.1 REAL=0:00:01.0)
+Save and delete waveform data /tmp/ssv_tmpdir_191601_mOWyDg/.AAE_GNgrsd/.AAE_191601/waveform.data ...
+Finish pthread dumping timing data and compressed waveforms.
+Swap out waveforms (MEM=3100.75 CPU=0:00:00.0 REAL=0:00:00.0) 
+<CMD> report_analysis_summary          > $R/sta_summary.rpt
+<CMD> check_timing -verbose                   > $R/sta_check_timing.rpt
+<CMD> report_constraint -all_violators > out/reports/sta_violators.rpt
+<CMD> report_constraint -drv_violation_type max_transition -all_violators > out/reports/sta_drv_tran.rpt
+<CMD> report_constraint -drv_violation_type max_capacitance -all_violators > out/reports/sta_drv_cap.rpt
+<CMD> report_constraint -drv_violation_type max_fanout -all_violators > out/reports/sta_drv_fanout.rpt
+<CMD> report_timing -$el -max_paths 1 -path_type full_clock -net  -format $fmt > $R/sta_${name}_worst.rpt
+<CMD> report_timing -$el -max_paths 20 -nworst 1 > $R/sta_${name}_top20.rpt
+<CMD> report_timing -$el -max_paths 1 -path_type full_clock -net  -format $fmt > $R/sta_${name}_worst.rpt
+<CMD> report_timing -$el -max_paths 20 -nworst 1 > $R/sta_${name}_top20.rpt
+<CMD> report_timing -early -max_paths 50 -nworst 1 -path_type summary > $R/sta_hold_top50_summary.rpt
+<CMD> report_clock_timing -type skew  > $R/sta_clock_skew.rpt
+<CMD> report_clock_timing -type latency > $R/sta_clock_latency.rpt
+<CMD> report_timing -$early_late -max_paths 100000 -nworst 1  -max_slack 0 -collection
+**WARN: (TCLCMD-1469):	No timing paths found matching the specified criteria. Empty collection returned.
+<CMD> report_timing -$early_late -max_paths 1 -collection
+<CMD> report_timing -$early_late -max_paths 100000 -nworst 1  -max_slack 0 -collection
+**WARN: (TCLCMD-1469):	No timing paths found matching the specified criteria. Empty collection returned.
+<CMD> report_timing -$early_late -max_paths 1 -collection
+<CMD> report_constraint -drv_violation_type max_transition -all_violators > /tmp/ssv_tmpdir_191601_mOWyDg/tcl_3PUl7n
+<CMD> report_constraint -drv_violation_type max_capacitance -all_violators > /tmp/ssv_tmpdir_191601_mOWyDg/tcl_qhHjJi
+<CMD> report_constraint -drv_violation_type max_fanout -all_violators > /tmp/ssv_tmpdir_191601_mOWyDg/tcl_XTEBLd
+<CMD> write_sdf -version 3.0 -edges noedge -recompute_delay_calc $OUT/$DESIGN.sdf
+*Info: outputing delay to SDF file "out/cmac_top.sdf".
+**WARN: (TCLCMD-1681):	The software has performed a full/partial timing reset. All existing timing path and timing point collection references have been invalidated and may no longer be referenced.
+AAE_INFO: opIsDesignInPostRouteState() is 0
+AAE_INFO: resetNetProps viewIdx 0 
+Starting SI iteration 1 using Infinite Timing Windows
+Start slew iteration 
+#################################################################################
+# Design Name: cmac_top
+# Design Mode: 65nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2520.57)
+End delay calculation. (MEM=2526.45 CPU=0:00:00.2 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2526.45 CPU=0:00:00.2 REAL=0:00:00.0)
+update aggressor slew in non distributed run
+End Slew iteration 
+Start delay calculation (fullDC) (1 T). (MEM=2526.44)
+AAE_INFO-618: Total number of nets in the design is 10382,  96.0 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2565.82 CPU=0:00:00.9 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=2565.82 CPU=0:00:00.9 REAL=0:00:01.0)
+esiiDumpWaveformsThread is successfull 1 
+Save waveform /tmp/ssv_tmpdir_191601_mOWyDg/.AAE_GNgrsd/.AAE_191601/waveform.data in separate thread...
+Finish pthread dumping compressed waveforms.
+Loading CTE timing window with TwFlowType 0...(CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 3266.9M)
+Loading CTE timing window is completed (CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 3266.9M)
+Starting SI iteration 2
+Start delay calculation (fullDC) (1 T). (MEM=2514.8)
+AAE_INFO-618: Total number of nets in the design is 10382,  1.0 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2518.97 CPU=0:00:00.1 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2516.97 CPU=0:00:00.1 REAL=0:00:00.0)
+Save and delete waveform data /tmp/ssv_tmpdir_191601_mOWyDg/.AAE_GNgrsd/.AAE_191601/waveform.data ...
+Finish pthread dumping timing data and compressed waveforms.
+Swap out waveforms (MEM=3125.98 CPU=0:00:00.0 REAL=0:00:00.0) 
+<CMD> exit
+
+*** Memory Usage v#1 (Current mem = 3000.762M, initial mem = 825.598M) ***
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   TCLCMD-1469          2  No timing paths found matching the speci...
+WARNING   TCLCMD-1681          1  The software has performed a full/partia...
+WARNING   TECHLIB-302         10  No function defined for cell '%s'. The c...
+*** Message Summary: 13 warning(s), 0 error(s)
+
+--- Ending "Tempus Timing Solution" (totcpu=0:00:16.8, real=0:00:28.0, mem=3000.8M) ---

@@ -1,0 +1,16 @@
+                                 nets   total C (pF)
+out/cmac_top.innovus.spef        9554         14.004
+out/cmac_top.spef                9554         14.613
+total C difference (second vs first): +4.35 %
+
+net u_core/dat0_actv_pvld[7]
+  out/cmac_top.innovus.spef    C =     7.017 fF   R =    47.785 ohm
+  out/cmac_top.spef            C =     7.269 fF   R =    46.026 ohm
+
+net u_core/u_mac_3/FE_OFN520_beat
+  out/cmac_top.innovus.spef    C =     9.728 fF   R =    74.332 ohm
+  out/cmac_top.spef            C =     9.885 fF   R =    71.113 ohm
+
+net u_core/u_mac_3/n_1833
+  out/cmac_top.innovus.spef    C =     3.733 fF   R =    31.957 ohm
+  out/cmac_top.spef            C =     3.897 fF   R =    30.271 ohm

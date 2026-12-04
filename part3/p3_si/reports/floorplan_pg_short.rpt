@@ -1,0 +1,14 @@
+**WARN: (IMPVFG-259):	verify_PG_short command is obsolete and will not be used any more. It still works in this release but will be removed in future release. As the replacement tool for verify_PG_short, verify_drc -check_short_only is recommended to be used.
+ *** Starting VERIFY PG SHORT(MEM: 2403.2) ***
+
+  VERIFY PG SHORT ...... Initializing
+  VERIFY PG SHORT ...... Deleting Existing Violations
+  VERIFY PG SHORT ...... Creating Sub-Areas
+                  ...... bin size: 1920
+  VERIFY PG SHORT ...... SubArea : 1 of 1
+  VERIFY PG SHORT ...... Short:  0 Viols.
+  Verification Complete : 0 Short Viols.
+
+**********End: VERIFY PG SHORT**********
+ *** verify PG short (CPU: 0:00:00.1  MEM: 450.4M)
+

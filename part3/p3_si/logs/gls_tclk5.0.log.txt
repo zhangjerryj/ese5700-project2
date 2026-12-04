@@ -1,0 +1,27 @@
+xrun -q -sv -define NO_REF -define GLS -define SDF_FILE=\"out/cmac_top.sdf\" -timescale 1ns/1ps -access +r -sdf_verbose -maxdelays tb/tb_cmac.sv out/cmac_top.pnr.v -v /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v +tclk=5.0 +seed=1 +stripes=400
+xcelium> source /vast/projects/radway/cad-tools/cadence/installs/XCELIUM2403/tools/xcelium/files/xmsimrc
+xcelium> run
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:5987872 PS, negedge D:5987760 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2881
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 5987872 PS
+
+ERROR @6003000: beat 821: got mask f pd 035 data ffX19ea3bc1377fce7d, expected mask f pd 035 data ff019ea3bc1377fce7d
+
+Warning!  Timing violation
+           $setuphold<setup>( posedge CK:7552872 PS, posedge D:7552763 PS,  0.121 : 121 PS,  0.026 : 26 PS );
+            File: /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v, line = 2880
+           Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10] 
+            Time: 7552872 PS
+
+ERROR @7568000: beat 1047: got mask f pd 053 data feX66145d7f6887e7b1, expected mask f pd 053 data fe866145d7f6887e7b1
+------------------------------------------------------------
+tb_cmac: 400 stripes, 3342 output beats expected, 3342 from DUT, 54090 nonzero MACs
+tb_cmac: DUT latency 5..5 cycles, input window 4651 cycles (18..4668)
+tb_cmac: FAIL (2 mismatches, 3342 of 3342 beats received)
+------------------------------------------------------------
+Simulation complete via $finish(1) at time 23367500 PS + 0
+./tb/tb_cmac.sv:365   $finish;
+xcelium> exit
