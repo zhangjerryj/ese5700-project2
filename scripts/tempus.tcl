@@ -25,13 +25,28 @@ read_spef $OUT/$DESIGN.spef
 # These are the knobs to revisit in 3.3 when correlating with the official run.
 set_propagated_clock [all_clocks]
 set_analysis_mode -analysisType onChipVariation -cppr both
-# 3.3c refinement: the official sign-off is "SI-aware Tempus timing". Without
-# SI our first submission's setup WNS was 13 ps optimistic (+0.841 vs official
-# +0.828; hold matched exactly). SI adds crosstalk delta delay from the
-# coupling caps in the Quantus SPEF (extracted with -coupled true).
-if {[catch {set_delay_cal_mode -engine aae -SIAware true} err]} {
-  puts "set_delay_cal_mode -engine aae failed ($err); trying -SIAware only"
-  set_delay_cal_mode -SIAware true
+
+# 3.3c correlation knobs (environment variables), so variants can be compared
+# without editing this file; the defaults are the settings we sign off with.
+#   STA_SI=1      SI-aware delay calculation (the official run is "SI-aware")
+#   STA_PROC=45   design process node for Tempus's defaults (it assumes 65 nm
+#                 otherwise; our Innovus flow uses setDesignMode -process 45)
+# Measured against the first official run (setup +0.828, hold +0.171):
+#   SI off, 65 nm: setup +0.841 (13 ps optimistic), hold +0.171
+#   SI on,  65 nm: setup +0.741 (87 ps pessimistic), hold +0.170
+proc envor {name def} {
+  if {[info exists ::env($name)] && $::env($name) ne ""} { return $::env($name) }
+  return $def
+}
+set STA_SI   [envor STA_SI 1]
+set STA_PROC [envor STA_PROC 45]
+puts "STA KNOBS: STA_SI=$STA_SI STA_PROC=$STA_PROC"
+if {$STA_PROC ne "none"} { set_design_mode -process $STA_PROC }
+if {$STA_SI} {
+  if {[catch {set_delay_cal_mode -engine aae -SIAware true} err]} {
+    puts "set_delay_cal_mode -engine aae failed ($err); trying -SIAware only"
+    set_delay_cal_mode -SIAware true
+  }
 }
 update_timing -full
 
