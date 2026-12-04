@@ -25,6 +25,14 @@ read_spef $OUT/$DESIGN.spef
 # These are the knobs to revisit in 3.3 when correlating with the official run.
 set_propagated_clock [all_clocks]
 set_analysis_mode -analysisType onChipVariation -cppr both
+# 3.3c refinement: the official sign-off is "SI-aware Tempus timing". Without
+# SI our first submission's setup WNS was 13 ps optimistic (+0.841 vs official
+# +0.828; hold matched exactly). SI adds crosstalk delta delay from the
+# coupling caps in the Quantus SPEF (extracted with -coupled true).
+if {[catch {set_delay_cal_mode -engine aae -SIAware true} err]} {
+  puts "set_delay_cal_mode -engine aae failed ($err); trying -SIAware only"
+  set_delay_cal_mode -SIAware true
+}
 update_timing -full
 
 # ---- 3.2: reports, written to $R/sta_*.rpt.
