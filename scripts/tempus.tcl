@@ -38,15 +38,18 @@ proc envor {name def} {
   if {[info exists ::env($name)] && $::env($name) ne ""} { return $::env($name) }
   return $def
 }
-set STA_SI   [envor STA_SI 1]
-set STA_PROC [envor STA_PROC 45]
-puts "STA KNOBS: STA_SI=$STA_SI STA_PROC=$STA_PROC"
+#   STA_ENGINE=aae|default   force the AAE delay-calculation engine or leave
+#                 Tempus's default (first SI runs forced aae together with SI)
+#   SI on/off and process 45/65 measured: process changes nothing (+-1 ps).
+set STA_SI     [envor STA_SI 1]
+set STA_PROC   [envor STA_PROC 45]
+set STA_ENGINE [envor STA_ENGINE aae]
+puts "STA KNOBS: STA_SI=$STA_SI STA_PROC=$STA_PROC STA_ENGINE=$STA_ENGINE"
 if {$STA_PROC ne "none"} { set_design_mode -process $STA_PROC }
-if {$STA_SI} {
-  if {[catch {set_delay_cal_mode -engine aae -SIAware true} err]} {
-    puts "set_delay_cal_mode -engine aae failed ($err); trying -SIAware only"
-    set_delay_cal_mode -SIAware true
-  }
+if {$STA_ENGINE eq "aae"} {
+  set_delay_cal_mode -engine aae -SIAware [expr {$STA_SI ? "true" : "false"}]
+} else {
+  set_delay_cal_mode -SIAware [expr {$STA_SI ? "true" : "false"}]
 }
 update_timing -full
 
