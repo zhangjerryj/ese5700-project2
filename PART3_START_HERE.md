@@ -135,7 +135,23 @@ the gap. Options:
   with the deadline; Part 1 territory.
 Every submission needs a row in the 3.3 table (ours vs official).
 
-## 6. Report (Part 3) checklist -> data above
+## 6. Report: `part3/part3.tex` is WRITTEN (Dhruva + Claude)
+
+All of 3.1-3.8 is drafted from the data above (compile on Overleaf; no figures needed).
+Red `\todo{}` markers left for Jerry, all tied to the two remaining tasks:
+1. Contributions row (Jerry's part).
+2. 3.3: row "2: final submission" in the leaderboard table; the paragraph after the
+   refinement table: his extraction/STA experiments, each with its effect, and the
+   final <=10 ps result (or why not).
+3. 3.4 and 3.8: only if CLK_PERIOD changes: add the iterations, update FOM.
+If the final design changes (period), re-run the full flow, then update the numbers
+in 3.1-3.8 that come from the new reports (same file names, new `part3/<tag>/`).
+
+**Jerry's remaining tasks:** (a) 3.3c correlation to within 10 ps, (b) the final
+dashboard submission (`make submit TEAM=djjz` + `tools/p2-submit`), optionally at a
+shorter period, (c) fill the TODOs above.
+
+### Original checklist (all covered in part3.tex)
 
 3.1 extraction table + why C matters; 3.2 summary/DRV/check_timing (explain the 85 tie
 pins), both path breakdowns, wire fraction, 3.2c corner discussion; 3.3 table + largest

@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,array,amsmath,xcolor,caption,float,tabularx}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thesection}{3.\arabic{section}}
+
+\newcommand{\ai}{\noindent\textit{Drafted with Claude (Anthropic) from our own tool reports, logs and calculations; checked and edited by the team.}\par\smallskip}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\um}{\,$\mu$m}
+\newcommand{\umsq}{\,$\mu$m$^2$}
+
+\title{ESE 5700 Project 2, Part 3:\\Sign-off of the NVDLA MAC Array}
+\author{Dhruva Jindal (\texttt{djindal}) \and Jerry Zhang (\texttt{jerryjz})}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Team and contributions}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Member & Contribution \\
+\midrule
+Dhruva Jindal & Sign-off flow (extraction in the finish stage, \texttt{tempus.tcl}, \texttt{power.tcl}); merge of the course dashboard update; power-grid fix for physical verification; extraction, STA, GLS and power runs; first leaderboard submission; first STA correlation experiments; report. \\
+Jerry Zhang & \todo{Jerry: final STA correlation (3.3c), final submission, any period change.} \\
+\bottomrule
+\end{tabularx}
+
+\medskip\noindent\textbf{AI use.} Sections marked with an italic note were drafted with Claude (Anthropic) from our own reports, which are in \texttt{part3/} of our repository.
+
+\medskip\noindent\textbf{Design under sign-off.} The floorplan chosen in Part 2.6: 80\% target utilization, CLK\_PERIOD 6.0\,ns, the final Part 1 netlist (6,501 cells, 1,136 flip-flops, 84 ICGs, latency 5). One change was needed for physical verification (Section~\ref{sec:pv}): the power ring and stripes moved from Metal10/11 to Metal8/9. Single corner throughout: \texttt{gsclib045} slow, 0.9\,V, 125\,$^\circ$C, for setup and hold.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Core area / die & 28,745\umsq\ ($169.8\times169.3$\um) / $189.8\times189.4$\um \\
+Setup / hold WNS, our STA (SI off) & $+0.841$ / $+0.171$\,ns, TNS 0, 0 violating endpoints \\
+Setup / hold WNS, official sign-off & $+0.828$ / $+0.171$\,ns, TNS 0, 0 violating endpoints \\
+Max transition / capacitance / fanout violations & 0 / 0 / 0 \\
+Pegasus DRC / LVS & 0 results / MATCH \\
+Power (SDF-annotated workload) & 1.2\,mW (1.224) \\
+FOM & $3.96\times10^{4}$ (signed off, team \texttt{djjz}) \\
+\bottomrule
+\end{tabular}
+\caption{Signed-off design (first dashboard submission, Dec.\ 3, 7:30 PM).}
+\end{table}
+
+%=====================================================================
+\section{Extraction}
+\ai
+The finish stage of \texttt{make pnr} extracts the routed design twice: first with Innovus's own post-route extractor (\texttt{setExtractRCMode -engine postRoute -effortLevel medium}, the parasitics \texttt{optDesign} timed with), then with Quantus (\texttt{-effortLevel signoff}, the QRC tech file and \texttt{qrc.layermap}). Both are coupled and written as SPEF: \texttt{out/cmac\_top.innovus.spef} and the sign-off \texttt{out/cmac\_top.spef}. \texttt{scripts/spef\_compare.py} sums the net capacitances and the resistances of named nets.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& Innovus & Quantus & Difference \\
+\midrule
+Nets & 9,554 & 9,554 & \\
+Total net capacitance & 14.0\,pF (14.004) & 14.6\,pF (14.613) & $+4.4\%$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Nets on the worst setup path:}} \\
+\texttt{u\_core/dat0\_actv\_pvld[7]} C / R & 7.02\,fF / 47.8\,$\Omega$ & 7.27\,fF / 46.0\,$\Omega$ & $+3.6\%$ / $-3.7\%$ \\
+\texttt{u\_mac\_3/FE\_OFN520\_beat} C / R & 9.73\,fF / 74.3\,$\Omega$ & 9.89\,fF / 71.1\,$\Omega$ & $+1.6\%$ / $-4.3\%$ \\
+\texttt{u\_mac\_3/n\_1833} C / R & 3.73\,fF / 32.0\,$\Omega$ & 3.90\,fF / 30.3\,$\Omega$ & $+4.4\%$ / $-5.3\%$ \\
+\midrule
+Innovus post-route setup WNS with this SPEF & $+0.763$\,ns & $+0.734$\,ns & $-29$\,ps \\
+\bottomrule
+\end{tabular}
+\caption{Innovus versus Quantus parasitics (\texttt{part3/p3\_v2/reports/spef\_compare*.rpt}, \texttt{finish/extract\_*/setup.summary.gz}).}
+\end{table}
+
+\paragraph{Which differs more, and why it matters.} Capacitance: Quantus finds 4.4\% more in total and 2--4\% more on the critical nets, while its resistance is 4--5\% \emph{lower}. Capacitance is what matters for this design. Its nets are short, a few tens of ohms, so the wire's own RC delay is well under a picosecond (Section~\ref{sec:sta}). Almost all of the delay is cells charging their load, which is proportional to capacitance. The extra capacitance cost 29\,ps of setup slack, about 3\% of the margin. For sign-off this means the parasitics the optimizer closed timing on are not the ones the design is judged with: a design closed to zero slack on Innovus's estimate would fail sign-off. Timing has to be checked, and closed if necessary, on the sign-off extraction, with margin for the remaining difference to the official run (Section~\ref{sec:lb}).
+
+%=====================================================================
+\section{Static timing analysis}
+\label{sec:sta}
+\ai
+\texttt{scripts/tempus.tcl} reads the library, the routed netlist \texttt{cmac\_top.pnr.v}, the provided SDC (only CLK\_PERIOD set) and the Quantus SPEF. It propagates the clock, uses on-chip-variation analysis with common-path pessimism removal, and times setup and hold at the one slow corner. \texttt{sta\_metrics.tcl} is unmodified. The numbers below are the run we submitted (SI off); Section~\ref{sec:lb} compares SI settings.
+
+\subsection*{(a) Summary}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& WNS & TNS & Violating endpoints & \\
+\midrule
+Setup & $+0.841$\,ns & 0 & 0 & \\
+Hold & $+0.171$\,ns & 0 & 0 & \\
+\midrule
+Max transition / max capacitance / max fanout & \multicolumn{3}{l}{0 / 0 / 0 violations} & \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{part3/p3\_v2/reports/sta\_metrics.txt}, \texttt{sta\_drv\_*.rpt}.}
+\end{table}
+\texttt{check\_timing} reports no unclocked registers. It does report two kinds of warnings, and both are expected:
+\begin{itemize}
+\item \texttt{uncons\_endpoint}, 85 pins: the scan-enable (\texttt{SE}) pins of the 84 integrated clock gates, tied low by the 84 \texttt{TIELO} cells, and the reset pin of one \texttt{u\_active} flip-flop, tied high by the single \texttt{TIEHI} cell. These pins sit at a constant, so they carry no timing path. Tempus does not treat tie-cell outputs as constants, so it lists them. The count matches the 85 tie cells exactly. Forcing them with case analysis would be an exception, which the rules forbid. Removing them would need ICGs without a scan-enable input (\texttt{TLATNCAX}) and new synthesis.
+\item \texttt{no\_drive} on \texttt{clk}: the provided SDC sets a driving cell on every input except the clock.
+\end{itemize}
+
+\subsection*{(b) Worst paths}
+\textbf{Setup}, slack $+0.841$\,ns: \texttt{u\_core/u\_active/dat\_actv\_pvld\_reg0\_reg[0]} $\to$ \texttt{u\_core/u\_mac\_3/sum\_q1\_reg[10]/D}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lllr r@{}}
+\toprule
+Segment & Cells & & Delay (ns) & Arrival (ns) \\
+\midrule
+Launch clock & \texttt{clk} $\to$ 3 clock buffers (X20, X4, X8) & & 0.360 & 0.360 \\
+Clock-to-Q & \texttt{DFFRHQX4} & & 0.328 & 0.688 \\
+Valid fan-out & AND2, BUF (opt.\ buffer), AND3, AND2, AND2 & & 1.105 & 1.793 \\
+Carry-save adder chain & 12 full adders (\texttt{ADDFX1/X2}, S and CO arcs) + 2 inverters & & 3.567 & 5.360 \\
+\midrule
+Required & $6.000 + 0.373$ (capture clock) $- 0.121$ (setup) $- 0.050$ (uncertainty) & & & 6.201 \\
+Slack & & & & $+0.841$ \\
+\bottomrule
+\end{tabular}
+\caption{Worst setup path, grouped (full listing: \texttt{sta\_setup\_worst.rpt}). Capture clock arrives 13\,ps after launch (skew helps setup).}
+\end{table}
+
+\textbf{Wire delay fraction.} The report lists a wire (net) delay on every one of the 20 input pins on the data path, and every one rounds to 0.000\,ns. So the wire delay is below 0.5\,ps per hop, under 10\,ps in total, \textbf{less than 0.2\% of the 5.0\,ns data path}. The clock path's wires add 2\,ps. Wires still matter through capacitance: each cell's delay depends on the wire capacitance it drives, which is why the 4.4\% extra capacitance in Section~3.1 cost 29\,ps. But the RC delay of the wires themselves is negligible on these short nets. This is a logic-depth-limited path: 19 cells after the launching flip-flop, 12 of them full adders at about 0.22--0.41\,ns each.
+
+\textbf{Hold}, slack $+0.171$\,ns: \texttt{u\_core/u\_active/dat\_pre\_data\_reg[15]/Q} $\to$ \texttt{u\_core/u\_active/dat\_actv\_data\_reg0\_reg[15]/D}, two flip-flops back to back with no logic between them. Arrival 0.591\,ns (clock 0.36 + clock-to-Q $\approx$\,0.23). Required 0.420\,ns: capture clock 0.356 + hold time 0.044 + uncertainty 0.020. The clock-to-Q delay of the launching flop alone exceeds the hold requirement, so no hold buffers were needed (as in Part~2).
+
+\subsection*{(c) The fast corner}
+At the fast corner (1.1\,V, 0\,$^\circ$C) every cell gets much faster, perhaps by half. A hold check compares two such delays: the launching flop's clock-to-Q against the capturing flop's hold time plus clock skew. Our slack of $+0.171$\,ns is mostly clock-to-Q. If that shrinks by about half while the skew between the two clock branches stays a few tens of ps (or grows, since faster cells do not track equally across the tree), the margin shrinks to a few tens of ps. The first paths to fail are those with no logic between flip-flops: the \texttt{dat\_pre\_data}$\to$\texttt{dat\_actv\_data} pipeline bits in \texttt{u\_active} and the \texttt{in\_dat\_pd\_d1}$\to$\texttt{in\_dat\_pd\_d2} side-band registers. These fill the top of \texttt{sta\_hold\_top50\_summary.rpt} at $+0.171$ to $+0.174$\,ns. Long setup paths are not at risk there.
+
+Signing off hold at the slow corner only, we would want either a real fast-corner hold check before tape-out, or a hold margin of at least the expected clock-to-Q loss plus skew uncertainty, roughly 100--150\,ps at the slow corner. We have 171\,ps, so we are likely, but not provably, safe.
+
+%=====================================================================
+\section{Leaderboard: correlate and refine}
+\label{sec:lb}
+\ai
+The official run re-extracts our DEF with Quantus, times it with \emph{SI-aware} Tempus, and checks the pristine SDC (dashboard description).
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+Submission & \multicolumn{2}{c}{Setup WNS (ns)} & \multicolumn{2}{c}{Hold WNS (ns)} & TNS / NVP & Signed off \\
+& ours & official & ours & official & both & \\
+\midrule
+1: Dec 3, 7:30 PM (\texttt{submit-djjz-20261203-193024}; our STA SI off) & $+0.841$ & $+0.828$ & $+0.171$ & $+0.171$ & 0 / 0 & yes \\
+2: \todo{final submission} & & & & & & \\
+\bottomrule
+\end{tabularx}
+\caption{Our STA against the official sign-off.}
+\label{tab:lb}
+\end{table}
+
+\paragraph{Largest difference.} Setup WNS: ours is 13\,ps more optimistic than the official run. Hold agrees exactly. The dashboard shows only summary numbers, not endpoints, so we cannot compare paths directly. Our 20 worst setup endpoints are all \texttt{u\_mac\_*/sum\_q1\_reg[*]} (slack $+0.84$ to $+1.57$\,ns, \texttt{sta\_setup\_top20.rpt}). The dashboard says the official flow is SI-aware, and our first run was not. Crosstalk mostly slows long paths, so a setup-only difference with exactly matching hold points to SI.
+
+\paragraph{Refinement experiments.} Each changes one setting in \texttt{scripts/tempus.tcl} through an environment knob, with the same netlist and SPEF.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Change & Setting & Setup WNS & vs.\ official & Hold WNS \\
+\midrule
+first submission & SI off & $+0.841$ & $+13$\,ps & $+0.171$ \\
+enable SI & \texttt{set\_delay\_cal\_mode -engine aae -SIAware true} & $+0.741$ & $-87$\,ps & $+0.170$ \\
+process node & \texttt{set\_design\_mode -process 45} (Tempus assumes 65) & $+0.741$ & $-87$\,ps & $+0.169$ \\
+delay-calc engine & SI on without forcing \texttt{-engine aae} & $+0.741$ & $-87$\,ps & $+0.169$ \\
+engine only & AAE forced, SI off & $+0.841$ & $+13$\,ps & $+0.171$ \\
+\bottomrule
+\end{tabular}
+\caption{STA settings against the official $+0.828$ / $+0.171$\,ns.}
+\end{table}
+
+Turning on SI moves setup by 100\,ps and overshoots the official result by 87\,ps. The process node and the engine do not matter. The SI loss in our run is not crosstalk delta delay: the incremental-delay column is zero on every stage of the worst path. It is slew degradation from coupled neighbours, which makes every cell on the path 2--4\% slower (clock-to-Q 0.328$\to$0.335\,ns), plus a slightly different worst path through the same adder chain. The official SI-aware run loses only 13\,ps. With the timing engine settings ruled out, the remaining difference is the coupling in the parasitics: the official run uses its own Quantus extraction of our DEF, while ours is Quantus invoked from Innovus, which writes 18,788 coupling capacitors. The 33 nets that Tempus reports missing from our SPEF are \texttt{UNCONNECTED*} dangling outputs and do not affect timing.
+
+\todo{Jerry: extraction experiments (standalone Quantus, or coupling thresholds in \texttt{setExtractRCMode}), each with its effect; final setting and final $\le$10\,ps result.}
+
+%=====================================================================
+\section{Close timing}
+\ai
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lXrrll@{}}
+\toprule
+Iteration & Change & Setup WNS & Hold WNS & DRC & LVS \\
+\midrule
+1 & Part 2 design re-run with sign-off extraction & $+1.065$ & $+0.171$ & 1,001 & MISMATCH \\
+2 & Power grid moved from Metal10/11 to Metal8/9 (Section~\ref{sec:pv}); full re-run and re-extraction & $+0.841$ & $+0.171$ & 0 & MATCH \\
+official (2) & staff re-extraction and SI-aware Tempus & $+0.828$ & $+0.171$ & 0 & MATCH \\
+\bottomrule
+\end{tabularx}
+\caption{Iterations at CLK\_PERIOD 6.0\,ns (our Tempus numbers, SI off).}
+\end{table}
+No setup or hold fixing was needed: the official run has zero setup, hold and design-rule violations at 6.0\,ns, without relaxing the period. The 0.22\,ns setup loss from iteration~1 to~2 came with moving the power grid onto Metal8/9, the only change between the two runs. Our explanation, which we did not isolate further: the stripes now take tracks on layers that signal routing can use, which changes the routing and the optimization result. The worst path is the same adder chain in both runs. \todo{if CLK\_PERIOD is shortened for the final submission, add those iterations here and update the FOM.}
+
+%=====================================================================
+\section{Physical verification}
+\label{sec:pv}
+\ai
+The first sign-off run failed both checks:
+\begin{verbatim}
+Total DRC Results                 : 1001 (1365)      [soft_check_4: 1000, soft_check_5: 1]
+Run Result                    :     MISMATCH         [Nets lay 24,124 : sch 24,026]
+\end{verbatim}
+\textbf{Cause.} The GPDK stream-out map (\texttt{soce/streamOut.map}) stops at Metal9/Via8. The Innovus log of the GDS export lists every layer written, and none above Metal9 appears. Our Part~2 power ring (Metal10/11) and stripes (Metal10) therefore never reached the GDS. Each row's Metal1 rail was left connected only through via stacks to nothing, so LVS extracted the rails as separate nets. That accounts for the 98 extra layout nets and for the PMOS body pins found ``missing'' from VDD. The soft-connection DRC results also disappeared once the grid was fixed. Innovus's own checks had passed because they read its database, not the GDS. Since the official flow streams its GDS from our DEF with the same map, the fix had to be in the design: the ring moved to Metal9 (horizontal) and Metal8 (vertical), the stripes to Metal8, and signal routing is capped at Metal9. Metal8/9 have the same sheet resistance as Metal10 (0.0214\,$\Omega$/sq), so the Part~2 IR estimate is unchanged.
+
+After the fix:
+\begin{verbatim}
+Total DRC Results                 : 0 (0)                       (out/reports/drc.sum)
+Run Result                    :   MATCH                         (out/reports/lvs.rpt)
+\end{verbatim}
+Layout and schematic now reduce to the same 71,855 devices and 24,051 nets, with all 252 pins matched (111,542 layout devices before reduction). The official run's Pegasus DRC on a GDS streamed from our DEF also reports 0 results and the submission is signed off.
+
+%=====================================================================
+\section{Gate-level simulation}
+\ai
+\texttt{make gls} simulates the routed netlist with the Tempus SDF (max delays) and the full testbench: 400 stripes, 3,342 output beats.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Run & Result & Timing violations \\
+\midrule
+6.0\,ns, seed 1 & \texttt{tb\_cmac: PASS} & 0 \\
+6.0\,ns, seed 2 & \texttt{tb\_cmac: PASS} & 0 \\
+5.4\,ns & PASS & 0 \\
+5.2\,ns & PASS & 0 \\
+5.1\,ns & PASS & 0 \\
+\textbf{5.0\,ns} & \textbf{FAIL} (2 mismatches, 3,342 of 3,342 beats) & 2 \\
+4.8\,ns & FAIL (101 mismatches) & 124 \\
+\bottomrule
+\end{tabular}
+\caption{GLS transcripts in \texttt{part3/p3\_gls/}. TCLK changed in simulation only.}
+\end{table}
+
+\paragraph{Where it fails first.} At 5.0\,ns both timing violations are on \texttt{u\_core/u\_mac\_3/sum\_q1\_reg[10]}, the endpoint of the STA worst setup path:
+\begin{verbatim}
+$setuphold<setup>( posedge CK:5987872 PS, negedge D:5987760 PS, 0.121 : 121 PS, ...
+Scope: tb_cmac.dut.u_core.u_mac_3.\sum_q1_reg[10]
+ERROR @6003000: beat 821: got ... data ffX19ea3bc1377fce7d, expected ... ff019ea3bc1377fce7d
+\end{verbatim}
+D arrives 112\,ps before the clock edge against a 121\,ps setup requirement. The flop goes to X, and the X appears in that MAC cell's output.
+
+\paragraph{Does it match STA?} STA's worst path needs $6.0 - (0.841 + 0.050) = 5.11$\,ns without the uncertainty margin, which simulation does not model. Simulation therefore should fail at or below 5.11\,ns on that endpoint. It passes at 5.1\,ns and fails at 5.0\,ns on exactly that endpoint, so the two agree. Simulation passes slightly below the STA limit because the workload only rarely switches the full worst-case path: just 2 of 3,342 beats fail at 5.0\,ns. STA bounds every input pattern, while simulation exercises only the ones in the workload.
+
+%=====================================================================
+\section{Power sign-off}
+\ai
+\texttt{make gls\_power} simulates the power workload on the routed netlist with SDF. \texttt{scripts/power.tcl} reads \texttt{out/cmac\_gls.vcd} at scope \texttt{tb\_cmac/dut}, propagates activity and reports power. Annotation: \texttt{Total Nets : 9587/9587 = 100\%}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Group & Internal & Switching & Leakage & Total (mW) & Share \\
+\midrule
+Combinational & 0.424 & 0.403 & 0.0004 & 0.827 & 67.5\% \\
+Sequential (registers) & 0.244 & 0.041 & 0.0002 & 0.286 & 23.4\% \\
+Clock network (comb.\ + seq.) & 0.060 & 0.051 & 0.0000 & 0.112 & 9.1\% \\
+\midrule
+Total & 0.728 & 0.495 & 0.0005 & \textbf{1.224} & \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{signoff\_power.rpt}. Leakage is 0.04\% of the total.}
+\end{table}
+
+By submodule (\texttt{signoff\_power\_hier.rpt}): the four MAC cells take 0.24, 0.23, 0.24 and 0.25\,mW (0.96\,mW, 78\% together); \texttt{u\_active} 0.16\,mW (13\%); \texttt{u\_rt\_out} $\approx0$ (2 cells after the Part~1 trim); the remainder is top-level clock gating and buffering.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& Part 1 Genus & Part 2 routed, zero-delay & Part 3 routed, SDF & \\
+\midrule
+Total (mW) & 1.48 & 0.99 & 1.22 & \\
+Internal / switching (mW) & 0.60 / 0.88 & 0.60 / 0.39 & 0.73 / 0.50 & \\
+Clock network (mW) & 0.056 (ICGs only) & 0.11 & 0.11 & \\
+MAC cells / \texttt{u\_active} (mW) & 1.23 / 0.20 & -- & 0.96 / 0.16 & \\
+\bottomrule
+\end{tabular}
+\caption{Power of the same design across the parts.}
+\end{table}
+
+\paragraph{Differences from Part 1.} Sign-off power is 17\% below the Genus estimate. The drop is almost all switching power (0.88$\to$0.50\,mW), concentrated in the MAC cells (1.23\,mW in Genus, 0.96\,mW here), while internal power rises slightly. Genus and sign-off differ in two inputs, and our data does not separate them. First, the capacitance: Genus uses its pre-layout interconnect estimate, sign-off the Quantus extraction of the real wires (14.6\,pF in total). Second, the activity: Genus maps RTL-simulation toggles onto the synthesized netlist and propagates activity through logic that synthesis restructured, while sign-off uses the gate-level simulation of the routed netlist itself. Two effects push the other way: the clock tree (18 buffers, 0.11\,mW, 9\%) did not exist in Part~1, and the SDF delays create glitches in the adder trees. Glitching is visible in the Part~2 to Part~3 step: the same routed design with zero-delay activity was 0.99\,mW, and with SDF timing 1.22\,mW, 23\% more, mostly switching and internal power in the combinational logic.
+
+%=====================================================================
+\section{Final figure of merit}
+\ai
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& $A$ (\um$^2$) & $T_\text{clk}$ (ns) & $P$ (mW) & $E_\text{MAC}=PT/32$ (pJ) & FOM $=A\,E_\text{MAC}\,T$ \\
+\midrule
+Final (signed off) & 28,745 & 6.0 & 1.224 & 0.23 & $\mathbf{4.0\times10^{4}}$ (39,590) \\
+Part 1 final, synthesis estimate & 32,827 ($=22{,}979/0.7$) & 6.0 & 1.476 & 0.28 & $5.5\times10^{4}$ \\
+Baseline, Part 1 synthesis estimate & 88,546 & 5.2 & 5.938 & 0.96 & $4.4\times10^{5}$ \\
+\bottomrule
+\end{tabular}
+\caption{Final metrics. Baseline and Part 1 values are the synthesis estimates ($A=A_\text{cells}/0.7$, Genus power).}
+\end{table}
+
+The final design is $11\times$ better than the baseline's synthesis estimate and 27\% better than our own Part~1 estimate. \todo{update if the period changes.}
+
+\paragraph{What survived layout.} Every RTL optimization survived. The bit-heap dot product with carry-save pipelining kept the worst path at about 5.0\,ns of logic, the same family Genus reported. Clock gating survived: all 84 ICGs are in the tree, and the clock network is only 9\% of power. Operand isolation and the trimmed transport stages survived in the activity and area: \texttt{u\_rt\_out} is 2 cells. The physical gains beat the Part~1 estimate: the 0.7 utilization assumed in FOM$_\text{syn}$ became 0.80 (12.5\% less area), and power came in below Genus.
+
+\paragraph{What shrank.} The timing headroom. Genus left $+0.23$\,ns at 6.0\,ns. After layout the design has $+0.83$\,ns (official), but we chose the period in Part~1 and never cashed that slack in. STA (5.11\,ns without uncertainty) and GLS (passes at 5.1\,ns) suggest the current layout would close at about 5.2\,ns. That is not verified with a full sign-off run. The glitch power that only appears with real delays (+23\% over zero-delay) also eroded part of the power gain.
+
+\paragraph{What limited the design.} The clock period. Our area (29k\,\um$^2$) and energy per MAC (0.23\,pJ) are in line with the top of the leaderboard (20--36k\,\um$^2$, 0.18--0.35\,pJ), but those designs run at 2.0--3.25\,ns. The period in turn is set by the twelve-full-adder carry-save chain in each MAC cell plus the valid fan-out in front of it: about 5\,ns of pure cell delay with negligible wire delay (Section~\ref{sec:sta}). Reaching 2--3\,ns would need more pipeline stages in the dot product (deeper carry-save pipelining, within the 12-cycle latency budget), not physical optimization.
+
+\end{document}
