@@ -1,0 +1,21 @@
+{
+  "team": "djjz",
+  "submitted": "2026-12-03T19:30:24-05:00",
+  "clk_period": 6.0,
+  "area_um2": 28745.442,
+  "power_mw": 1.22412705,
+  "lvs": "MATCH",
+  "power_activity": 1.0,
+  "team_sta": {
+    "clk_period": 6.0,
+    "setup_wns": 0.841,
+    "setup_tns": 0.0,
+    "setup_nvp": 0,
+    "hold_wns": 0.171,
+    "hold_tns": 0.0,
+    "hold_nvp": 0,
+    "max_tran_nvp": 0,
+    "max_cap_nvp": 0,
+    "max_fanout_nvp": 0
+  }
+}
