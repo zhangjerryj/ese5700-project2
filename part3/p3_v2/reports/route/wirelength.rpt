@@ -1,0 +1,204 @@
+**WARN: (IMPFP-3803):	Command "reportRoute" is obsolete and has been replaced by "report_route". 
+The obsolete command still works in this release, but to avoid this warning and to ensure compatibility with future releases, update your script to use "report_route".
+Type 'man IMPFP-3803' for more detail.
+#
+# statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = -5.32 (MB)
+#Total memory = 2786.51 (MB)
+#Peak memory = 3002.71 (MB)
+#Number of warnings = 0
+#Total number of warnings = 7
+#Number of fails = 0
+#Total number of fails = 0
+#Complete  on Thu Dec  3 19:14:03 2026
+#
+#
+#  Scalability Statistics
+#
+#-----------------+---------+-------------+------------+
+#                 | cpu time| elapsed time| scalability|
+#-----------------+---------+-------------+------------+
+#  Pre Callback   | 00:00:00|     00:00:00|         1.0|
+#  Post Callback  | 00:00:00|     00:00:00|         1.0|
+#  DB Import      | 00:00:00|     00:00:00|         1.0|
+#  DB Export      | 00:00:00|     00:00:00|         1.0|
+#  Entire Command | 00:00:00|     00:00:00|         1.0|
+#-----------------+---------+-------------+------------+
+#
+*** Statistics for net list cmac_top ***
+Number of cells      = 7389
+Number of nets       = 9587
+Number of tri-nets   = 0
+Number of degen nets = 33
+Number of pins       = 25112
+Number of i/os       = 252
+
+Number of nets with    1 terms = 33 (0.3%)
+Number of nets with    2 terms = 8455 (88.2%)
+Number of nets with    3 terms = 268 (2.8%)
+Number of nets with    4 terms = 62 (0.6%)
+Number of nets with    5 terms = 92 (1.0%)
+Number of nets with    6 terms = 16 (0.2%)
+Number of nets with    7 terms = 12 (0.1%)
+Number of nets with    8 terms = 95 (1.0%)
+Number of nets with    9 terms = 455 (4.7%)
+Number of nets with >=10 terms = 99 (1.0%)
+
+*** 68 Primitives used:
+Primitive XNOR2X1 (16 insts)
+Primitive TLATNTSCAX8 (1 insts)
+Primitive TLATNTSCAX6 (5 insts)
+Primitive TLATNTSCAX3 (13 insts)
+Primitive TLATNTSCAX2 (65 insts)
+Primitive TIELO (84 insts)
+Primitive TIEHI (1 insts)
+Primitive SDFFRHQX1 (4 insts)
+Primitive OR2X6 (1 insts)
+Primitive OR2X4 (4 insts)
+Primitive OR2X2 (11 insts)
+Primitive OR2X1 (429 insts)
+Primitive OAI2BB1X2 (1 insts)
+Primitive OAI2BB1X1 (3 insts)
+Primitive NOR2X2 (10 insts)
+Primitive NOR2X1 (30 insts)
+Primitive NOR2BX2 (4 insts)
+Primitive NOR2BX1 (16 insts)
+Primitive NAND2XL (6 insts)
+Primitive NAND2X4 (5 insts)
+Primitive NAND2X2 (9 insts)
+Primitive NAND2X1 (44 insts)
+Primitive NAND2BX2 (4 insts)
+Primitive NAND2BX1 (20 insts)
+Primitive INVXL (64 insts)
+Primitive INVX4 (2 insts)
+Primitive INVX3 (73 insts)
+Primitive INVX2 (134 insts)
+Primitive INVX1 (552 insts)
+Primitive DFFTRXL (2 insts)
+Primitive DFFTRX2 (14 insts)
+Primitive DFFRX2 (2 insts)
+Primitive DFFRX1 (11 insts)
+Primitive DFFRHQX4 (9 insts)
+Primitive DFFRHQX2 (29 insts)
+Primitive DFFRHQX1 (59 insts)
+Primitive DFFQX4 (123 insts)
+Primitive DFFQX2 (202 insts)
+Primitive DFFHQX8 (2 insts)
+Primitive DFFHQX1 (679 insts)
+Primitive CLKXOR2X1 (4 insts)
+Primitive CLKINVX8 (2 insts)
+Primitive CLKINVX6 (15 insts)
+Primitive CLKINVX4 (14 insts)
+Primitive CLKINVX20 (4 insts)
+Primitive CLKBUFX8 (10 insts)
+Primitive CLKBUFX6 (50 insts)
+Primitive CLKBUFX4 (6 insts)
+Primitive CLKBUFX20 (1 insts)
+Primitive CLKBUFX2 (1 insts)
+Primitive CLKBUFX16 (2 insts)
+Primitive BUFX4 (20 insts)
+Primitive BUFX3 (56 insts)
+Primitive BUFX2 (355 insts)
+Primitive BUFX12 (7 insts)
+Primitive AO21X1 (4 insts)
+Primitive AND3XL (2 insts)
+Primitive AND3X4 (9 insts)
+Primitive AND3X2 (15 insts)
+Primitive AND3X1 (7 insts)
+Primitive AND2X8 (1 insts)
+Primitive AND2X6 (4 insts)
+Primitive AND2X4 (68 insts)
+Primitive AND2X2 (122 insts)
+Primitive AND2X1 (1859 insts)
+Primitive ADDHX1 (44 insts)
+Primitive ADDFX2 (2 insts)
+Primitive ADDFX1 (1962 insts)
+************
+*** Net length and connection length statistics (cell cmac_top) ***
+
+Total net length = 1.316e+05 (6.950e+04 6.210e+04)
+
+Avg net length = 1.373e+01 (sigma = 2.108e+01)
+Sqrt of avg square net length = 2.515e+01
+
+Avg connection length = 8.459e+00 (sigma = 9.415e+00)
+Sqrt of avg square connection length = 1.266e+01
+
+Net and connection length distribution:
+
+[length   range   ]      #net #connection
+[0.00e+00 4.00e+00]:     2897     3156
+[4.00e+00 8.00e+00]:     2656     3020
+[8.00e+00 1.20e+01]:     1207     1299
+[1.20e+01 1.60e+01]:      739      718
+[1.60e+01 2.00e+01]:      457      439
+[2.00e+01 2.40e+01]:      328      311
+[2.40e+01 2.80e+01]:      175      166
+[2.80e+01 3.20e+01]:      156      120
+[3.20e+01 3.60e+01]:      124       87
+[3.60e+01 4.00e+01]:      128       64
+[4.00e+01 4.40e+01]:       97       48
+[4.40e+01 4.80e+01]:       71       31
+[4.80e+01 5.20e+01]:       74       23
+[5.20e+01 5.60e+01]:       64       18
+[5.60e+01 6.00e+01]:       44        7
+[6.00e+01 6.40e+01]:       38        9
+[6.40e+01 6.80e+01]:       36       12
+[6.80e+01 7.20e+01]:       32       10
+[7.20e+01 7.60e+01]:       24        7
+[7.60e+01 8.00e+01]:       19       11
+[8.00e+01 8.40e+01]:       29       14
+[8.40e+01 8.80e+01]:       31        5
+[8.80e+01 9.20e+01]:       20        2
+[9.20e+01 9.60e+01]:       20        2
+[9.60e+01 1.00e+02]:       16        2
+[1.00e+02 1.04e+02]:        5        1
+[1.04e+02 1.08e+02]:        8        2
+[1.08e+02 1.12e+02]:        9        0
+[1.12e+02 1.16e+02]:        6        0
+[1.16e+02 1.20e+02]:        6        0
+[1.20e+02 1.24e+02]:        5        1
+[1.24e+02 1.28e+02]:        5        1
+[1.28e+02 1.32e+02]:       14        0
+[1.32e+02 1.36e+02]:        7        0
+[1.36e+02 1.40e+02]:        5        0
+[1.40e+02 1.44e+02]:        2        0
+[1.44e+02 1.48e+02]:        4        0
+[1.48e+02 1.52e+02]:        6        1
+[1.52e+02 1.56e+02]:        2        0
+[1.56e+02 1.60e+02]:        2        0
+[1.64e+02 1.68e+02]:        2        0
+[1.68e+02 1.72e+02]:        1        0
+[1.72e+02 1.76e+02]:        2        0
+[1.84e+02 1.88e+02]:        3        0
+[1.96e+02 2.00e+02]:        1        0
+[2.04e+02 2.08e+02]:        1        0
+[2.20e+02 2.24e+02]:        1        0
+[2.36e+02 2.40e+02]:        1        0
+[2.52e+02 2.56e+02]:        1        0
+[2.56e+02 2.60e+02]:        2        0
+[2.68e+02 2.72e+02]:        1        0
+[2.76e+02 2.80e+02]:        1        0
+[2.92e+02 2.96e+02]:        1        0
+[2.96e+02 3.00e+02]:        1        0
+
+
+Total number of long connections = 0
+Io: nrCon=0
+
+
+Total length: 1.396e+05um, number of vias: 51866
+M1(H) length: 1.852e+03um, number of vias: 24675
+M2(V) length: 3.283e+04um, number of vias: 19293
+M3(H) length: 4.778e+04um, number of vias: 5892
+M4(V) length: 3.266e+04um, number of vias: 1806
+M5(H) length: 2.161e+04um, number of vias: 196
+M6(V) length: 2.837e+03um, number of vias: 2
+M7(H) length: 2.000e-01um, number of vias: 2
+M8(V) length: 2.964e+01um, number of vias: 0
+M9(H) length: 0.000e+00um, number of vias: 0
+M10(V) length: 0.000e+00um, number of vias: 0
+M11(H) length: 0.000e+00um
+
