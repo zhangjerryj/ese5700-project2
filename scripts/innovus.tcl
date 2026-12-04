@@ -65,7 +65,7 @@ if {[lsearch $STAGES floorplan] >= 0} {
   #          out_* + done (91) on the East edge, clk + rstn on the South edge.
   #   west : every input on the West edge, every output on the East edge.
   # Horizontal edges use Metal4 (vertical layer), vertical edges Metal3
-  # (horizontal layer); Metal1/2 are left to cell pins, Metal10/11 to power.
+  # (horizontal layer); Metal1/2 are left to cell pins, Metal8/9 to power.
   set p_dat [dbGet top.terms.name dat_*]
   set p_wt  [dbGet top.terms.name wt_*]
   set p_out [concat [dbGet top.terms.name out_*] done]
@@ -97,17 +97,23 @@ if {[lsearch $STAGES floorplan] >= 0} {
   globalNetConnect $PWR_NET -type tiehi -inst *
   globalNetConnect $GND_NET -type tielo -inst *
 
+  # Part 3 change: the grid uses Metal8/Metal9, not Metal10/Metal11. The GPDK
+  # stream-out map (soce/streamOut.map) stops at Metal9/Via8, so Metal10/11 and
+  # Via9/10 never reached the GDS: the ring and stripes vanished and LVS saw
+  # every row's rails as separate nets (99 extra nets, MISMATCH). Metal8/9
+  # have the same sheet resistance (0.0214 ohm/sq), so the 2.2 IR estimate
+  # is unchanged. Signal routing stays at or below Metal9 for the same reason.
   addRing -nets [list $PWR_NET $GND_NET] -type core_rings -follow core \
-          -layer {top Metal11 bottom Metal11 left Metal10 right Metal10} \
+          -layer {top Metal9 bottom Metal9 left Metal8 right Metal8} \
           -width 2 -spacing 2 -offset 1
-  addStripe -nets [list $PWR_NET $GND_NET] -layer Metal10 -direction vertical \
+  addStripe -nets [list $PWR_NET $GND_NET] -layer Metal8 -direction vertical \
             -width 2 -spacing 2 -set_to_set_distance 40 \
             -start_from left -start_offset 20
   sroute -connect {corePin} -nets [list $PWR_NET $GND_NET] \
          -corePinTarget {ring stripe} -allowLayerChange 1 \
-         -layerChangeRange {Metal1(1) Metal11(11)} \
-         -crossoverViaLayerRange {Metal1(1) Metal11(11)} \
-         -targetViaLayerRange {Metal1(1) Metal11(11)}
+         -layerChangeRange {Metal1(1) Metal9(9)} \
+         -crossoverViaLayerRange {Metal1(1) Metal9(9)} \
+         -targetViaLayerRange {Metal1(1) Metal9(9)}
 
   # ---- floorplan reports
   set fh [open $OUT/reports/floorplan.rpt w]
@@ -130,6 +136,8 @@ if {[lsearch $STAGES place] >= 0} {
 
   # ---- 2.3: placement and pre-CTS optimization (ideal clocks); reports.
   setDesignMode -process 45
+  # nothing above Metal9 reaches the GDS (see the power grid note above)
+  setDesignMode -topRoutingLayer Metal9
   setTieHiLoMode -cell {TIEHI TIELO} -maxFanout 8
   place_opt_design -out_dir $OUT/reports/place_opt
   # tie cells (84 TIELO + 1 TIEHI here) are added after placement, so

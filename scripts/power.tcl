@@ -26,11 +26,12 @@ catch {report_power -hierarchy 3 -outfile $R/signoff_power_hier.rpt}
 catch {report_power -clock_network all -outfile $R/signoff_power_clock.rpt}
 
 # make submit finds this run's log by the report's time stamp, which Innovus
-# does not always echo to the log (it can differ by a second), so echo it.
+# does not echo to the log (its progress lines can be a second off), so echo
+# it. Innovus's Puts writes to the log file; plain Tcl puts does not.
 set fh [open $R/signoff_power.rpt]
 foreach line [split [read $fh] "\n"] {
   if {[string match "*Date & Time:*" $line] || [string match "Total*Power:*" $line]} {
-    puts "signoff_power.rpt: $line"
+    Puts "signoff_power.rpt: $line"
   }
 }
 close $fh
